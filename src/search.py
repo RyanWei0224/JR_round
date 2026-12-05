@@ -95,7 +95,7 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     moves = tuple(moves)
     results = []
     for closed in shapes:
-        result = _optimize_shape(graph, pairs, moves, workers, exclusive, closed)
+        result = next(ranked_routes(graph, pairs, moves, workers, exclusive, closed), None)
         if result is not None:
             results.append(result)
     if not results:
@@ -103,7 +103,8 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     return max(results, key=lambda result: result[1])
 
 
-def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure):
+def ranked_routes(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=False):
+    """Yield distinct movement selections by descending distance for one route shape."""
     from ortools.sat.python import cp_model
 
     model = cp_model.CpModel()
@@ -115,6 +116,7 @@ def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure):
     tickets = []
     endpoint_tickets = defaultdict(list)
     destination_tickets = defaultdict(list)
+    moves = tuple(moves)
     available = set(moves)
     symmetric = not terminal_closure and all(move.reverse() in available for move in moves)
     for a, b, _ in pairs:
@@ -129,7 +131,7 @@ def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure):
             destination_tickets[end].append(ticket)
             arcs.append((finish_vertex if terminal_closure else index[end], index[start], ticket))
     if not tickets:
-        return None
+        return
     model.add_exactly_one(t for t, _, _ in tickets)
 
     used_moves = []
@@ -194,20 +196,25 @@ def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure):
 
     solver = cp_model.CpSolver()
     solver.parameters.num_workers = workers
-    status = solver.solve(model)
-    if status == cp_model.INFEASIBLE:
-        return None
-    if status != cp_model.OPTIMAL:
-        raise RuntimeError(f'No proven optimum: {solver.status_name(status)}')
-    end, start = next((end, start) for t, end, start in tickets if solver.value(t))
-    chosen = {m.logical[0]: m for m, used in used_moves if solver.value(used)}
-    ordered = []
-    position = start
-    while position in chosen:
-        move = chosen.pop(position)
-        ordered.append(move)
-        position = move.logical[-1]
-    score = sum(length(graph, m.ridden) for m in ordered)
-    if chosen or position != end or not (score == solver.objective_value == solver.best_objective_bound):
-        raise RuntimeError('Reconstructed route, objective and solver bound disagree')
-    return ordered, score, int(solver.best_objective_bound)
+    while True:
+        status = solver.solve(model)
+        if status == cp_model.INFEASIBLE:
+            return
+        if status != cp_model.OPTIMAL:
+            raise RuntimeError(f'No proven optimum: {solver.status_name(status)}')
+        end, start = next((end, start) for t, end, start in tickets if solver.value(t))
+        selected = [(m, used) for m, used in used_moves if solver.value(used)]
+        chosen = {m.logical[0]: m for m, _ in selected}
+        ordered = []
+        position = start
+        while position in chosen:
+            move = chosen.pop(position)
+            ordered.append(move)
+            position = move.logical[-1]
+        score = sum(length(graph, m.ridden) for m in ordered)
+        if chosen or position != end or not (score == solver.objective_value == solver.best_objective_bound):
+            raise RuntimeError('Reconstructed route, objective and solver bound disagree')
+        yield ordered, score, int(solver.best_objective_bound)
+        # A proper superset would have strictly greater distance because every
+        # movement has positive weight. It cannot be another remaining route.
+        model.add_bool_or(~used for _, used in selected)

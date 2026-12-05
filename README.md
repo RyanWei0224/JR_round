@@ -13,6 +13,12 @@ For a **¥160 total** and no timetable constraint, the 5 December 2026 search gi
 
 Both maxima equal their solver upper bounds. Allowing a six-shape searches both classes and takes the larger maximum. The earlier calculation which *requires* a circuit ending at the destination is also available. All 605 pairs have a ¥160 adult ordinary paper fare on the input network. A longer candidate would have to use a movement or combination outside the certified search. The section distances, the 鶴見 example, and the remaining scope of a network-wide claim are documented in the [coverage audit](AUDIT.md). [JR East ordinary fare](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/09.html) · [Circuit-required route](results/tokyo-terminal.json)
 
+### Is the longest route unique?
+
+**1,048.1 km is unique up to reversing the whole journey** when a route is its ordered sequence of ridden stations, including pass-throughs and detours. Only 馬橋–北小金 attains it. The same station sequence allows three transfer choices at 新宿, listed in the audit. [Station sequence](results/tokyo-registered.json) · [Uniqueness proof and train choices](AUDIT.md#counting-every-maximum-route)
+
+**1,058.0 km has exactly two station sequences** when six-shapes are allowed. Both start at 本千葉 and share the first 849.1 km to 蘇我. From there the same 208.9 km circuit via 安房鴨川 can be ridden in either direction. One leaves 蘇我 on the 外房線 towards 鎌取, the other on the 内房線 towards 浜野. [外房線 first](results/tokyo-six-shape-allowed.json) · [内房線 first](results/tokyo-six-shape-uchibo-first.json)
+
 ### Free transfers at 神田 and 代々木
 
 Every passenger-route search allows the documented 神田–東京 and 代々木–新宿 detours in either direction. At 東京, the 中央線快速 connects with the 上野東京ライン. At 新宿, the 中央線快速 can connect with the 山手線 or 埼京線, and the 埼京線 can also connect with the 中央・総武線各駅停車. Each qualifying change counts one out-and-back, adding 2.6 km at 神田 or 1.4 km at 代々木. [JR East Article 160-4](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Registered movements](data/tokyo-movements.tsv)
@@ -90,6 +96,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -B src/solve.py --no-six-shape
 .venv/bin/python -B src/solve.py --allow-six-shape
+.venv/bin/python -B src/audit_ties.py
 .venv/bin/python -B src/solve.py --kanda hypothetical --allow-six-shape
 python3 -B src/verify.py results/*.json
 python3 -B src/compare_kaiji.py
@@ -128,6 +135,6 @@ With no arguments the solver uses registered movements and six-shapes off. The l
 | [sources/catalog](sources/catalog/provenance.json) | Pinned Kippu Navi cumulative operating distances, source revision and underlying timetable edition. |
 | [data](data/) | Tokyo line boundaries, ordinary/exceptional movement definitions, Article 160-2 Tsurumi approach and exit tables, and sensitivity cases. |
 | [src](src/) | Graph and pricing (`tokyo.py`), movement model and optimizer (`search.py`), command line (`solve.py`), and independent route replay (`verify.py`). |
-| [tests](tests/test_routes.py) · [results](results/) | Regression tests, brute-force oracle, and nine station-level JSON witnesses, including two hypothetical 神田 comparisons. |
+| [tests](tests/test_routes.py) · [results](results/) | Regression tests, brute-force oracle, and ten station-level JSON witnesses, including both 1,058.0 km routes and two hypothetical 神田 comparisons. |
 
 Cache useful downloaded and generated files inside this repository. Keep scratch files in a local temporary directory and remove them after use. The reusable dependency environment lives in ignored `.venv/`. Update this page and commit completed research or implementation changes to the local Git repository.

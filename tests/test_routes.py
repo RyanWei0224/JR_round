@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from search import PROFILES, Move, build_moves, optimize
+from search import PROFILES, Move, build_moves, optimize, ranked_routes
 from tokyo import ROOT, fare_pairs, length, load_network
 from verify import verify
 
@@ -136,6 +136,28 @@ class Routes(unittest.TestCase):
         self.assertEqual([move.logical for move in route], [through, ('C', 'D'), ('D', 'B')])
         self.assertEqual((score, upper), (10, 10))
         self.assertEqual(optimize(graph, [('A', 'B', 1)], moves, 1, allow_six_shape=True)[1:], (10, 10))
+
+    def test_tie_enumeration(self):
+        # The same A-C-B walk has two encodings. A-D-B is a second walk.
+        graph = {'A': {'B': 1, 'C': 1, 'D': 1}, 'B': {'A': 1, 'C': 1, 'D': 1},
+                 'C': {'A': 1, 'B': 1}, 'D': {'A': 1, 'B': 1}}
+        moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
+        through = Move('through', ('A', 'C', 'B'), ('A', 'C', 'B'))
+        moves.extend([through, through.reverse()])
+        pairs = [('A', 'B', 1)]
+        solutions = list(ranked_routes(graph, pairs, iter(moves), workers=1))
+        self.assertEqual([(d, b) for _, d, b in solutions], [(2, 2)] * 3 + [(1, 1)])
+        self.assertCountEqual([tuple(s for m in route for s in m.ridden[1:]) for route, _, _ in solutions[:3]],
+                              [('C', 'A'), ('C', 'A'), ('D', 'A')])
+
+        # A-B is a common approach. Both directions of B-C-D-B must survive.
+        graph = {'A': {'B': 1}, 'B': {'A': 1, 'C': 1, 'D': 1},
+                 'C': {'B': 1, 'D': 1}, 'D': {'C': 1, 'B': 1}}
+        moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
+        solutions = list(ranked_routes(graph, [('A', 'B', 1)], moves, workers=1, terminal_closure=True))
+        self.assertEqual([(d, b) for _, d, b in solutions], [(4, 4)] * 2)
+        self.assertCountEqual([tuple(m.logical[-1] for m in route) for route, _, _ in solutions],
+                              [('B', 'C', 'D', 'B'), ('B', 'D', 'C', 'B')])
 
     def test_optional_six_shape_can_choose_an_open_path(self):
         graph = {'A': {'B': 1, 'C': 4}, 'B': {'A': 1, 'C': 5}, 'C': {'A': 4, 'B': 5}}

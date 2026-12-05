@@ -2,6 +2,27 @@
 
 Reviewed on 5 December 2026 for one adult ¥160 ordinary paper ticket, with no additional fare or supplement. The objective counts published operating kilometres, including both legs of an authorized turnback. Timetable connections and elapsed time are outside the calculation.
 
+## Counting every maximum route
+
+The count uses the full sequence of published operating-km stations, including intermediate stations passed without stopping. We ran the registered no-supplement model over all 605 fare pairs. The open-path model uses one direction per pair because every registered movement has an equally long, permissible reverse. The destination-circuit model considers both ticket directions and both ways around the circuit. [Enumeration program](src/audit_ties.py) · [Route model](src/search.py)
+
+| Shape searched | Maximum | Tied movement selections | Distinct ridden station sequences | Best distance after excluding every tie |
+|---|---:|---:|---:|---:|
+| No six-shape, counting a whole-route reversal once | 1,048.1 km | 3 | 1 | 1,047.0 km |
+| Circuit required at the destination | 1,058.0 km | 2 | 2 | 1,056.9 km |
+
+Each solve proves an optimum and reconstructs its ordered movements. After each result we require at least one of its selected movement arcs to be absent from the next solution. Every arc for a ridden movement contributes positive distance, so a remaining optimum cannot contain the entire previous selection plus another movement. This excludes one selection at a time, including when two selections give the same station sequence. The first strictly smaller optimum proves that the tied selections are exhausted. Every tied route passes the independent route verifier. [Enumerator and grouping](src/audit_ties.py) · [Replay](src/verify.py)
+
+For **馬橋 → 北小金**, all three selections give the same 1,048.1 km walk. Their only difference is the registered train pairing for the change at 新宿. In the direction from 馬橋, the possibilities are below. The ordinary sections before and after each transfer complete the same 四ツ谷 → 新宿 → 渋谷 station sequence. Individual departures and ordinary train changes along the same sequence are outside this count. [Saved itinerary](results/tokyo-registered.json) · [Transfer definitions](data/tokyo-movements.tsv)
+
+| Arrive at 新宿 on | Leave 新宿 on |
+|---|---|
+| 中央・総武線各駅停車 | 埼京線 |
+| 中央線快速 | 山手線 |
+| 中央線快速 | 埼京線 |
+
+For **本千葉 → 蘇我**, the first 849.1 km is identical. From the first arrival at 蘇我, the 208.9 km circuit goes either 蘇我 → 鎌取 → 大網 → 安房鴨川 → 館山 → 木更津 → 蘇我, or through those stations in reverse order. The approach stays in the same direction. The open-path upper bound of 1,048.1 km also rules out an open-path tie at 1,058.0 km. [外房線 first](results/tokyo-six-shape-allowed.json) · [内房線 first](results/tokyo-six-shape-uchibo-first.json)
+
 ## Why the former 1,062.3 km result is rejected
 
 | Passage | What the rider does | Distance on the 鶴見–横浜 corridor |
