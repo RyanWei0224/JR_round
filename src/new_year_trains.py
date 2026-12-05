@@ -13,9 +13,9 @@ from unicodedata import normalize
 
 from lxml import html
 
+from new_year_calls import CACHE, complete_call, dated_stop_checks, sequence_call
 from tokyo import ROOT
 
-CACHE = ROOT / 'sources/timetables/new-year-2026'
 WALK = [
     re.sub(r'^（[^）]+）', '', s)
     for s in json.loads((ROOT / 'results/tokyo-registered.json').read_text())['operating']
@@ -88,11 +88,11 @@ def dates_in(text):
 
 
 def operates(note, day):
-    if note in ('全日', '土休日') or note.startswith('臨停'):
+    if note in ('全日', '土休日'):
         return True
     if note == '平日':
         return False
-    if note.startswith(('時変', '◆')):
+    if note.startswith(('時変', '◆', '臨停')):
         return (day in dates_in(note)) != ('運休' in note)
     raise ValueError(f'Unrecognized service calendar {note!r}')
 
@@ -120,7 +120,7 @@ def dated_arrivals():
             dep = day * 1440 + clock(row['jr_departure'])
             # Date is the civil departure date, including dwells across midnight.
             dwell = (clock(row['jr_departure']) - clock(row['arrival'])) % 1440
-            result[row['table'], row['train'], row['station'], dep] = dep - dwell
+            result[row['table'], row['train'], row['station'], dep] = (dep - dwell, row['source'])
     return result
 
 
@@ -146,7 +146,14 @@ def project(line, number, calls, service=''):
             yield Run(line, number, tuple(section), service)
 
 
-def read_table(path, joins):
+def civil_clock(t):
+    if t is None:
+        return ''
+    day, minutes = divmod(t, 1440)
+    return f'{date.fromordinal(BASE_DATE + day)} {minutes // 60:02d}:{minutes % 60:02d}'
+
+
+def read_table(path, joins, writer=None, published=None):
     line = path.name[:5]
     arrivals = dated_arrivals()
     dom = html.fromstring(gzip.decompress(path.read_bytes()).decode())
@@ -180,6 +187,11 @@ def read_table(path, joins):
             elif flag == '発' and col + 1 < len(row) and cell.text == '┘':
                 numbered_through.add((col, col + 1, station))
 
+    linked_columns = defaultdict(set)
+    for left, right, _ in numbered_through:
+        linked_columns[left].add(right)
+        linked_columns[right].add(left)
+
     def through_link(label, column):
         if label not in labels:
             return ''
@@ -192,7 +204,7 @@ def read_table(path, joins):
         by_column = defaultdict(list)
         for number, variants_for_train in variants.items():
             active = [i for i in variants_for_train if operates(notes[i], day)]
-            changed = [i for i in active if notes[i].startswith('時変')]
+            changed = [i for i in active if notes[i].startswith(('時変', '臨停'))]
             for i in changed or active:
                 calls = []
                 clock = None
@@ -213,9 +225,37 @@ def read_table(path, joins):
                     if calls and calls[-1][0] == station and flag == '発':
                         calls[-1][2] = when
                     else:
-                        arrival = arrivals.get((line, number, station, when), when) if flag == '発' else when
-                        calls.append([station, arrival, when])
-                if calls and calls[-1][2] >= 0 and calls[0][1] < 2880:
+                        calls.append([station, when if flag == '着' else None, when if flag == '発' else None])
+                if not calls:
+                    continue
+                last_time = max(t for t in calls[-1][1:] if t is not None)
+                first_time = min(t for t in calls[0][1:] if t is not None)
+                if last_time >= 0 and first_time < 2880:
+                    through = {nums[j] for j in linked_columns[i] if operates(notes[j], day)}
+                    jr_calls = tuple(calls)
+                    for k, (station, a, d) in enumerate(jr_calls):
+                        jr_source = 'lines/' + path.name
+                        verified = arrivals.get((line, number, station, d))
+                        dated_pair = None
+                        if (a is None or d is None) and not verified:
+                            dated_pair = sequence_call(jr_calls, k, jr_source, day, number, dated_only=True)
+                        arr, dep, sa, sd = dated_pair or complete_call(
+                            number, station, a, d, k == 0, k == len(calls) - 1, verified, jr_source, through, day)
+                        if not sa or not sd:
+                            matched = sequence_call(jr_calls, k, 'lines/' + path.name, day, number)
+                            if matched is not None:
+                                arr, dep, sa, sd = matched
+                        if not sa:
+                            evidence = dated_stop_checks().get((date.fromordinal(day).isoformat(), line, i, k))
+                            if evidence:
+                                stamp, sa = evidence
+                                arr = (stamp.date().toordinal() - BASE_DATE) * 1440 + stamp.hour * 60 + stamp.minute
+                        if published is not None and arr is not None:
+                            published.add((line, number, station, arr))
+                        if writer is not None:
+                            writer.writerow((date.fromordinal(day), line, i, number, k, station,
+                                             civil_clock(arr), civil_clock(dep), sa, sd))
+                        calls[k] = [station, arr if arr is not None else dep, dep if dep is not None else arr]
                     for run in project(line, number, calls, names[i]):
                         runs.add(run)
                         by_column[i].append(run)
@@ -299,12 +339,12 @@ def osaki_continuations(runs):
             )
 
 
-def load_runs():
+def load_runs(published=None):
     runs = set()
     joins = defaultdict(lambda: defaultdict(list))
     for line in sorted(SPANS):
         for direction in 'du':
-            runs.update(read_table(CACHE / 'lines' / f'{line}{direction}2.html.gz', joins))
+            runs.update(read_table(CACHE / 'lines' / f'{line}{direction}2.html.gz', joins, published=published))
     for sides in joins.values():
         for left, following, destination, left_calls in sides[False]:
             for right, previous, origin, right_calls in sides[True]:

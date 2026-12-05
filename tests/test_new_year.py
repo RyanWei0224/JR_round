@@ -1,4 +1,5 @@
 import csv
+import gzip
 import re
 import sys
 import unittest
@@ -6,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
+from new_year_destinations import destination_label
 from audit_new_year import efficient, forward_arrivals, station_times
 from new_year_trains import (
     BASE_DATE,
@@ -35,6 +37,9 @@ class NewYearTimetable(unittest.TestCase):
         self.assertTrue(operates('時変 12月30・31日・1月2日はこの時刻に変更', BASE_DATE))
         self.assertFalse(operates('時変 12月30・31日・1月2日はこの時刻に変更', BASE_DATE + 1))
         self.assertFalse(operates('◆ 1月1日は運休', BASE_DATE + 1))
+        self.assertFalse(operates('臨停 古里停車は12月6日', BASE_DATE))
+        self.assertFalse(operates('臨停 偕楽園停車は2月11・13・14・20～28日', BASE_DATE + 1))
+        self.assertTrue(operates('臨停 成田停車は1月1～3日', BASE_DATE + 1))
         self.assertTrue(operates('◆ 12月30日～1月3日運転', BASE_DATE + 1))
         end = len(WALK) - 1
         runs = [
@@ -106,6 +111,58 @@ class NewYearTimetable(unittest.TestCase):
             next_pos = run.calls[j][0]
             self.assertEqual(next_pos > position, target > start)
             position = next_pos
+
+    def test_signed_destinations_at_boarding(self):
+        self.assertEqual(destination_label('658d2', '767T', '新宿', minute('07:50')), '高尾行')
+        self.assertEqual(destination_label('658d2', '765T', '国分寺', minute('08:13')), '青梅行')
+        self.assertEqual(destination_label('630u2', '602G', '東京', minute('07:13')),
+                         '内回り（上野・池袋方面） 環状運転')
+        self.assertEqual(destination_label('630d2', '2309G', '品川', minute('00:38+1')),
+                         '外回り（渋谷・新宿方面） 大崎行')
+
+    def test_midnight_and_physical_endpoints_in_export(self):
+        def events(table, number, station):
+            with gzip.open(CACHE / 'organized' / (table + '.tsv.gz'), 'rt') as file:
+                row, = (r for r in csv.DictReader(file, delimiter='\t') if
+                        (r['service_date'], r['train'], r['station']) == ('2026-12-31', number, station))
+            return row['arrival_jst'], row['departure_jst'], row['arrival_source'], row['departure_source']
+
+        self.assertEqual(events('101d2', '739M', '横浜')[:2], ('2026-12-31 23:59', '2027-01-01 00:00'))
+        self.assertEqual(events('223d2', '1575M', '茅野')[:3], ('', '2026-12-31 21:42', 'origin'))
+        arrival, departure, _, source = events('223d2', '1575M', '上諏訪')
+        self.assertEqual((arrival, departure, source), ('2026-12-31 21:49', '', 'terminus'))
+        # The generic holiday board contains both the 19:48 and 19:49 arrival variants.
+        self.assertEqual(events('240d2', '421M', '内原')[:2], ('2026-12-31 19:48', '2026-12-31 19:49'))
+
+    def test_all_applicable_events_in_the_snapshot_are_sourced(self):
+        with (CACHE / 'organized/coverage.tsv').open() as file:
+            totals = {r['table']: r for r in csv.DictReader(file, delimiter='\t')}
+        total = totals.pop('TOTAL')
+        self.assertEqual(len(totals), 56)
+        for row in totals.values():
+            self.assertEqual((row['unreported_arrival'], row['unreported_departure']), ('0', '0'))
+            self.assertEqual(int(row['rows']), sum(int(row[k]) for k in ('both', 'origin', 'terminus')))
+        self.assertEqual(int(total['rows']), sum(int(r['rows']) for r in totals.values()))
+        for file in ('new-year-2026-transfer-profiles.txt', 'new-year-2026-itineraries.txt'):
+            rides = [r for r in (ROOT / 'results' / file).read_text().splitlines() if re.match(r'^  \d{3}[ud]2', r)]
+            self.assertTrue(rides)
+            for ride in rides:
+                self.assertNotIn('着未掲載', ride)
+                self.assertRegex(ride, r'行|環状運転')
+
+    def test_distinct_arrival_and_departure_at_nishi_funabashi(self):
+        path = CACHE / 'organized/708d2.tsv.gz'
+        with gzip.open(path, 'rt') as f:
+            row, = [r for r in csv.DictReader(f, delimiter='\t')
+                    if (r['service_date'], r['train'], r['station']) == ('2026-12-31', '903E', '西船橋')]
+        self.assertEqual((row['arrival_jst'], row['departure_jst']),
+                         ('2026-12-31 10:10', '2026-12-31 10:15'))
+        self.assertTrue(row['arrival_source'] and row['departure_source'])
+        self.assertTrue(any((77, 610, 615) in r.calls for r in self.runs if r.number == '903E'))
+        # The 10:12 local is feasible under the two-minute transfer rule.
+        local = next(r for r in self.runs if r.number == '956B' and (77, 612) in
+                     {(p, dep) for p, _, dep in r.calls})
+        self.assertTrue(any(p == 86 and a == 636 for p, a, _ in local.calls))
 
     def test_printed_pairs_include_every_efficient_start(self):
         path = ROOT / 'results/new-year-2026-itineraries.txt'
@@ -228,7 +285,7 @@ class NewYearTimetable(unittest.TestCase):
             self.assertEqual(arrivals, {d: a for d, a, _ in all_starts})
             self.assertEqual(efficient(arrivals), [(d, a) for d, a, _ in frontier(self.runs, reverse)])
             if reverse:
-                self.assertEqual(arrivals[minute('05:58')], minute('20:06+1'))
+                self.assertEqual(arrivals[minute('05:58')], minute('19:45+1'))
 
     def test_yamanote_same_minute_continuation_and_osaki_terminator(self):
         joined = [r for r in self.runs if r.line == '630u2' and r.number == '706G/806G']

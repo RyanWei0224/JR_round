@@ -1,7 +1,7 @@
 1,048.1 km · 31 December 2026 → 1 January 2027 · Japan Standard Time
-5 December timetable snapshot. +1 means 1 January. Ordinary cars, no supplement.
-Each ride shows JR timetable ID, train number, boarding and alighting station and time, and service.
-Alighting times use the JR departure minute where a separate arrival has not been verified.
+December 2026 timetable. +1 means 1 January. Ordinary cars, no supplement.
+Each ride shows JR timetable ID, train number, boarding and alighting station and time, service and signed destination. 山手線 shows its loop direction.
+Boarding times are departures and alighting times are arrivals. ［着未掲載・発時刻を表示］ marks a departure used as an arrival bound.
 A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.
 9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.
 The overnight wait must be on a section with announced all-night service.
@@ -32,606 +32,608 @@ Minimum minutes for each exception, both directions
   小山   両毛 ↔ 水戸   4 min
 馬橋 → 北小金
 06:34 13:08+1
-  641u2 628S 馬橋 06:34 松戸 06:39 · 常磐線各駅停車 普通
+  641u2 628S 馬橋 06:34 松戸 06:39 · 常磐線各駅停車 普通 向ヶ丘遊園行
     松戸 · 3 min available / 2 min required / 1 min spare
-  642u2 650H 松戸 06:42 上野 07:01 · 常磐線快速 快速
+  642u2 650H 松戸 06:42 上野 07:01 · 常磐線快速 快速 上野行
     上野 · 2 min available / 2 min required / 0 min spare
-  623d2 619B 上野 07:03 東京 07:10 · 京浜東北・根岸線 普通
+  623d2 619B 上野 07:03 東京 07:10 · 京浜東北・根岸線 普通 大船行
     東京 · 3 min available / 2 min required / 1 min spare
-  630u2 602G 東京 07:13 新宿 07:48 · 山手線 普通
+  630u2 602G 東京 07:13 新宿 07:48 · 山手線 普通 内回り（上野・池袋方面） 環状運転
     新宿 · 2 min available / 2 min required / 0 min spare
-  658d2 767T 新宿 07:50 国分寺 08:11 · 中央線快速 中央特快
+  658d2 767T 新宿 07:50 国分寺 08:11 · 中央線快速 中央特快 高尾行
     国分寺 · 2 min available / 2 min required / 0 min spare
-  658d2 765T 国分寺 08:13 西国分寺 08:14 · 中央線快速 快速
+  658d2 765T 国分寺 08:13 西国分寺 08:14 · 中央線快速 快速 青梅行
     西国分寺 · 3 min available / 2 min required / 1 min spare
-  708d2 813E 西国分寺 08:17 武蔵浦和 08:42 · 武蔵野線 普通
+  708d2 813E 西国分寺 08:17 武蔵浦和 08:42 · 武蔵野線 普通 東京行
     武蔵浦和 · 6 min available / 2 min required / 4 min spare
-  628u2 888K 武蔵浦和 08:48 赤羽 09:03 · 埼京・川越線 普通
-    赤羽 · 2 min available / 2 min required / 0 min spare
-  623u2 708A 赤羽 09:05 南浦和 09:18 · 京浜東北・根岸線 普通
-    南浦和 · 8 min available / 2 min required / 6 min spare
-  708d2 903E 南浦和 09:26 西船橋 10:15 · 武蔵野線 普通 しもうさ号
+  628u2 888K 武蔵浦和 08:48 赤羽 09:02 · 埼京・川越線 普通 新木場行
+    赤羽 · 3 min available / 2 min required / 1 min spare
+  623u2 708A 赤羽 09:05 南浦和 09:17 · 京浜東北・根岸線 普通 大宮行
+    南浦和 · 9 min available / 2 min required / 7 min spare
+  708d2 903E 南浦和 09:26 西船橋 10:10 · 武蔵野線 普通 しもうさ号 海浜幕張行
     西船橋 · 2 min available / 2 min required / 0 min spare
-  659u2 996B 西船橋 10:17 津田沼 10:25 · 中央・総武線各駅停車 普通
-    津田沼 · 6 min available / 2 min required / 4 min spare
-  659u2 982B 津田沼 10:31 千葉 10:46 · 中央・総武線各駅停車 普通
-    千葉 · 14 min available / 3 min required / 11 min spare
-  213d2 3907F 千葉 11:00 成田 11:30 · 総武本線・成田線 快速
+  659u2 956B 西船橋 10:12 千葉 10:36 · 中央・総武線各駅停車 普通 千葉行
+    千葉 · 6 min available / 3 min required / 3 min spare
+  213d2 1343M 千葉 10:42 佐倉 11:00 · 総武本線・成田線 普通 成東行
+    佐倉 · 17 min available / 2 min required / 15 min spare
+  213d2 3907F 佐倉 11:17 成田 11:30 · 総武本線・成田線 快速 成田空港行
     成田 · 10 min available / 2 min required / 8 min spare
-  213d2 2445M 成田 11:40 松岸 12:53 · 総武本線・成田線 普通
-    松岸 · 6 min available / 2 min required / 4 min spare
-  213u2 356M 松岸 12:59 成東 13:43 · 総武本線・成田線 普通
+  213d2 2445M 成田 11:40 松岸 12:52 · 総武本線・成田線 普通 銚子行
+    松岸 · 7 min available / 2 min required / 5 min spare
+  213u2 356M 松岸 12:59 成東 13:43 · 総武本線・成田線 普通 千葉行
     成東 · 5 min available / 2 min required / 3 min spare
-  216u2 1646M 成東 13:48 大網 14:06 · 東金線 普通
+  216u2 1646M 成東 13:48 大網 14:06 · 東金線 普通 千葉行
     大網 · 3 min available / 2 min required / 1 min spare
-  220d2 4309A 大網 14:09 上総一ノ宮 14:31 · 外房線 快速
+  220d2 4309A 大網 14:09 上総一ノ宮 14:31 · 外房線 快速 上総一ノ宮行
     上総一ノ宮 · 2 min available / 2 min required / 0 min spare
-  220d2+221u2 3243M/3142M 上総一ノ宮 14:33 君津 17:35 · 外房線 → 内房線 普通
+  220d2+221u2 3243M/3142M 上総一ノ宮 14:33 君津 17:35 · 外房線 → 内房線 普通 木更津行
     君津 · 3 min available / 2 min required / 1 min spare
-  221u2 4706F 君津 17:38 蘇我 18:16 · 内房線 快速
-    蘇我 · 8 min available / 2 min required / 6 min spare
-  624u2 1832Y 蘇我 18:24 東京 19:16 · 京葉線 普通
-    東京 · 7 min available / 7 min required / 0 min spare
-  222u2 1837F 東京 19:23 錦糸町 19:33 · 総武快速・横須賀線 快速
-    錦糸町 · 6 min available / 2 min required / 4 min spare
-  659d2 1983B 錦糸町 19:39 秋葉原 19:46 · 中央・総武線各駅停車 普通
-    秋葉原 · 4 min available / 2 min required / 2 min spare
-  623d2 1919B 秋葉原 19:50 神田 19:51 · 京浜東北・根岸線 普通
-    神田 · 3 min available / 2 min required / 1 min spare
-  658d2 1941T 神田 19:54 新宿 20:07 · 中央線快速 快速
-    新宿 · 2 min available / 2 min required / 0 min spare
-  628u2 1906F 新宿 20:09 大崎 20:20 · 埼京・川越線 快速
-    大崎 · 2 min available / 2 min required / 0 min spare
-  630u2 2060G 大崎 20:22 品川 20:25 · 山手線 普通
-    品川 · 7 min available / 2 min required / 5 min spare
-  101d2 1937E 品川 20:32 川崎 20:41 · 東海道線 普通
-    川崎 · 2 min available / 2 min required / 0 min spare
-  703d2 2015F 川崎 20:43 武蔵小杉 20:56 · 南武線 普通
-    武蔵小杉 · 8 min available / 6 min required / 2 min spare
-  102d2 2557Y 武蔵小杉 21:04 横浜 21:16 · 湘南新宿ライン 普通
-    横浜 · 2 min available / 2 min required / 0 min spare
-  623d2 1903A 横浜 21:18 大船 21:51 · 京浜東北・根岸線 普通
+  221u2 4706F 君津 17:38 蘇我 18:15 · 内房線 快速 東京行
+    蘇我 · 2 min available / 2 min required / 0 min spare
+  624u2 1820Y 蘇我 18:17 東京 19:07 · 京葉線 普通 東京行
+    東京 · 10 min available / 7 min required / 3 min spare
+  222u2 1949F 東京 19:17 錦糸町 19:25 · 総武快速・横須賀線 快速 千葉行
+    錦糸町 · 4 min available / 2 min required / 2 min spare
+  659d2 1821B 錦糸町 19:29 秋葉原 19:35 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 3 min available / 2 min required / 1 min spare
+  630d2 1817G 秋葉原 19:38 神田 19:40 · 山手線 普通 外回り（東京・品川方面） 環状運転
+    神田 · 2 min available / 2 min required / 0 min spare
+  658d2 1911H 神田 19:42 新宿 19:54 · 中央線快速 快速 高尾行
+    新宿 · 6 min available / 2 min required / 4 min spare
+  628u2 1940K 新宿 20:00 大崎 20:11 · 埼京・川越線 普通 新木場行
+    大崎 · 5 min available / 2 min required / 3 min spare
+  630u2 2068G 大崎 20:16 品川 20:19 · 山手線 普通 内回り（品川・東京方面） 環状運転
+    品川 · 3 min available / 2 min required / 1 min spare
+  101d2 1637E 品川 20:22 川崎 20:30 · 東海道線 普通 小田原行
+    川崎 · 4 min available / 2 min required / 2 min spare
+  703d2 2027F 川崎 20:34 武蔵小杉 20:46 · 南武線 普通 登戸行
+    武蔵小杉 · 11 min available / 6 min required / 5 min spare
+  222d2 2029S 武蔵小杉 20:57 横浜 21:09 · 総武快速・横須賀線 普通 逗子行
+    横浜 · 3 min available / 2 min required / 1 min spare
+  623d2 1957B 横浜 21:12 磯子 21:27 · 京浜東北・根岸線 普通 磯子行
+    磯子 · 8 min available / 2 min required / 6 min spare
+  623d2 1903A 磯子 21:35 大船 21:51 · 京浜東北・根岸線 普通 大船行
     大船 · 3 min available / 2 min required / 1 min spare
-  101d2 2861Y 大船 21:54 茅ケ崎 22:08 · 東海道線 快速
-    茅ケ崎 · 20 min available / 2 min required / 18 min spare
-  103d2 2275F 茅ケ崎 22:28 橋本 23:18 · 相模線 普通
+  101d2 2861Y 大船 21:54 茅ケ崎 22:07 · 東海道線 快速 小田原行
+    茅ケ崎 · 21 min available / 2 min required / 19 min spare
+  103d2 2275F 茅ケ崎 22:28 橋本 23:18 · 相模線 普通 橋本行
     橋本 · 3 min available / 2 min required / 1 min spare
-  608d2 2241K 橋本 23:21 八王子 23:32 · 横浜線 普通
+  608d2 2241K 橋本 23:21 八王子 23:32 · 横浜線 普通 八王子行
     八王子 · 8 min available / 2 min required / 6 min spare
-  658u2 2384T 八王子 23:40 立川 23:50 · 中央線快速 快速
+  658u2 2384T 八王子 23:40 立川 23:50 · 中央線快速 快速 三鷹行
     立川 overnight wait · 249 min available / 2 min required / 247 min spare
-  652d2 9545M 立川 03:59+1 拝島 04:10+1 · 青梅線 快速 武蔵御嶽神社初日の出号
+  652d2 9545M 立川 03:59+1 拝島 04:10+1 · 青梅線 快速 武蔵御嶽神社初日の出号 御嶽行
     拝島 · 51 min available / 2 min required / 49 min spare
-  706d2 461E/460H 拝島 05:01+1 川越 05:46+1 · 八高・川越線 普通
+  706d2 461E/460H 拝島 05:01+1 川越 05:46+1 · 八高・川越線 普通 川越行
     川越 · 2 min available / 2 min required / 0 min spare
-  628u2 506F 川越 05:48+1 大宮 06:09+1 · 埼京・川越線 快速
-    大宮 · 17 min available / 3 min required / 14 min spare
-  238d2 1820E 大宮 06:26+1 高崎 07:50+1 · 高崎・上越線 普通
+  628u2 506F 川越 05:48+1 大宮 06:08+1 · 埼京・川越線 快速 新木場行
+    大宮 · 18 min available / 3 min required / 15 min spare
+  238d2 1820E 大宮 06:26+1 高崎 07:50+1 · 高崎・上越線 普通 高崎行
     高崎 · 2 min available / 2 min required / 0 min spare
-  237d2 437M 高崎 07:52+1 小山 09:52+1 · 両毛線 普通
+  237d2 437M 高崎 07:52+1 小山 09:52+1 · 両毛線 普通 小山行
     小山 · 18 min available / 4 min required / 14 min spare
-  246d2 741M 小山 10:10+1 友部 11:11+1 · 水戸線 普通
+  246d2 741M 小山 10:10+1 友部 11:11+1 · 水戸線 普通 友部行
     友部 · 9 min available / 2 min required / 7 min spare
-  240u2 628M 友部 11:20+1 土浦 12:07+1 · 常磐線 普通
+  240u2 628M 友部 11:20+1 土浦 12:07+1 · 常磐線 普通 土浦行
     土浦 · 5 min available / 2 min required / 3 min spare
-  240u2 1172M 土浦 12:12+1 柏 12:53+1 · 常磐線 普通
+  240u2 1172M 土浦 12:12+1 柏 12:53+1 · 常磐線 普通 品川行
     柏 · 9 min available / 2 min required / 7 min spare
-  641u2 1232S 柏 13:02+1 北小金 13:08+1 · 常磐線各駅停車 普通
+  641u2 1232S 柏 13:02+1 北小金 13:08+1 · 常磐線各駅停車 普通 唐木田行
 08:26 17:51+1
-  641u2 802K 馬橋 08:26 松戸 08:32 · 常磐線各駅停車 普通
+  641u2 802K 馬橋 08:26 松戸 08:32 · 常磐線各駅停車 普通 代々木上原行
     松戸 · 4 min available / 2 min required / 2 min spare
-  240u2 1140M 松戸 08:36 東京 09:04 · 常磐線 普通
+  240u2 1140M 松戸 08:36 東京 09:04 · 常磐線 普通 品川行
     東京 · 2 min available / 2 min required / 0 min spare
-  240d2 1145M 東京 09:06 日暮里 09:15 · 常磐線 普通
+  240d2 1145M 東京 09:06 日暮里 09:15 · 常磐線 普通 土浦行
     日暮里 · 3 min available / 2 min required / 1 min spare
-  630u2 864G 日暮里 09:18 新宿 09:39 · 山手線 普通
+  630u2 864G 日暮里 09:18 新宿 09:39 · 山手線 普通 内回り（池袋・新宿方面） 環状運転
     新宿 · 3 min available / 2 min required / 1 min spare
-  658d2 999T 新宿 09:42 西国分寺 10:15 · 中央線快速 快速
+  658d2 999T 新宿 09:42 西国分寺 10:15 · 中央線快速 快速 青梅行
     西国分寺 · 10 min available / 2 min required / 8 min spare
-  708d2 1063E 西国分寺 10:25 武蔵浦和 10:51 · 武蔵野線 普通
-    武蔵浦和 · 10 min available / 2 min required / 8 min spare
-  628u2 1016F 武蔵浦和 11:01 赤羽 11:11 · 埼京・川越線 快速
-    赤羽 · 3 min available / 2 min required / 1 min spare
-  623u2 972C 赤羽 11:14 南浦和 11:26 · 京浜東北・根岸線 快速
-    南浦和 · 8 min available / 2 min required / 6 min spare
-  708d2 1133E 南浦和 11:34 西船橋 12:20 · 武蔵野線 普通
-    西船橋 · 2 min available / 2 min required / 0 min spare
-  659u2 1138B 西船橋 12:22 千葉 12:46 · 中央・総武線各駅停車 普通
-    千葉 · 14 min available / 3 min required / 11 min spare
-  213d2 4027F 千葉 13:00 成田 13:30 · 総武本線・成田線 快速
+  708d2 1063E 西国分寺 10:25 武蔵浦和 10:50 · 武蔵野線 普通 東京行
+    武蔵浦和 · 2 min available / 2 min required / 0 min spare
+  628u2 1038K 武蔵浦和 10:52 赤羽 11:05 · 埼京・川越線 普通 新宿行
+    赤羽 · 4 min available / 2 min required / 2 min spare
+  623u2 1080C 赤羽 11:09 南浦和 11:21 · 京浜東北・根岸線 快速 南浦和行
+    南浦和 · 3 min available / 2 min required / 1 min spare
+  708d2 1039E 南浦和 11:24 西船橋 12:07 · 武蔵野線 普通 南船橋行
+    西船橋 · 5 min available / 2 min required / 3 min spare
+  659u2 1134B 西船橋 12:12 千葉 12:36 · 中央・総武線各駅停車 普通 千葉行
+    千葉 · 6 min available / 3 min required / 3 min spare
+  213d2 1351M 千葉 12:42 佐倉 13:00 · 総武本線・成田線 普通 成東行
+    佐倉 · 17 min available / 2 min required / 15 min spare
+  213d2 4027F 佐倉 13:17 成田 13:30 · 総武本線・成田線 快速 成田空港行
     成田 · 10 min available / 2 min required / 8 min spare
-  213d2 2453M 成田 13:40 松岸 14:51 · 総武本線・成田線 普通
-    松岸 · 10 min available / 2 min required / 8 min spare
-  213u2 364M 松岸 15:01 成東 15:46 · 総武本線・成田線 普通
+  213d2 2453M 成田 13:40 松岸 14:50 · 総武本線・成田線 普通 銚子行
+    松岸 · 11 min available / 2 min required / 9 min spare
+  213u2 364M 松岸 15:01 成東 15:46 · 総武本線・成田線 普通 千葉行
     成東 · 20 min available / 2 min required / 18 min spare
-  216u2 652M 成東 16:06 大網 16:27 · 東金線 普通
+  216u2 652M 成東 16:06 大網 16:27 · 東金線 普通 大網行
     大網 · 12 min available / 2 min required / 10 min spare
-  220d2 267M 大網 16:39 茂原 16:52 · 外房線 普通
+  220d2 267M 大網 16:39 茂原 16:52 · 外房線 普通 茂原行
     茂原 · 9 min available / 2 min required / 7 min spare
-  220d2 4461F 茂原 17:01 上総一ノ宮 17:09 · 外房線 快速
+  220d2 4461F 茂原 17:01 上総一ノ宮 17:09 · 外房線 快速 上総一ノ宮行
     上総一ノ宮 · 17 min available / 2 min required / 15 min spare
-  220d2 269M 上総一ノ宮 17:26 大原 17:44 · 外房線 普通
+  220d2 269M 上総一ノ宮 17:26 大原 17:44 · 外房線 普通 大原行
     大原 · 41 min available / 2 min required / 39 min spare
-  220d2 2249M 大原 18:25 安房鴨川 19:09 · 外房線 普通
+  220d2 2249M 大原 18:25 安房鴨川 19:09 · 外房線 普通 安房鴨川行
     安房鴨川 · 2 min available / 2 min required / 0 min spare
-  221u2 2148M 安房鴨川 19:11 木更津 21:01 · 内房線 普通
+  221u2 2148M 安房鴨川 19:11 木更津 21:01 · 内房線 普通 木更津行
     木更津 · 4 min available / 2 min required / 2 min spare
-  221u2 1128M 木更津 21:05 蘇我 21:46 · 内房線 普通
-    蘇我 · 11 min available / 2 min required / 9 min spare
-  624u2 2132Y 蘇我 21:57 東京 22:47 · 京葉線 普通
-    東京 · 7 min available / 7 min required / 0 min spare
-  222u2 2183F 東京 22:54 錦糸町 23:03 · 総武快速・横須賀線 快速
-    錦糸町 · 8 min available / 2 min required / 6 min spare
-  659d2 2235B 錦糸町 23:11 秋葉原 23:18 · 中央・総武線各駅停車 普通
-    秋葉原 · 6 min available / 2 min required / 4 min spare
-  623d2 2283C 秋葉原 23:24 神田 23:26 · 京浜東北・根岸線 普通
-    神田 · 6 min available / 2 min required / 4 min spare
-  658d2 2333T 神田 23:32 新宿 23:45 · 中央線快速 快速
-    新宿 · 8 min available / 2 min required / 6 min spare
-  630u2 2306G/2406G 新宿 23:53 品川 00:13+1 · 山手線 普通
-    品川 · 4 min available / 2 min required / 2 min spare
-  623d2 2323A 品川 00:17+1 蒲田 00:27+1 · 京浜東北・根岸線 普通
-    蒲田 overnight wait · 246 min available / 2 min required / 244 min spare
-  623d2 463C 蒲田 04:33+1 川崎 04:37+1 · 京浜東北・根岸線 普通
-    川崎 · 11 min available / 2 min required / 9 min spare
-  703d2 443F 川崎 04:48+1 武蔵小杉 05:00+1 · 南武線 普通
-    武蔵小杉 · 13 min available / 6 min required / 7 min spare
-  222d2 559S 武蔵小杉 05:13+1 横浜 05:26+1 · 総武快速・横須賀線 普通
-    横浜 · 10 min available / 2 min required / 8 min spare
-  623d2 463A 横浜 05:36+1 大船 06:06+1 · 京浜東北・根岸線 普通
-    大船 · 17 min available / 2 min required / 15 min spare
-  101d2 323M 大船 06:23+1 茅ケ崎 06:35+1 · 東海道線 普通
-    茅ケ崎 · 14 min available / 2 min required / 12 min spare
-  103d2 675F 茅ケ崎 06:49+1 橋本 07:49+1 · 相模線 普通
-    橋本 · 5 min available / 2 min required / 3 min spare
-  608d2 745K 橋本 07:54+1 八王子 08:05+1 · 横浜線 普通
-    八王子 · 5 min available / 2 min required / 3 min spare
-  223u2 818H 八王子 08:10+1 立川 08:23+1 · 中央本線 中央特快
-    立川 · 2 min available / 2 min required / 0 min spare
-  652d2 765T 立川 08:25+1 拝島 08:40+1 · 青梅線 快速
-    拝島 · 12 min available / 2 min required / 10 min spare
-  706d2 873E/872H 拝島 08:52+1 川越 09:41+1 · 八高・川越線 普通
-    川越 · 4 min available / 2 min required / 2 min spare
-  628u2 966F 川越 09:45+1 大宮 10:09+1 · 埼京・川越線 快速
-    大宮 · 7 min available / 3 min required / 4 min spare
-  238d2 2828Y 大宮 10:16+1 籠原 11:04+1 · 高崎・上越線 快速
-    籠原 · 4 min available / 2 min required / 2 min spare
-  238d2 1846E 籠原 11:08+1 高崎 11:41+1 · 高崎・上越線 普通
-    高崎 · 3 min available / 2 min required / 1 min spare
-  238d2 529M 高崎 11:44+1 新前橋 11:54+1 · 高崎・上越線 普通
-    新前橋 · 31 min available / 2 min required / 29 min spare
-  237d2 637M 新前橋 12:25+1 伊勢崎 12:42+1 · 両毛線 普通
-    伊勢崎 · 25 min available / 2 min required / 23 min spare
-  237d2 447M 伊勢崎 13:07+1 小山 14:24+1 · 両毛線 普通
-    小山 · 42 min available / 4 min required / 38 min spare
-  246d2 753M 小山 15:06+1 友部 16:14+1 · 水戸線 普通
-    友部 · 6 min available / 2 min required / 4 min spare
-  240u2 422M 友部 16:20+1 柏 17:39+1 · 常磐線 普通
-    柏 · 6 min available / 2 min required / 4 min spare
-  641u2 1748E 柏 17:45+1 北小金 17:51+1 · 常磐線各駅停車 普通
-10:24 18:21+1
-  641u2 1022S 馬橋 10:24 松戸 10:30 · 常磐線各駅停車 普通
-    松戸 · 10 min available / 2 min required / 8 min spare
-  240u2 3156M 松戸 10:40 東京 11:04 · 常磐線 特別快速
-    東京 · 3 min available / 2 min required / 1 min spare
-  623u2 1082C 東京 11:07 田端 11:19 · 京浜東北・根岸線 快速
-    田端 · 2 min available / 2 min required / 0 min spare
-  630u2 1062G 田端 11:21 新宿 11:39 · 山手線 普通
+  221u2 1128M 木更津 21:05 蘇我 21:38 · 内房線 普通 千葉行
+    蘇我 · 7 min available / 2 min required / 5 min spare
+  624u2 2134Y 蘇我 21:45 東京 22:39 · 京葉線 普通 東京行
+    東京 · 15 min available / 7 min required / 8 min spare
+  222u2 2183F 東京 22:54 錦糸町 23:02 · 総武快速・横須賀線 快速 佐倉行
+    錦糸町 · 9 min available / 2 min required / 7 min spare
+  659d2 2235B 錦糸町 23:11 秋葉原 23:17 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 2 min available / 2 min required / 0 min spare
+  630d2 2221G 秋葉原 23:19 神田 23:21 · 山手線 普通 外回り（東京・品川方面） 環状運転
+    神田 · 5 min available / 2 min required / 3 min spare
+  658d2 2393T 神田 23:26 新宿 23:37 · 中央線快速 快速 高尾行
     新宿 · 4 min available / 2 min required / 2 min spare
-  658d2 1179T 新宿 11:43 国分寺 12:02 · 中央線快速 青梅特快
-    国分寺 · 10 min available / 2 min required / 8 min spare
-  658d2 1123H 国分寺 12:12 西国分寺 12:14 · 中央線快速 快速
-    西国分寺 · 11 min available / 2 min required / 9 min spare
-  708d2 1253E 西国分寺 12:25 武蔵浦和 12:51 · 武蔵野線 普通
-    武蔵浦和 · 10 min available / 2 min required / 8 min spare
-  628u2 1268F 武蔵浦和 13:01 赤羽 13:11 · 埼京・川越線 快速
-    赤羽 · 3 min available / 2 min required / 1 min spare
-  623u2 1108A 赤羽 13:14 南浦和 13:26 · 京浜東北・根岸線 快速
-    南浦和 · 8 min available / 2 min required / 6 min spare
-  708d2 1341E 南浦和 13:34 西船橋 14:20 · 武蔵野線 普通
-    西船橋 · 2 min available / 2 min required / 0 min spare
-  659u2 1318B 西船橋 14:22 千葉 14:46 · 中央・総武線各駅停車 普通
-    千葉 · 14 min available / 3 min required / 11 min spare
-  213d2 4251F 千葉 15:00 成田 15:30 · 総武本線・成田線 快速
-    成田 · 6 min available / 2 min required / 4 min spare
-  213d2 2461M 成田 15:36 松岸 16:53 · 総武本線・成田線 普通
-    松岸 · 38 min available / 2 min required / 36 min spare
-  213u2 380M 松岸 17:31 成東 18:26 · 総武本線・成田線 普通
-    成東 · 5 min available / 2 min required / 3 min spare
-  216u2 660M 成東 18:31 大網 18:51 · 東金線 普通
-    大網 · 7 min available / 2 min required / 5 min spare
-  220d2 283M 大網 18:58 茂原 19:11 · 外房線 普通
-    茂原 · 6 min available / 2 min required / 4 min spare
-  220d2 4693F 茂原 19:17 上総一ノ宮 19:24 · 外房線 快速
-    上総一ノ宮 · 17 min available / 2 min required / 15 min spare
-  220d2 2253M 上総一ノ宮 19:41 勝浦 20:12 · 外房線 普通
-    勝浦 · 21 min available / 2 min required / 19 min spare
-  220d2 5265M 勝浦 20:33 安房鴨川 21:02 · 外房線 普通
-    安房鴨川 · 16 min available / 2 min required / 14 min spare
-  221u2 2152M 安房鴨川 21:18 木更津 23:05 · 内房線 普通
-    木更津 · 3 min available / 2 min required / 1 min spare
-  221u2 1136M 木更津 23:08 蘇我 23:41 · 内房線 普通
-    蘇我 · 8 min available / 2 min required / 6 min spare
-  624u2 2334Y 蘇我 23:49 東京 00:38+1 · 京葉線 普通
-    東京 overnight wait · 266 min available / 7 min required / 259 min spare
-  222u2 565F 東京 05:04+1 錦糸町 05:12+1 · 総武快速・横須賀線 快速
-    錦糸町 · 3 min available / 2 min required / 1 min spare
-  659d2 485B 錦糸町 05:15+1 秋葉原 05:22+1 · 中央・総武線各駅停車 普通
-    秋葉原 · 9 min available / 2 min required / 7 min spare
-  630d2 401G 秋葉原 05:31+1 神田 05:33+1 · 山手線 普通
-    神田 · 12 min available / 2 min required / 10 min spare
-  658d2 559T 神田 05:45+1 新宿 05:59+1 · 中央線快速 快速
-    新宿 · 9 min available / 2 min required / 7 min spare
-  630u2 562G/662G 新宿 06:08+1 品川 06:29+1 · 山手線 普通
+  630u2 2204G/2304G 新宿 23:41 品川 00:00+1 · 山手線 普通 内回り（渋谷・品川方面） 池袋行
     品川 · 4 min available / 2 min required / 2 min spare
-  101d2 1821E 品川 06:33+1 川崎 06:41+1 · 東海道線 普通
-    川崎 · 10 min available / 2 min required / 8 min spare
-  703d2 643F 川崎 06:51+1 武蔵小杉 07:04+1 · 南武線 普通
-    武蔵小杉 · 12 min available / 6 min required / 6 min spare
-  222d2 585S 武蔵小杉 07:16+1 横浜 07:29+1 · 総武快速・横須賀線 普通
+  101d2 745M 品川 00:04+1 川崎 00:13+1 · 東海道線 普通 平塚行
+    川崎 overnight wait · 275 min available / 2 min required / 273 min spare
+  703d2 443F 川崎 04:48+1 武蔵小杉 05:00+1 · 南武線 普通 立川行
+    武蔵小杉 · 13 min available / 6 min required / 7 min spare
+  222d2 559S 武蔵小杉 05:13+1 横浜 05:25+1 · 総武快速・横須賀線 普通 久里浜行
+    横浜 · 2 min available / 2 min required / 0 min spare
+  623d2 532K 横浜 05:27+1 桜木町 05:31+1 · 京浜東北・根岸線 普通 桜木町行
+    桜木町 · 8 min available / 2 min required / 6 min spare
+  623d2 463A 桜木町 05:39+1 大船 06:06+1 · 京浜東北・根岸線 普通 大船行
+    大船 · 17 min available / 2 min required / 15 min spare
+  101d2 323M 大船 06:23+1 茅ケ崎 06:34+1 · 東海道線 普通 沼津行
+    茅ケ崎 · 15 min available / 2 min required / 13 min spare
+  103d2 675F 茅ケ崎 06:49+1 橋本 07:49+1 · 相模線 普通 橋本行
+    橋本 · 5 min available / 2 min required / 3 min spare
+  608d2 745K 橋本 07:54+1 八王子 08:05+1 · 横浜線 普通 八王子行
+    八王子 · 5 min available / 2 min required / 3 min spare
+  223u2 818H 八王子 08:10+1 立川 08:21+1 · 中央本線 中央特快 東京行
+    立川 · 4 min available / 2 min required / 2 min spare
+  652d2 765T 立川 08:25+1 拝島 08:40+1 · 青梅線 快速 青梅行
+    拝島 · 12 min available / 2 min required / 10 min spare
+  706d2 873E/872H 拝島 08:52+1 川越 09:41+1 · 八高・川越線 普通 川越行
+    川越 · 4 min available / 2 min required / 2 min spare
+  628u2 966F 川越 09:45+1 大宮 10:07+1 · 埼京・川越線 快速 新木場行
+    大宮 · 3 min available / 3 min required / 0 min spare
+  238d2 1846E 大宮 10:10+1 高崎 11:41+1 · 高崎・上越線 普通 高崎行
+    高崎 · 3 min available / 2 min required / 1 min spare
+  238d2 529M 高崎 11:44+1 新前橋 11:54+1 · 高崎・上越線 普通 長野原草津口行
+    新前橋 · 31 min available / 2 min required / 29 min spare
+  237d2 637M 新前橋 12:25+1 伊勢崎 12:42+1 · 両毛線 普通 伊勢崎行
+    伊勢崎 · 25 min available / 2 min required / 23 min spare
+  237d2 447M 伊勢崎 13:07+1 小山 14:24+1 · 両毛線 普通 小山行
+    小山 · 42 min available / 4 min required / 38 min spare
+  246d2 753M 小山 15:06+1 友部 16:14+1 · 水戸線 普通 友部行
+    友部 · 6 min available / 2 min required / 4 min spare
+  240u2 422M 友部 16:20+1 柏 17:39+1 · 常磐線 普通 上野行
+    柏 · 6 min available / 2 min required / 4 min spare
+  641u2 1748E 柏 17:45+1 北小金 17:51+1 · 常磐線各駅停車 普通 代々木上原行
+10:53 18:21+1
+  641u2 1026K 馬橋 10:53 松戸 10:58 · 常磐線各駅停車 普通 唐木田行
+    松戸 · 4 min available / 2 min required / 2 min spare
+  240u2 1160M 松戸 11:02 東京 11:30 · 常磐線 普通 品川行
+    東京 · 2 min available / 2 min required / 0 min spare
+  630u2 1166G 東京 11:32 新宿 12:05 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    新宿 · 2 min available / 2 min required / 0 min spare
+  658d2 1173T 新宿 12:07 国分寺 12:25 · 中央線快速 中央特快 大月行
+    国分寺 · 2 min available / 2 min required / 0 min spare
+  658d2 1191T 国分寺 12:27 西国分寺 12:29 · 中央線快速 快速 青梅行
+    西国分寺 · 6 min available / 2 min required / 4 min spare
+  708d2 1277E 西国分寺 12:35 武蔵浦和 13:00 · 武蔵野線 普通 南船橋行
+    武蔵浦和 · 4 min available / 2 min required / 2 min spare
+  628u2 1362K 武蔵浦和 13:04 赤羽 13:18 · 埼京・川越線 普通 新宿行
+    赤羽 · 6 min available / 2 min required / 4 min spare
+  623u2 1160C 赤羽 13:24 南浦和 13:36 · 京浜東北・根岸線 快速 大宮行
+    南浦和 · 8 min available / 2 min required / 6 min spare
+  708d2 1307E 南浦和 13:44 西船橋 14:28 · 武蔵野線 普通 南船橋行
+    西船橋 · 4 min available / 2 min required / 2 min spare
+  659u2 1302B 西船橋 14:32 千葉 14:56 · 中央・総武線各駅停車 普通 千葉行
+    千葉 · 4 min available / 3 min required / 1 min spare
+  213d2 4251F 千葉 15:00 成田 15:30 · 総武本線・成田線 快速 成田空港行
+    成田 · 6 min available / 2 min required / 4 min spare
+  213d2 2461M 成田 15:36 松岸 16:52 · 総武本線・成田線 普通 銚子行
+    松岸 · 39 min available / 2 min required / 37 min spare
+  213u2 380M 松岸 17:31 成東 18:26 · 総武本線・成田線 普通 千葉行
+    成東 · 5 min available / 2 min required / 3 min spare
+  216u2 660M 成東 18:31 大網 18:51 · 東金線 普通 大網行
+    大網 · 7 min available / 2 min required / 5 min spare
+  220d2 283M 大網 18:58 茂原 19:11 · 外房線 普通 茂原行
+    茂原 · 6 min available / 2 min required / 4 min spare
+  220d2 4693F 茂原 19:17 上総一ノ宮 19:24 · 外房線 快速 上総一ノ宮行
+    上総一ノ宮 · 17 min available / 2 min required / 15 min spare
+  220d2 2253M 上総一ノ宮 19:41 勝浦 20:12 · 外房線 普通 勝浦行
+    勝浦 · 21 min available / 2 min required / 19 min spare
+  220d2 5265M 勝浦 20:33 安房鴨川 21:02 · 外房線 普通 安房鴨川行
+    安房鴨川 · 16 min available / 2 min required / 14 min spare
+  221u2 2152M 安房鴨川 21:18 木更津 23:05 · 内房線 普通 木更津行
+    木更津 · 3 min available / 2 min required / 1 min spare
+  221u2 1136M 木更津 23:08 蘇我 23:39 · 内房線 普通 千葉行
+    蘇我 · 10 min available / 2 min required / 8 min spare
+  624u2 2334Y 蘇我 23:49 東京 00:38+1 · 京葉線 普通 東京行
+    東京 overnight wait · 266 min available / 7 min required / 259 min spare
+  222u2 565F 東京 05:04+1 錦糸町 05:11+1 · 総武快速・横須賀線 快速 成田空港行
+    錦糸町 · 4 min available / 2 min required / 2 min spare
+  659d2 485B 錦糸町 05:15+1 秋葉原 05:22+1 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 9 min available / 2 min required / 7 min spare
+  630d2 401G 秋葉原 05:31+1 神田 05:33+1 · 山手線 普通 外回り（東京・品川方面） 環状運転
+    神田 · 12 min available / 2 min required / 10 min spare
+  658d2 559T 神田 05:45+1 新宿 05:57+1 · 中央線快速 快速 高尾行
+    新宿 · 2 min available / 2 min required / 0 min spare
+  630u2 504G/604G 新宿 05:59+1 品川 06:19+1 · 山手線 普通 内回り（渋谷・品川方面） 環状運転
+    品川 · 4 min available / 2 min required / 2 min spare
+  623d2 509A 品川 06:23+1 川崎 06:37+1 · 京浜東北・根岸線 普通 大船行
+    川崎 · 5 min available / 2 min required / 3 min spare
+  703d2 637F 川崎 06:42+1 武蔵小杉 06:54+1 · 南武線 普通 稲城長沼行
+    武蔵小杉 · 6 min available / 6 min required / 0 min spare
+  102d2 2821Y 武蔵小杉 07:00+1 横浜 07:10+1 · 湘南新宿ライン 快速 小田原行
     横浜 · 5 min available / 2 min required / 3 min spare
-  623d2 613A 横浜 07:34+1 大船 08:05+1 · 京浜東北・根岸線 普通
-    大船 · 6 min available / 2 min required / 4 min spare
-  101d2 1527E 大船 08:11+1 茅ケ崎 08:22+1 · 東海道線 普通
-    茅ケ崎 · 8 min available / 2 min required / 6 min spare
-  103d2 879F 茅ケ崎 08:30+1 橋本 09:25+1 · 相模線 普通
-    橋本 · 3 min available / 2 min required / 1 min spare
-  608d2 827K 橋本 09:28+1 八王子 09:40+1 · 横浜線 普通
-    八王子 · 3 min available / 2 min required / 1 min spare
-  658u2 974T 八王子 09:43+1 立川 09:58+1 · 中央線快速 快速
-    立川 · 6 min available / 2 min required / 4 min spare
-  652d2 1011 立川 10:04+1 拝島 10:17+1 · 青梅線 普通
-    拝島 · 16 min available / 2 min required / 14 min spare
-  706d2 1067E/1066H 拝島 10:33+1 川越 11:23+1 · 八高・川越線 普通
-    川越 · 2 min available / 2 min required / 0 min spare
-  628u2 1136F 川越 11:25+1 大宮 11:49+1 · 埼京・川越線 快速
-    大宮 · 7 min available / 3 min required / 4 min spare
-  238d2 1856E 大宮 11:56+1 高崎 13:20+1 · 高崎・上越線 普通
-    高崎 · 17 min available / 2 min required / 15 min spare
-  237d2 449M 高崎 13:37+1 小山 15:23+1 · 両毛線 普通
+  623d2 561C 横浜 07:15+1 大船 07:46+1 · 京浜東北・根岸線 普通 大船行
+    大船 · 8 min available / 2 min required / 6 min spare
+  101d2 1525E 大船 07:54+1 茅ケ崎 08:06+1 · 東海道線 普通 小田原行
+    茅ケ崎 · 5 min available / 2 min required / 3 min spare
+  103d2 871F 茅ケ崎 08:11+1 橋本 09:07+1 · 相模線 普通 橋本行
+    橋本 · 6 min available / 2 min required / 4 min spare
+  608d2 805K 橋本 09:13+1 八王子 09:24+1 · 横浜線 普通 八王子行
+    八王子 · 8 min available / 2 min required / 6 min spare
+  658u2 956T 八王子 09:32+1 立川 09:42+1 · 中央線快速 中央特快 東京行
+    立川 · 4 min available / 2 min required / 2 min spare
+  652d2 847T 立川 09:46+1 拝島 10:00+1 · 青梅線 快速 青梅行
+    拝島 · 6 min available / 2 min required / 4 min spare
+  706d2 979E/978H 拝島 10:06+1 川越 10:53+1 · 八高・川越線 普通 川越行
+    川越 · 12 min available / 2 min required / 10 min spare
+  628u2 1182F 川越 11:05+1 大宮 11:27+1 · 埼京・川越線 快速 新木場行
+    大宮 · 9 min available / 3 min required / 6 min spare
+  238d2 1854E 大宮 11:36+1 籠原 12:26+1 · 高崎・上越線 普通 籠原行
+    籠原 · 8 min available / 2 min required / 6 min spare
+  238d2 4822Y 籠原 12:34+1 高崎 13:06+1 · 高崎・上越線 特別快速 高崎行
+    高崎 · 3 min available / 2 min required / 1 min spare
+  237d2 639M 高崎 13:09+1 伊勢崎 13:36+1 · 両毛線 普通 伊勢崎行
+    伊勢崎 · 31 min available / 2 min required / 29 min spare
+  237d2 449M 伊勢崎 14:07+1 小山 15:23+1 · 両毛線 普通 小山行
     小山 · 15 min available / 4 min required / 11 min spare
-  246d2 755M 小山 15:38+1 友部 16:41+1 · 水戸線 普通
+  246d2 755M 小山 15:38+1 友部 16:41+1 · 水戸線 普通 友部行
     友部 · 5 min available / 2 min required / 3 min spare
-  240u2 426M 友部 16:46+1 柏 18:05+1 · 常磐線 普通
+  240u2 426M 友部 16:46+1 柏 18:05+1 · 常磐線 普通 上野行
     柏 · 10 min available / 2 min required / 8 min spare
-  641u2 1820K 柏 18:15+1 北小金 18:21+1 · 常磐線各駅停車 普通
+  641u2 1820K 柏 18:15+1 北小金 18:21+1 · 常磐線各駅停車 普通 代々木上原行
 北小金 → 馬橋
 09:43 19:45+1
-  641d2 823S 北小金 09:43 我孫子 09:55 · 常磐線各駅停車 普通
+  641d2 823S 北小金 09:43 我孫子 09:55 · 常磐線各駅停車 普通 我孫子行
     我孫子 · 5 min available / 2 min required / 3 min spare
-  240d2 1147M 我孫子 10:00 土浦 10:34 · 常磐線 普通
+  240d2 1147M 我孫子 10:00 土浦 10:34 · 常磐線 普通 土浦行
     土浦 · 6 min available / 2 min required / 4 min spare
-  240d2 627M 土浦 10:40 友部 11:14 · 常磐線 普通
+  240d2 627M 土浦 10:40 友部 11:14 · 常磐線 普通 水戸行
     友部 · 9 min available / 2 min required / 7 min spare
-  246u2 746M 友部 11:23 小山 12:24 · 水戸線 普通
+  246u2 746M 友部 11:23 小山 12:24 · 水戸線 普通 小山行
     小山 · 38 min available / 4 min required / 34 min spare
-  237u2 452M 小山 13:02 高崎 14:49 · 両毛線 普通
+  237u2 452M 小山 13:02 高崎 14:49 · 両毛線 普通 高崎行
     高崎 · 3 min available / 2 min required / 1 min spare
-  238u2 1893E 高崎 14:52 大宮 16:15 · 高崎・上越線 普通
+  238u2 1893E 高崎 14:52 大宮 16:15 · 高崎・上越線 普通 熱海行（東京経由）
     大宮 · 16 min available / 3 min required / 13 min spare
-  628d2 1519F 大宮 16:31 川越 16:54 · 埼京・川越線 快速
+  628d2 1519F 大宮 16:31 川越 16:54 · 埼京・川越線 快速 川越行
     川越 · 14 min available / 2 min required / 12 min spare
-  706u2 1771H/1770E 川越 17:08 拝島 18:09 · 八高・川越線 普通
-    拝島 · 2 min available / 2 min required / 0 min spare
-  652u2 1746T 拝島 18:11 立川 18:23 · 青梅線 快速
+  706u2 1771H/1770E 川越 17:08 拝島 18:00 · 八高・川越線 普通 八王子行
+    拝島 · 11 min available / 2 min required / 9 min spare
+  652u2 1746T 拝島 18:11 立川 18:23 · 青梅線 快速 東京行
     立川 · 3 min available / 2 min required / 1 min spare
-  658d2 1781T 立川 18:26 八王子 18:38 · 中央線快速 快速
-    八王子 · 5 min available / 2 min required / 3 min spare
-  608u2 1804K 八王子 18:43 橋本 18:55 · 横浜線 普通
-    橋本 · 7 min available / 2 min required / 5 min spare
-  103u2 1978F 橋本 19:02 茅ケ崎 19:56 · 相模線 普通
+  658d2 1781T 立川 18:26 八王子 18:37 · 中央線快速 快速 高尾行
+    八王子 · 6 min available / 2 min required / 4 min spare
+  608u2 1804K 八王子 18:43 橋本 18:54 · 横浜線 普通 東神奈川行
+    橋本 · 8 min available / 2 min required / 6 min spare
+  103u2 1978F 橋本 19:02 茅ケ崎 19:56 · 相模線 普通 茅ケ崎行
     茅ケ崎 · 4 min available / 2 min required / 2 min spare
-  101u2 1936E 茅ケ崎 20:00 大船 20:14 · 東海道線 普通
-    大船 · 3 min available / 2 min required / 1 min spare
-  623u2 2008A 大船 20:17 横浜 20:48 · 京浜東北・根岸線 普通
+  101u2 1936E 茅ケ崎 20:00 大船 20:12 · 東海道線 普通 高崎行（東京経由）
+    大船 · 5 min available / 2 min required / 3 min spare
+  623u2 2008A 大船 20:17 横浜 20:48 · 京浜東北・根岸線 普通 南浦和行
     横浜 · 5 min available / 2 min required / 3 min spare
-  222u2 1962S 横浜 20:53 武蔵小杉 21:05 · 総武快速・横須賀線 普通
+  222u2 1962S 横浜 20:53 武蔵小杉 21:05 · 総武快速・横須賀線 普通 成田空港行
     武蔵小杉 · 12 min available / 6 min required / 6 min spare
-  703u2 2048F 武蔵小杉 21:17 川崎 21:29 · 南武線 普通
+  703u2 2048F 武蔵小杉 21:17 川崎 21:29 · 南武線 普通 川崎行
     川崎 · 4 min available / 2 min required / 2 min spare
-  623u2 2012A 川崎 21:33 品川 21:47 · 京浜東北・根岸線 普通
+  623u2 2012A 川崎 21:33 品川 21:47 · 京浜東北・根岸線 普通 大宮行
     品川 · 3 min available / 2 min required / 1 min spare
-  630d2 2031G/2131G 品川 21:50 新宿 22:11 · 山手線 普通
+  630d2 2031G/2131G 品川 21:50 新宿 22:11 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
     新宿 · 6 min available / 2 min required / 4 min spare
-  658u2 2166T 新宿 22:17 神田 22:29 · 中央線快速 中央特快
+  658u2 2166T 新宿 22:17 神田 22:29 · 中央線快速 中央特快 東京行
     神田 · 2 min available / 2 min required / 0 min spare
-  623u2 2170A 神田 22:31 秋葉原 22:33 · 京浜東北・根岸線 普通
+  623u2 2170A 神田 22:31 秋葉原 22:33 · 京浜東北・根岸線 普通 大宮行
     秋葉原 · 4 min available / 2 min required / 2 min spare
-  659u2 2186B 秋葉原 22:37 錦糸町 22:44 · 中央・総武線各駅停車 普通
+  659u2 2186B 秋葉原 22:37 錦糸町 22:44 · 中央・総武線各駅停車 普通 千葉行
     錦糸町 · 9 min available / 2 min required / 7 min spare
-  222d2 2190F 錦糸町 22:53 東京 23:01 · 総武快速・横須賀線 快速
+  222d2 2190F 錦糸町 22:53 東京 23:01 · 総武快速・横須賀線 快速 久里浜行
     東京 overnight wait · 354 min available / 7 min required / 347 min spare
-  624d2 437Y 東京 04:55+1 蘇我 05:45+1 · 京葉線 普通
+  624d2 437Y 東京 04:55+1 蘇我 05:45+1 · 京葉線 普通 蘇我行
     蘇我 · 8 min available / 2 min required / 6 min spare
-  221d2 127M 蘇我 05:53+1 君津 06:34+1 · 内房線 普通
+  221d2 127M 蘇我 05:53+1 君津 06:34+1 · 内房線 普通 君津行
     君津 · 20 min available / 2 min required / 18 min spare
-  221d2 129M 君津 06:54+1 安房鴨川 08:48+1 · 内房線 普通
+  221d2 129M 君津 06:54+1 安房鴨川 08:48+1 · 内房線 普通 安房鴨川行
     安房鴨川 · 29 min available / 2 min required / 27 min spare
-  220u2 2224M 安房鴨川 09:17+1 上総一ノ宮 10:18+1 · 外房線 普通
+  220u2 2224M 安房鴨川 09:17+1 上総一ノ宮 10:18+1 · 外房線 普通 上総一ノ宮行
     上総一ノ宮 · 3 min available / 2 min required / 1 min spare
-  220u2 4018F 上総一ノ宮 10:21+1 大網 10:36+1 · 外房線 快速
+  220u2 4018F 上総一ノ宮 10:21+1 大網 10:36+1 · 外房線 快速 東京行
     大網 · 46 min available / 2 min required / 44 min spare
-  216d2 1643M 大網 11:22+1 成東 11:39+1 · 東金線 普通
+  216d2 1643M 大網 11:22+1 成東 11:39+1 · 東金線 普通 成東行
     成東 · 21 min available / 2 min required / 19 min spare
-  213d2 345M 成東 12:00+1 松岸 12:59+1 · 総武本線・成田線 普通
-    松岸 · 12 min available / 2 min required / 10 min spare
-  213u2 2452M 松岸 13:11+1 成田 14:25+1 · 総武本線・成田線 普通
+  213d2 345M 成東 12:00+1 松岸 12:58+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 13 min available / 2 min required / 11 min spare
+  213u2 2452M 松岸 13:11+1 成田 14:25+1 · 総武本線・成田線 普通 成田行
     成田 · 21 min available / 2 min required / 19 min spare
-  213u2 1454M 成田 14:46+1 千葉 15:17+1 · 総武本線・成田線 普通
+  213u2 1454M 成田 14:46+1 千葉 15:17+1 · 総武本線・成田線 普通 千葉行
     千葉 · 9 min available / 2 min required / 7 min spare
-  222d2 1558F 千葉 15:26+1 船橋 15:40+1 · 総武快速・横須賀線 快速
+  222d2 1558F 千葉 15:26+1 船橋 15:40+1 · 総武快速・横須賀線 快速 久里浜行
     船橋 · 4 min available / 2 min required / 2 min spare
-  659d2 1507C 船橋 15:44+1 西船橋 15:48+1 · 中央・総武線各駅停車 普通
-    西船橋 · 8 min available / 2 min required / 6 min spare
-  708u2 1516E 西船橋 15:56+1 南浦和 16:40+1 · 武蔵野線 普通
-    南浦和 · 6 min available / 2 min required / 4 min spare
-  623d2 1633B 南浦和 16:46+1 赤羽 16:58+1 · 京浜東北・根岸線 普通
-    赤羽 · 3 min available / 2 min required / 1 min spare
-  628d2 1643K 赤羽 17:01+1 武蔵浦和 17:16+1 · 埼京・川越線 普通
-    武蔵浦和 · 7 min available / 2 min required / 5 min spare
-  708u2 1638E 武蔵浦和 17:23+1 西国分寺 17:49+1 · 武蔵野線 普通
-    西国分寺 · 2 min available / 2 min required / 0 min spare
-  658u2 1766T 西国分寺 17:51+1 国分寺 17:57+1 · 中央線快速 快速
-    国分寺 · 5 min available / 2 min required / 3 min spare
-  658u2 1722T 国分寺 18:02+1 新宿 18:23+1 · 中央線快速 特別快速 ホリデー快速おくたま6号
-    新宿 · 4 min available / 2 min required / 2 min spare
-  630d2 1861G 新宿 18:27+1 東京 19:01+1 · 山手線 普通
-    東京 · 2 min available / 2 min required / 0 min spare
-  240d2 1231M 東京 19:03+1 松戸 19:31+1 · 常磐線 普通
-    松戸 · 9 min available / 2 min required / 7 min spare
-  641d2 1843S 松戸 19:40+1 馬橋 19:45+1 · 常磐線各駅停車 普通
-11:48 20:36+1
-  641d2 1045E 北小金 11:48 我孫子 12:00 · 常磐線各駅停車 普通
-    我孫子 · 7 min available / 2 min required / 5 min spare
-  240d2 1159M 我孫子 12:07 土浦 12:45 · 常磐線 普通
-    土浦 · 3 min available / 2 min required / 1 min spare
-  240d2 635M 土浦 12:48 友部 13:18 · 常磐線 普通
-    友部 · 5 min available / 2 min required / 3 min spare
-  246u2 750M 友部 13:23 小山 14:24 · 水戸線 普通
-    小山 · 38 min available / 4 min required / 34 min spare
-  237u2 456M 小山 15:02 高崎 17:09 · 両毛線 普通
-    高崎 · 3 min available / 2 min required / 1 min spare
-  238u2 2853Y 高崎 17:12 大宮 18:33 · 高崎・上越線 快速
-    大宮 · 12 min available / 3 min required / 9 min spare
-  628d2 1767K 大宮 18:45 川越 19:04 · 埼京・川越線 普通
-    川越 · 15 min available / 2 min required / 13 min spare
-  706u2 1965H/1964E 川越 19:19 拝島 20:20 · 八高・川越線 普通
-    拝島 · 4 min available / 2 min required / 2 min spare
-  652u2 2094T 拝島 20:24 立川 20:36 · 青梅線 快速
-    立川 · 4 min available / 2 min required / 2 min spare
-  223d2 1991T 立川 20:40 八王子 20:52 · 中央本線 中央特快
-    八王子 · 7 min available / 2 min required / 5 min spare
-  608u2 2020K 八王子 20:59 橋本 21:11 · 横浜線 普通
-    橋本 · 20 min available / 2 min required / 18 min spare
-  103u2 2172F 橋本 21:31 茅ケ崎 22:28 · 相模線 普通
-    茅ケ崎 · 5 min available / 2 min required / 3 min spare
-  101u2 2870Y 茅ケ崎 22:33 大船 22:45 · 東海道線 快速
-    大船 · 12 min available / 2 min required / 10 min spare
-  623u2 2276C 大船 22:57 横浜 23:28 · 京浜東北・根岸線 普通
-    横浜 · 2 min available / 2 min required / 0 min spare
-  222u2 2248S 横浜 23:30 武蔵小杉 23:43 · 総武快速・横須賀線 普通
-    武蔵小杉 · 15 min available / 6 min required / 9 min spare
-  703u2 2336F 武蔵小杉 23:58 川崎 00:10+1 · 南武線 普通
-    川崎 · 3 min available / 2 min required / 1 min spare
-  623u2 2306A 川崎 00:13+1 品川 00:30+1 · 京浜東北・根岸線 普通
-    品川 · 8 min available / 2 min required / 6 min spare
-  630d2 2309G 品川 00:38+1 大崎 00:40+1 · 山手線 普通
-    大崎 overnight wait · 228 min available / 2 min required / 226 min spare
-  630d2 403G 大崎 04:28+1 新宿 04:44+1 · 山手線 普通
-    新宿 · 13 min available / 2 min required / 11 min spare
-  658u2 456T 新宿 04:57+1 神田 05:09+1 · 中央線快速 快速
-    神田 · 8 min available / 2 min required / 6 min spare
-  623u2 416B 神田 05:17+1 秋葉原 05:19+1 · 京浜東北・根岸線 普通
-    秋葉原 · 16 min available / 2 min required / 14 min spare
-  659u2 450B 秋葉原 05:35+1 錦糸町 05:41+1 · 中央・総武線各駅停車 普通
-    錦糸町 · 27 min available / 2 min required / 25 min spare
-  222d2 550F 錦糸町 06:08+1 東京 06:16+1 · 総武快速・横須賀線 快速
-    東京 · 9 min available / 7 min required / 2 min spare
-  624d2 633Y 東京 06:25+1 蘇我 07:15+1 · 京葉線 普通
-    蘇我 · 9 min available / 2 min required / 7 min spare
-  221d2 137M 蘇我 07:24+1 上総湊 08:28+1 · 内房線 普通
-    上総湊 · 32 min available / 2 min required / 30 min spare
-  221d2 2127M 上総湊 09:00+1 安房鴨川 10:21+1 · 内房線 普通
-    安房鴨川 · 13 min available / 2 min required / 11 min spare
-  220u2 2226M 安房鴨川 10:34+1 上総一ノ宮 11:34+1 · 外房線 普通
-    上総一ノ宮 · 4 min available / 2 min required / 2 min spare
-  220u2 4110A 上総一ノ宮 11:38+1 大網 11:59+1 · 外房線 快速
-    大網 · 23 min available / 2 min required / 21 min spare
-  216d2 1645M 大網 12:22+1 成東 12:39+1 · 東金線 普通
-    成東 · 25 min available / 2 min required / 23 min spare
-  213d2 349M 成東 13:04+1 松岸 13:53+1 · 総武本線・成田線 普通
-    松岸 · 16 min available / 2 min required / 14 min spare
-  213u2 456M 松岸 14:09+1 千葉 16:16+1 · 総武本線・成田線 普通
-    千葉 · 7 min available / 2 min required / 5 min spare
-  222d2 1684F 千葉 16:23+1 船橋 16:37+1 · 総武快速・横須賀線 快速
-    船橋 · 2 min available / 2 min required / 0 min spare
-  659d2 1691B 船橋 16:39+1 西船橋 16:43+1 · 中央・総武線各駅停車 普通
-    西船橋 · 6 min available / 2 min required / 4 min spare
-  708u2 1610E 西船橋 16:49+1 南浦和 17:33+1 · 武蔵野線 普通
-    南浦和 · 3 min available / 2 min required / 1 min spare
-  623d2 1707A 南浦和 17:36+1 赤羽 17:48+1 · 京浜東北・根岸線 普通
-    赤羽 · 5 min available / 2 min required / 3 min spare
-  628d2 1751K 赤羽 17:53+1 武蔵浦和 18:08+1 · 埼京・川越線 普通
-    武蔵浦和 · 5 min available / 2 min required / 3 min spare
-  708u2 1680E 武蔵浦和 18:13+1 西国分寺 18:39+1 · 武蔵野線 普通
-    西国分寺 · 2 min available / 2 min required / 0 min spare
-  658u2 1818H 西国分寺 18:41+1 新宿 19:13+1 · 中央線快速 快速
-    新宿 · 5 min available / 2 min required / 3 min spare
-  630d2 1933G 新宿 19:18+1 東京 19:51+1 · 山手線 普通
-    東京 · 2 min available / 2 min required / 0 min spare
-  623u2 1920A 東京 19:53+1 日暮里 20:05+1 · 京浜東北・根岸線 普通
-    日暮里 · 2 min available / 2 min required / 0 min spare
-  642d2 2071H 日暮里 20:07+1 松戸 20:23+1 · 常磐線快速 快速
-    松戸 · 9 min available / 2 min required / 7 min spare
-  641d2 1905K 松戸 20:32+1 馬橋 20:36+1 · 常磐線各駅停車 普通
-12:48 21:46+1
-  641d2 1121S 北小金 12:48 我孫子 13:00 · 常磐線各駅停車 普通
-    我孫子 · 7 min available / 2 min required / 5 min spare
-  240d2 1165M 我孫子 13:07 土浦 13:45 · 常磐線 普通
-    土浦 · 3 min available / 2 min required / 1 min spare
-  240d2 639M 土浦 13:48 友部 14:18 · 常磐線 普通
-    友部 · 5 min available / 2 min required / 3 min spare
-  246u2 752M 友部 14:23 小山 15:24 · 水戸線 普通
-    小山 · 38 min available / 4 min required / 34 min spare
-  237u2 460M 小山 16:02 高崎 17:56 · 両毛線 普通
-    高崎 · 3 min available / 2 min required / 1 min spare
-  238u2 1935E 高崎 17:59 大宮 19:25 · 高崎・上越線 普通
-    大宮 · 6 min available / 3 min required / 3 min spare
-  628d2 1805F 大宮 19:31 川越 19:54 · 埼京・川越線 快速
-    川越 · 6 min available / 2 min required / 4 min spare
-  706u2 2061H/2060E 川越 20:00 拝島 20:52 · 八高・川越線 普通
-    拝島 · 2 min available / 2 min required / 0 min spare
-  652u2 2074T 拝島 20:54 立川 21:06 · 青梅線 快速
-    立川 · 8 min available / 2 min required / 6 min spare
-  658d2 2089T 立川 21:14 八王子 21:25 · 中央線快速 中央特快
-    八王子 · 8 min available / 2 min required / 6 min spare
-  608u2 2140K 八王子 21:33 橋本 21:45 · 横浜線 普通
-    橋本 · 12 min available / 2 min required / 10 min spare
-  103u2 2160F 橋本 21:57 茅ケ崎 22:57 · 相模線 普通
-    茅ケ崎 · 14 min available / 2 min required / 12 min spare
-  101u2 730M 茅ケ崎 23:11 大船 23:22 · 東海道線 普通
-    大船 · 7 min available / 2 min required / 5 min spare
-  623u2 2306A 大船 23:29 横浜 00:00+1 · 京浜東北・根岸線 普通
-    横浜 overnight wait · 322 min available / 2 min required / 320 min spare
-  222u2 462S 横浜 05:22+1 武蔵小杉 05:34+1 · 総武快速・横須賀線 普通
-    武蔵小杉 · 7 min available / 6 min required / 1 min spare
-  703u2 544F 武蔵小杉 05:41+1 川崎 05:54+1 · 南武線 普通
-    川崎 · 2 min available / 2 min required / 0 min spare
-  623u2 556B 川崎 05:56+1 品川 06:11+1 · 京浜東北・根岸線 普通
-    品川 · 10 min available / 2 min required / 8 min spare
-  630d2 505G/605G 品川 06:21+1 新宿 06:40+1 · 山手線 普通
-    新宿 · 4 min available / 2 min required / 2 min spare
-  658u2 586T 新宿 06:44+1 神田 06:56+1 · 中央線快速 快速
-    神田 · 3 min available / 2 min required / 1 min spare
-  630u2 600G 神田 06:59+1 秋葉原 07:01+1 · 山手線 普通
-    秋葉原 · 4 min available / 2 min required / 2 min spare
-  659u2 624B 秋葉原 07:05+1 錦糸町 07:12+1 · 中央・総武線各駅停車 普通
-    錦糸町 · 2 min available / 2 min required / 0 min spare
-  222d2 616F 錦糸町 07:14+1 東京 07:22+1 · 総武快速・横須賀線 快速
-    東京 · 14 min available / 7 min required / 7 min spare
-  624d2 721Y 東京 07:36+1 蘇我 08:25+1 · 京葉線 普通
-    蘇我 · 6 min available / 2 min required / 4 min spare
-  221d2 145M 蘇我 08:31+1 木更津 09:03+1 · 内房線 普通
-    木更津 · 19 min available / 2 min required / 17 min spare
-  221d2 2659F 木更津 09:22+1 君津 09:29+1 · 内房線 快速
-    君津 · 10 min available / 2 min required / 8 min spare
-  221d2+220u2 3129M/3228M 君津 09:39+1 上総一ノ宮 12:30+1 · 内房線 → 外房線 普通
-    上総一ノ宮 · 9 min available / 2 min required / 7 min spare
-  220u2 4236A 上総一ノ宮 12:39+1 大網 13:00+1 · 外房線 快速
-    大網 · 22 min available / 2 min required / 20 min spare
-  216d2 1647M 大網 13:22+1 成東 13:39+1 · 東金線 普通
-    成東 · 21 min available / 2 min required / 19 min spare
-  213d2 353M 成東 14:00+1 松岸 14:47+1 · 総武本線・成田線 普通
-    松岸 · 23 min available / 2 min required / 21 min spare
-  213u2 458M 松岸 15:10+1 千葉 17:15+1 · 総武本線・成田線 普通
-    千葉 · 7 min available / 2 min required / 5 min spare
-  222d2 1662F 千葉 17:22+1 船橋 17:41+1 · 総武快速・横須賀線 快速
-    船橋 · 3 min available / 2 min required / 1 min spare
-  659d2 1715B 船橋 17:44+1 西船橋 17:48+1 · 中央・総武線各駅停車 普通
-    西船橋 · 5 min available / 2 min required / 3 min spare
-  708u2 1718E 西船橋 17:53+1 南浦和 18:38+1 · 武蔵野線 普通
-    南浦和 · 3 min available / 2 min required / 1 min spare
-  623d2 1883C 南浦和 18:41+1 赤羽 18:53+1 · 京浜東北・根岸線 普通
-    赤羽 · 3 min available / 2 min required / 1 min spare
-  628d2 1887K 赤羽 18:56+1 武蔵浦和 19:12+1 · 埼京・川越線 普通
-    武蔵浦和 · 12 min available / 2 min required / 10 min spare
-  708u2 1834E 武蔵浦和 19:24+1 西国分寺 19:50+1 · 武蔵野線 普通
-    西国分寺 · 3 min available / 2 min required / 1 min spare
-  658u2 1992T 西国分寺 19:53+1 新宿 20:25+1 · 中央線快速 快速
-    新宿 · 2 min available / 2 min required / 0 min spare
-  628d2 2087K 新宿 20:27+1 池袋 20:33+1 · 埼京・川越線 普通
-    池袋 · 4 min available / 2 min required / 2 min spare
-  630d2 2019G 池袋 20:37+1 東京 21:02+1 · 山手線 普通
-    東京 · 3 min available / 2 min required / 1 min spare
-  623u2 1934B 東京 21:05+1 上野 21:13+1 · 京浜東北・根岸線 普通
-    上野 · 2 min available / 2 min required / 0 min spare
-  240d2 1247M 上野 21:15+1 松戸 21:35+1 · 常磐線 普通
-    松戸 · 7 min available / 2 min required / 5 min spare
-  641d2 2017K 松戸 21:42+1 馬橋 21:46+1 · 常磐線各駅停車 普通
-15:29 22:53+1
-  641d2 1421S 北小金 15:29 我孫子 15:42 · 常磐線各駅停車 普通
-    我孫子 · 3 min available / 2 min required / 1 min spare
-  240d2 383M 我孫子 15:45 友部 17:06 · 常磐線 普通
-    友部 · 12 min available / 2 min required / 10 min spare
-  246u2 762M 友部 17:18 小山 18:23 · 水戸線 普通
-    小山 · 7 min available / 4 min required / 3 min spare
-  237u2 470M 小山 18:30 高崎 20:19 · 両毛線 普通
-    高崎 · 17 min available / 2 min required / 15 min spare
-  238u2 1951E 高崎 20:36 大宮 21:55 · 高崎・上越線 普通
-    大宮 · 16 min available / 3 min required / 13 min spare
-  628d2 2107F 大宮 22:11 川越 22:33 · 埼京・川越線 快速
-    川越 · 13 min available / 2 min required / 11 min spare
-  706u2 2267H/2266E 川越 22:46 拝島 23:31 · 八高・川越線 普通
-    拝島 · 6 min available / 2 min required / 4 min spare
-  652u2 2344 拝島 23:37 立川 23:49 · 青梅線 普通
-    立川 · 5 min available / 2 min required / 3 min spare
-  658d2 2327T 立川 23:54 八王子 00:05+1 · 中央線快速 快速
-    八王子 overnight wait · 288 min available / 2 min required / 286 min spare
-  608u2 446K 八王子 04:53+1 橋本 05:05+1 · 横浜線 普通
-    橋本 · 7 min available / 2 min required / 5 min spare
-  103u2 568F 橋本 05:12+1 茅ケ崎 06:04+1 · 相模線 普通
-    茅ケ崎 · 3 min available / 2 min required / 1 min spare
-  101u2 1524E 茅ケ崎 06:07+1 大船 06:21+1 · 東海道線 普通
-    大船 · 3 min available / 2 min required / 1 min spare
-  623u2 600A 大船 06:24+1 横浜 06:56+1 · 京浜東北・根岸線 普通
-    横浜 · 5 min available / 2 min required / 3 min spare
-  222u2 628S 横浜 07:01+1 武蔵小杉 07:14+1 · 総武快速・横須賀線 普通
-    武蔵小杉 · 7 min available / 6 min required / 1 min spare
-  703u2 628F 武蔵小杉 07:21+1 川崎 07:33+1 · 南武線 普通
-    川崎 · 3 min available / 2 min required / 1 min spare
-  101u2 3622E 川崎 07:36+1 品川 07:45+1 · 東海道線 快速 ラビット
-    品川 · 6 min available / 2 min required / 4 min spare
-  630d2 607G 品川 07:51+1 大崎 07:53+1 · 山手線 普通
-    大崎 · 2 min available / 2 min required / 0 min spare
-  102u2 2522Y 大崎 07:55+1 新宿 08:08+1 · 湘南新宿ライン 普通
-    新宿 · 2 min available / 2 min required / 0 min spare
-  658u2 682T 新宿 08:10+1 神田 08:22+1 · 中央線快速 快速
-    神田 · 4 min available / 2 min required / 2 min spare
-  623u2 744B 神田 08:26+1 秋葉原 08:28+1 · 京浜東北・根岸線 普通
-    秋葉原 · 2 min available / 2 min required / 0 min spare
-  659u2 748B 秋葉原 08:30+1 錦糸町 08:37+1 · 中央・総武線各駅停車 普通
-    錦糸町 · 4 min available / 2 min required / 2 min spare
-  222d2 752F 錦糸町 08:41+1 東京 08:49+1 · 総武快速・横須賀線 快速
-    東京 · 14 min available / 7 min required / 7 min spare
-  624d2 931A 東京 09:03+1 蘇我 09:45+1 · 京葉線 快速
-    蘇我 · 2 min available / 2 min required / 0 min spare
-  221d2 3853F 蘇我 09:47+1 君津 10:25+1 · 内房線 快速
-    君津 · 12 min available / 2 min required / 10 min spare
-  221d2+220u2 3131M/3230M 君津 10:37+1 上総一ノ宮 13:33+1 · 内房線 → 外房線 普通
-    上総一ノ宮 · 6 min available / 2 min required / 4 min spare
-  220u2 4306A 上総一ノ宮 13:39+1 大網 14:00+1 · 外房線 快速
-    大網 · 22 min available / 2 min required / 20 min spare
-  216d2 1649M 大網 14:22+1 成東 14:40+1 · 東金線 普通
-    成東 · 2 min available / 2 min required / 0 min spare
-  213d2 355M 成東 14:42+1 松岸 15:35+1 · 総武本線・成田線 普通
-    松岸 · 37 min available / 2 min required / 35 min spare
-  213u2 2462M 松岸 16:12+1 成田 17:29+1 · 総武本線・成田線 普通
-    成田 · 19 min available / 2 min required / 17 min spare
-  213u2 1464M 成田 17:48+1 千葉 18:25+1 · 総武本線・成田線 普通
-    千葉 · 5 min available / 2 min required / 3 min spare
-  222d2 1848F 千葉 18:30+1 船橋 18:44+1 · 総武快速・横須賀線 快速
-    船橋 · 5 min available / 2 min required / 3 min spare
-  659d2 1841B 船橋 18:49+1 西船橋 18:53+1 · 中央・総武線各駅停車 普通
+  659d2 1507C 船橋 15:44+1 西船橋 15:47+1 · 中央・総武線各駅停車 普通 三鷹行
     西船橋 · 9 min available / 2 min required / 7 min spare
-  708u2 1850E 西船橋 19:02+1 南浦和 19:47+1 · 武蔵野線 普通
+  708u2 1516E 西船橋 15:56+1 南浦和 16:40+1 · 武蔵野線 普通 府中本町行
     南浦和 · 6 min available / 2 min required / 4 min spare
-  623d2 1957B 南浦和 19:53+1 赤羽 20:05+1 · 京浜東北・根岸線 普通
+  623d2 1633B 南浦和 16:46+1 赤羽 16:58+1 · 京浜東北・根岸線 普通 鶴見行
     赤羽 · 3 min available / 2 min required / 1 min spare
-  628d2 1949F 赤羽 20:08+1 武蔵浦和 20:18+1 · 埼京・川越線 快速
-    武蔵浦和 · 3 min available / 2 min required / 1 min spare
-  708u2 1930E 武蔵浦和 20:21+1 西国分寺 20:47+1 · 武蔵野線 普通
-    西国分寺 · 4 min available / 2 min required / 2 min spare
-  658u2 2068T 西国分寺 20:51+1 新宿 21:23+1 · 中央線快速 快速
-    新宿 · 4 min available / 2 min required / 2 min spare
-  628d2 2137K 新宿 21:27+1 池袋 21:33+1 · 埼京・川越線 普通
-    池袋 · 5 min available / 2 min required / 3 min spare
-  630d2 2101G 池袋 21:38+1 東京 22:03+1 · 山手線 普通
+  628d2 1643K 赤羽 17:01+1 武蔵浦和 17:16+1 · 埼京・川越線 普通 武蔵浦和行
+    武蔵浦和 · 7 min available / 2 min required / 5 min spare
+  708u2 1638E 武蔵浦和 17:23+1 西国分寺 17:49+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 2 min available / 2 min required / 0 min spare
+  658u2 1766T 西国分寺 17:51+1 三鷹 18:07+1 · 中央線快速 快速 東京行
+    三鷹 · 2 min available / 2 min required / 0 min spare
+  658u2 1722T 三鷹 18:09+1 新宿 18:22+1 · 中央線快速 特別快速 ホリデー快速おくたま6号 東京行
+    新宿 · 2 min available / 2 min required / 0 min spare
+  630d2 1821G 新宿 18:24+1 東京 18:57+1 · 山手線 普通 外回り（池袋・上野方面） 環状運転
     東京 · 2 min available / 2 min required / 0 min spare
-  630u2 2114G 東京 22:05+1 日暮里 22:17+1 · 山手線 普通
+  630u2 1800G 東京 18:59+1 日暮里 19:11+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    日暮里 · 3 min available / 2 min required / 1 min spare
+  240d2 1231M 日暮里 19:14+1 松戸 19:30+1 · 常磐線 普通 勝田行
+    松戸 · 10 min available / 2 min required / 8 min spare
+  641d2 1843S 松戸 19:40+1 馬橋 19:45+1 · 常磐線各駅停車 普通 我孫子行
+11:48 20:36+1
+  641d2 1045E 北小金 11:48 我孫子 12:00 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 7 min available / 2 min required / 5 min spare
+  240d2 1159M 我孫子 12:07 土浦 12:45 · 常磐線 普通 土浦行
+    土浦 · 3 min available / 2 min required / 1 min spare
+  240d2 635M 土浦 12:48 友部 13:18 · 常磐線 普通 水戸行
+    友部 · 5 min available / 2 min required / 3 min spare
+  246u2 750M 友部 13:23 小山 14:24 · 水戸線 普通 小山行
+    小山 · 38 min available / 4 min required / 34 min spare
+  237u2 456M 小山 15:02 高崎 17:09 · 両毛線 普通 高崎行
+    高崎 · 3 min available / 2 min required / 1 min spare
+  238u2 2853Y 高崎 17:12 大宮 18:33 · 高崎・上越線 快速 平塚行（新宿経由）
+    大宮 · 12 min available / 3 min required / 9 min spare
+  628d2 1767K 大宮 18:45 川越 19:04 · 埼京・川越線 普通 川越行
+    川越 · 15 min available / 2 min required / 13 min spare
+  706u2 1965H/1964E 川越 19:19 拝島 20:15 · 八高・川越線 普通 八王子行
+    拝島 · 4 min available / 2 min required / 2 min spare
+  652u2 1946 拝島 20:19 立川 20:30 · 青梅線 普通 立川行
+    立川 · 2 min available / 2 min required / 0 min spare
+  223d2 2640M 立川 20:32 八王子 20:43 · 中央本線 普通 むさしの号 八王子行
+    八王子 · 5 min available / 2 min required / 3 min spare
+  608u2 2004K 八王子 20:48 橋本 20:59 · 横浜線 普通 東神奈川行
+    橋本 · 10 min available / 2 min required / 8 min spare
+  103u2 2174F 橋本 21:09 茅ケ崎 22:08 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 5 min available / 2 min required / 3 min spare
+  101u2 1674E 茅ケ崎 22:13 大船 22:24 · 東海道線 普通 宇都宮行（東京経由）
+    大船 · 10 min available / 2 min required / 8 min spare
+  623u2 2224A 大船 22:34 横浜 23:05 · 京浜東北・根岸線 普通 大宮行
+    横浜 · 2 min available / 2 min required / 0 min spare
+  222u2 2220S 横浜 23:07 武蔵小杉 23:19 · 総武快速・横須賀線 普通 千葉行
+    武蔵小杉 · 10 min available / 6 min required / 4 min spare
+  703u2 2248F 武蔵小杉 23:29 川崎 23:41 · 南武線 普通 川崎行
+    川崎 · 4 min available / 2 min required / 2 min spare
+  101u2 730M 川崎 23:45 品川 23:55 · 東海道線 普通 品川行
+    品川 · 4 min available / 2 min required / 2 min spare
+  630d2 2223G/2423G 品川 23:59 新宿 00:20+1 · 山手線 普通 外回り（渋谷・新宿方面） 池袋行
+    新宿 overnight wait · 277 min available / 2 min required / 275 min spare
+  658u2 456T 新宿 04:57+1 神田 05:09+1 · 中央線快速 快速 東京行
+    神田 · 8 min available / 2 min required / 6 min spare
+  623u2 416B 神田 05:17+1 秋葉原 05:19+1 · 京浜東北・根岸線 普通 大宮行
+    秋葉原 · 16 min available / 2 min required / 14 min spare
+  659u2 450B 秋葉原 05:35+1 錦糸町 05:41+1 · 中央・総武線各駅停車 普通 千葉行
+    錦糸町 · 27 min available / 2 min required / 25 min spare
+  222d2 550F 錦糸町 06:08+1 東京 06:16+1 · 総武快速・横須賀線 快速 久里浜行
+    東京 · 9 min available / 7 min required / 2 min spare
+  624d2 633Y 東京 06:25+1 蘇我 07:15+1 · 京葉線 普通 蘇我行
+    蘇我 · 9 min available / 2 min required / 7 min spare
+  221d2 137M 蘇我 07:24+1 上総湊 08:28+1 · 内房線 普通 上総湊行
+    上総湊 · 32 min available / 2 min required / 30 min spare
+  221d2 2127M 上総湊 09:00+1 安房鴨川 10:21+1 · 内房線 普通 安房鴨川行
+    安房鴨川 · 13 min available / 2 min required / 11 min spare
+  220u2 2226M 安房鴨川 10:34+1 上総一ノ宮 11:34+1 · 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 4 min available / 2 min required / 2 min spare
+  220u2 4110A 上総一ノ宮 11:38+1 大網 11:59+1 · 外房線 快速 東京行（京葉線経由）
+    大網 · 23 min available / 2 min required / 21 min spare
+  216d2 1645M 大網 12:22+1 成東 12:39+1 · 東金線 普通 成東行
+    成東 · 25 min available / 2 min required / 23 min spare
+  213d2 349M 成東 13:04+1 松岸 13:52+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 17 min available / 2 min required / 15 min spare
+  213u2 456M 松岸 14:09+1 千葉 16:16+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 7 min available / 2 min required / 5 min spare
+  222d2 1684F 千葉 16:23+1 船橋 16:36+1 · 総武快速・横須賀線 快速 久里浜行
+    船橋 · 3 min available / 2 min required / 1 min spare
+  659d2 1691B 船橋 16:39+1 西船橋 16:42+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 7 min available / 2 min required / 5 min spare
+  708u2 1610E 西船橋 16:49+1 南浦和 17:33+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 3 min available / 2 min required / 1 min spare
+  623d2 1707A 南浦和 17:36+1 赤羽 17:48+1 · 京浜東北・根岸線 普通 大船行
+    赤羽 · 5 min available / 2 min required / 3 min spare
+  628d2 1751K 赤羽 17:53+1 武蔵浦和 18:07+1 · 埼京・川越線 普通 大宮行
+    武蔵浦和 · 6 min available / 2 min required / 4 min spare
+  708u2 1680E 武蔵浦和 18:13+1 西国分寺 18:39+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 2 min available / 2 min required / 0 min spare
+  658u2 1818H 西国分寺 18:41+1 新宿 19:12+1 · 中央線快速 快速 東京行
+    新宿 · 2 min available / 2 min required / 0 min spare
+  630d2 1801G 新宿 19:14+1 東京 19:47+1 · 山手線 普通 外回り（池袋・上野方面） 環状運転
+    東京 · 3 min available / 2 min required / 1 min spare
+  623u2 1828B 東京 19:50+1 日暮里 20:02+1 · 京浜東北・根岸線 普通 大宮行
+    日暮里 · 5 min available / 2 min required / 3 min spare
+  642d2 2071H 日暮里 20:07+1 松戸 20:23+1 · 常磐線快速 快速 成田行
+    松戸 · 9 min available / 2 min required / 7 min spare
+  641d2 1905K 松戸 20:32+1 馬橋 20:36+1 · 常磐線各駅停車 普通 我孫子行
+12:48 21:38+1
+  641d2 1121S 北小金 12:48 我孫子 13:00 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 7 min available / 2 min required / 5 min spare
+  240d2 1165M 我孫子 13:07 土浦 13:45 · 常磐線 普通 土浦行
+    土浦 · 3 min available / 2 min required / 1 min spare
+  240d2 639M 土浦 13:48 友部 14:18 · 常磐線 普通 いわき行
+    友部 · 5 min available / 2 min required / 3 min spare
+  246u2 752M 友部 14:23 小山 15:24 · 水戸線 普通 小山行
+    小山 · 38 min available / 4 min required / 34 min spare
+  237u2 460M 小山 16:02 高崎 17:56 · 両毛線 普通 高崎行
+    高崎 · 3 min available / 2 min required / 1 min spare
+  238u2 1935E 高崎 17:59 大宮 19:25 · 高崎・上越線 普通 熱海行（東京経由）
+    大宮 · 6 min available / 3 min required / 3 min spare
+  628d2 1805F 大宮 19:31 川越 19:54 · 埼京・川越線 快速 川越行
+    川越 · 6 min available / 2 min required / 4 min spare
+  706u2 2061H/2060E 川越 20:00 拝島 20:51 · 八高・川越線 普通 八王子行
+    拝島 · 3 min available / 2 min required / 1 min spare
+  652u2 2074T 拝島 20:54 立川 21:06 · 青梅線 快速 東京行
+    立川 · 8 min available / 2 min required / 6 min spare
+  658d2 2089T 立川 21:14 八王子 21:24 · 中央線快速 中央特快 高尾行
+    八王子 · 9 min available / 2 min required / 7 min spare
+  608u2 2140K 八王子 21:33 橋本 21:44 · 横浜線 普通 東神奈川行
+    橋本 · 13 min available / 2 min required / 11 min spare
+  103u2 2160F 橋本 21:57 茅ケ崎 22:57 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 14 min available / 2 min required / 12 min spare
+  101u2 730M 茅ケ崎 23:11 大船 23:22 · 東海道線 普通 品川行
+    大船 · 7 min available / 2 min required / 5 min spare
+  623u2 2306A 大船 23:29 横浜 00:00+1 · 京浜東北・根岸線 普通 上野行
+    横浜 overnight wait · 322 min available / 2 min required / 320 min spare
+  222u2 462S 横浜 05:22+1 武蔵小杉 05:33+1 · 総武快速・横須賀線 普通 東京行
+    武蔵小杉 · 8 min available / 6 min required / 2 min spare
+  703u2 544F 武蔵小杉 05:41+1 川崎 05:54+1 · 南武線 普通 川崎行
+    川崎 · 2 min available / 2 min required / 0 min spare
+  623u2 556B 川崎 05:56+1 品川 06:11+1 · 京浜東北・根岸線 普通 大宮行
+    品川 · 10 min available / 2 min required / 8 min spare
+  630d2 505G/605G 品川 06:21+1 新宿 06:40+1 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
+    新宿 · 4 min available / 2 min required / 2 min spare
+  658u2 586T 新宿 06:44+1 神田 06:56+1 · 中央線快速 快速 東京行
+    神田 · 3 min available / 2 min required / 1 min spare
+  630u2 600G 神田 06:59+1 秋葉原 07:01+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    秋葉原 · 4 min available / 2 min required / 2 min spare
+  659u2 624B 秋葉原 07:05+1 錦糸町 07:12+1 · 中央・総武線各駅停車 普通 千葉行
+    錦糸町 · 2 min available / 2 min required / 0 min spare
+  222d2 616F 錦糸町 07:14+1 東京 07:22+1 · 総武快速・横須賀線 快速 逗子行
+    東京 · 14 min available / 7 min required / 7 min spare
+  624d2 721Y 東京 07:36+1 蘇我 08:25+1 · 京葉線 普通 蘇我行
+    蘇我 · 6 min available / 2 min required / 4 min spare
+  221d2 145M 蘇我 08:31+1 木更津 09:03+1 · 内房線 普通 木更津行
+    木更津 · 19 min available / 2 min required / 17 min spare
+  221d2 2659F 木更津 09:22+1 君津 09:29+1 · 内房線 快速 君津行
+    君津 · 10 min available / 2 min required / 8 min spare
+  221d2+220u2 3129M/3228M 君津 09:39+1 上総一ノ宮 12:30+1 · 内房線 → 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 9 min available / 2 min required / 7 min spare
+  220u2 4236A 上総一ノ宮 12:39+1 大網 13:00+1 · 外房線 快速 東京行（京葉線経由）
+    大網 · 22 min available / 2 min required / 20 min spare
+  216d2 1647M 大網 13:22+1 成東 13:39+1 · 東金線 普通 成東行
+    成東 · 21 min available / 2 min required / 19 min spare
+  213d2 353M 成東 14:00+1 松岸 14:46+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 24 min available / 2 min required / 22 min spare
+  213u2 458M 松岸 15:10+1 千葉 17:15+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 7 min available / 2 min required / 5 min spare
+  222d2 1662F 千葉 17:22+1 船橋 17:40+1 · 総武快速・横須賀線 快速 久里浜行
+    船橋 · 4 min available / 2 min required / 2 min spare
+  659d2 1715B 船橋 17:44+1 西船橋 17:47+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 6 min available / 2 min required / 4 min spare
+  708u2 1718E 西船橋 17:53+1 南浦和 18:37+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 4 min available / 2 min required / 2 min spare
+  623d2 1883C 南浦和 18:41+1 赤羽 18:53+1 · 京浜東北・根岸線 普通 大船行
+    赤羽 · 3 min available / 2 min required / 1 min spare
+  628d2 1887K 赤羽 18:56+1 武蔵浦和 19:10+1 · 埼京・川越線 普通 大宮行
+    武蔵浦和 · 3 min available / 2 min required / 1 min spare
+  708u2 1806E 武蔵浦和 19:13+1 西国分寺 19:38+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 3 min available / 2 min required / 1 min spare
+  658u2 1826T 西国分寺 19:41+1 新宿 20:12+1 · 中央線快速 快速 東京行
+    新宿 · 4 min available / 2 min required / 2 min spare
+  630d2 1917G 新宿 20:16+1 東京 20:49+1 · 山手線 普通 外回り（池袋・上野方面） 環状運転
+    東京 · 3 min available / 2 min required / 1 min spare
+  630u2 2004G 東京 20:52+1 日暮里 21:04+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    日暮里 · 6 min available / 2 min required / 4 min spare
+  642d2 2151H 日暮里 21:10+1 松戸 21:26+1 · 常磐線快速 快速 取手行
+    松戸 · 8 min available / 2 min required / 6 min spare
+  641d2 2029K 松戸 21:34+1 馬橋 21:38+1 · 常磐線各駅停車 普通 我孫子行
+15:29 22:53+1
+  641d2 1421S 北小金 15:29 我孫子 15:42 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 3 min available / 2 min required / 1 min spare
+  240d2 383M 我孫子 15:45 友部 17:06 · 常磐線 普通 勝田行
+    友部 · 12 min available / 2 min required / 10 min spare
+  246u2 762M 友部 17:18 小山 18:23 · 水戸線 普通 小山行
+    小山 · 7 min available / 4 min required / 3 min spare
+  237u2 470M 小山 18:30 高崎 20:19 · 両毛線 普通 高崎行
+    高崎 · 17 min available / 2 min required / 15 min spare
+  238u2 1951E 高崎 20:36 大宮 21:55 · 高崎・上越線 普通 小田原行（東京経由）
+    大宮 · 16 min available / 3 min required / 13 min spare
+  628d2 2107F 大宮 22:11 川越 22:33 · 埼京・川越線 快速 川越行
+    川越 · 13 min available / 2 min required / 11 min spare
+  706u2 2267H/2266E 川越 22:46 拝島 23:31 · 八高・川越線 普通 拝島行
+    拝島 · 6 min available / 2 min required / 4 min spare
+  652u2 2344 拝島 23:37 立川 23:49 · 青梅線 普通 立川行
+    立川 · 5 min available / 2 min required / 3 min spare
+  658d2 2327T 立川 23:54 八王子 00:04+1 · 中央線快速 快速 高尾行
+    八王子 overnight wait · 289 min available / 2 min required / 287 min spare
+  608u2 446K 八王子 04:53+1 橋本 05:04+1 · 横浜線 普通 桜木町行
+    橋本 · 8 min available / 2 min required / 6 min spare
+  103u2 568F 橋本 05:12+1 茅ケ崎 06:04+1 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 3 min available / 2 min required / 1 min spare
+  101u2 1524E 茅ケ崎 06:07+1 大船 06:20+1 · 東海道線 普通 宇都宮行（東京経由）
+    大船 · 4 min available / 2 min required / 2 min spare
+  623u2 600A 大船 06:24+1 横浜 06:56+1 · 京浜東北・根岸線 普通 大宮行
+    横浜 · 5 min available / 2 min required / 3 min spare
+  222u2 628S 横浜 07:01+1 武蔵小杉 07:13+1 · 総武快速・横須賀線 普通 東京行
+    武蔵小杉 · 8 min available / 6 min required / 2 min spare
+  703u2 628F 武蔵小杉 07:21+1 川崎 07:33+1 · 南武線 普通 川崎行
+    川崎 · 3 min available / 2 min required / 1 min spare
+  101u2 3622E 川崎 07:36+1 品川 07:45+1 · 東海道線 快速 ラビット 宇都宮行
+    品川 · 6 min available / 2 min required / 4 min spare
+  630d2 607G 品川 07:51+1 大崎 07:53+1 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
+    大崎 · 2 min available / 2 min required / 0 min spare
+  102u2 2522Y 大崎 07:55+1 新宿 08:08+1 · 湘南新宿ライン 普通 宇都宮行
+    新宿 · 2 min available / 2 min required / 0 min spare
+  658u2 682T 新宿 08:10+1 神田 08:22+1 · 中央線快速 快速 東京行
+    神田 · 4 min available / 2 min required / 2 min spare
+  623u2 744B 神田 08:26+1 秋葉原 08:28+1 · 京浜東北・根岸線 普通 大宮行
+    秋葉原 · 2 min available / 2 min required / 0 min spare
+  659u2 748B 秋葉原 08:30+1 錦糸町 08:37+1 · 中央・総武線各駅停車 普通 千葉行
+    錦糸町 · 4 min available / 2 min required / 2 min spare
+  222d2 752F 錦糸町 08:41+1 東京 08:49+1 · 総武快速・横須賀線 快速 東京行
+    東京 · 14 min available / 7 min required / 7 min spare
+  624d2 931A 東京 09:03+1 蘇我 09:45+1 · 京葉線 快速 上総一ノ宮行
+    蘇我 · 2 min available / 2 min required / 0 min spare
+  221d2 3853F 蘇我 09:47+1 君津 10:25+1 · 内房線 快速 君津行
+    君津 · 12 min available / 2 min required / 10 min spare
+  221d2+220u2 3131M/3230M 君津 10:37+1 上総一ノ宮 13:33+1 · 内房線 → 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 6 min available / 2 min required / 4 min spare
+  220u2 4306A 上総一ノ宮 13:39+1 大網 14:00+1 · 外房線 快速 東京行（京葉線経由）
+    大網 · 22 min available / 2 min required / 20 min spare
+  216d2 1649M 大網 14:22+1 成東 14:40+1 · 東金線 普通 成東行
+    成東 · 2 min available / 2 min required / 0 min spare
+  213d2 355M 成東 14:42+1 松岸 15:34+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 38 min available / 2 min required / 36 min spare
+  213u2 2462M 松岸 16:12+1 成田 17:29+1 · 総武本線・成田線 普通 成田行
+    成田 · 19 min available / 2 min required / 17 min spare
+  213u2 1464M 成田 17:48+1 千葉 18:25+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 5 min available / 2 min required / 3 min spare
+  222d2 1848F 千葉 18:30+1 船橋 18:44+1 · 総武快速・横須賀線 快速 東京行
+    船橋 · 5 min available / 2 min required / 3 min spare
+  659d2 1841B 船橋 18:49+1 西船橋 18:52+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 10 min available / 2 min required / 8 min spare
+  708u2 1850E 西船橋 19:02+1 南浦和 19:46+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 7 min available / 2 min required / 5 min spare
+  623d2 1957B 南浦和 19:53+1 赤羽 20:05+1 · 京浜東北・根岸線 普通 磯子行
+    赤羽 · 3 min available / 2 min required / 1 min spare
+  628d2 1949F 赤羽 20:08+1 武蔵浦和 20:17+1 · 埼京・川越線 快速 川越行
+    武蔵浦和 · 4 min available / 2 min required / 2 min spare
+  708u2 1930E 武蔵浦和 20:21+1 西国分寺 20:46+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 5 min available / 2 min required / 3 min spare
+  658u2 2068T 西国分寺 20:51+1 新宿 21:23+1 · 中央線快速 快速 東京行
+    新宿 · 4 min available / 2 min required / 2 min spare
+  628d2 2137K 新宿 21:27+1 池袋 21:32+1 · 埼京・川越線 普通 武蔵浦和行
+    池袋 · 6 min available / 2 min required / 4 min spare
+  630d2 2101G 池袋 21:38+1 東京 22:03+1 · 山手線 普通 外回り（上野・東京方面） 環状運転
+    東京 · 2 min available / 2 min required / 0 min spare
+  630u2 2114G 東京 22:05+1 日暮里 22:17+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
     日暮里 · 9 min available / 2 min required / 7 min spare
-  642d2 2281H 日暮里 22:26+1 松戸 22:45+1 · 常磐線快速 快速
-    松戸 · 3 min available / 2 min required / 1 min spare
-  641d2 2121S 松戸 22:48+1 馬橋 22:53+1 · 常磐線各駅停車 普通
+  642d2 2281H 日暮里 22:26+1 松戸 22:42+1 · 常磐線快速 快速 取手行
+    松戸 · 6 min available / 2 min required / 4 min spare
+  641d2 2121S 松戸 22:48+1 馬橋 22:53+1 · 常磐線各駅停車 普通 我孫子行
 
 RELAXED — default 3 min per change of train
 Minimum minutes for each exception, both directions
@@ -657,438 +659,524 @@ Minimum minutes for each exception, both directions
   大宮   川越 ↔ 高崎   6 min
   小山   両毛 ↔ 水戸   6 min
 馬橋 → 北小金
-05:08 13:28+1
-  641u2 440E 馬橋 05:08 松戸 05:13 · 常磐線各駅停車 普通
+05:08 13:18+1
+  641u2 440E 馬橋 05:08 松戸 05:13 · 常磐線各駅停車 普通 代々木上原行
     松戸 · 11 min available / 4 min required / 7 min spare
-  642u2 532H 松戸 05:24 上野 05:43 · 常磐線快速 快速
+  642u2 532H 松戸 05:24 上野 05:43 · 常磐線快速 快速 上野行
     上野 · 4 min available / 4 min required / 0 min spare
-  630d2 561G 上野 05:47 東京 05:55 · 山手線 普通
+  630d2 561G 上野 05:47 東京 05:55 · 山手線 普通 外回り（東京・品川方面） 環状運転
     東京 · 5 min available / 4 min required / 1 min spare
-  630u2 508G 東京 06:00 新宿 06:33 · 山手線 普通
+  630u2 508G 東京 06:00 新宿 06:33 · 山手線 普通 内回り（上野・池袋方面） 環状運転
     新宿 · 7 min available / 4 min required / 3 min spare
-  658d2 697T 新宿 06:40 西国分寺 07:13 · 中央線快速 快速
-    西国分寺 · 8 min available / 3 min required / 5 min spare
-  708d2 747E 西国分寺 07:21 武蔵浦和 07:46 · 武蔵野線 普通
-    武蔵浦和 · 8 min available / 4 min required / 4 min spare
-  628u2 4758K 武蔵浦和 07:54 赤羽 08:08 · 埼京・川越線 普通
-    赤羽 · 7 min available / 4 min required / 3 min spare
-  623u2 610B 赤羽 08:15 南浦和 08:28 · 京浜東北・根岸線 普通
-    南浦和 · 3 min available / 3 min required / 0 min spare
-  708d2 735E 南浦和 08:31 西船橋 09:17 · 武蔵野線 普通
-    西船橋 · 7 min available / 4 min required / 3 min spare
-  659u2 834B 西船橋 09:24 津田沼 09:32 · 中央・総武線各駅停車 普通
-    津田沼 · 7 min available / 3 min required / 4 min spare
-  659u2 890B 津田沼 09:39 千葉 09:54 · 中央・総武線各駅停車 普通
-    千葉 · 6 min available / 5 min required / 1 min spare
-  213d2 3763F 千葉 10:00 成田 10:30 · 総武本線・成田線 快速
-    成田 · 10 min available / 3 min required / 7 min spare
-  213d2 2441M 成田 10:40 松岸 11:51 · 総武本線・成田線 普通
-    松岸 · 6 min available / 3 min required / 3 min spare
-  213u2 352M 松岸 11:57 成東 12:43 · 総武本線・成田線 普通
-    成東 · 5 min available / 3 min required / 2 min spare
-  216u2 1644M 成東 12:48 大網 13:05 · 東金線 普通
-    大網 · 4 min available / 4 min required / 0 min spare
-  220d2 4207A 大網 13:09 上総一ノ宮 13:30 · 外房線 快速
-    上総一ノ宮 · 10 min available / 3 min required / 7 min spare
-  220d2+221u2 3241M/3140M 上総一ノ宮 13:40 君津 16:29 · 外房線 → 内房線 普通
-    君津 · 6 min available / 3 min required / 3 min spare
-  221u2 4662F 君津 16:35 蘇我 17:14 · 内房線 快速
-    蘇我 · 6 min available / 4 min required / 2 min spare
-  624u2 1728Y 蘇我 17:20 東京 18:10 · 京葉線 普通
-    東京 · 16 min available / 13 min required / 3 min spare
-  222u2 1773F 東京 18:26 錦糸町 18:34 · 総武快速・横須賀線 快速
-    錦糸町 · 5 min available / 4 min required / 1 min spare
-  659d2 1803B 錦糸町 18:39 秋葉原 18:46 · 中央・総武線各駅停車 普通
-    秋葉原 · 4 min available / 3 min required / 1 min spare
-  623d2 1809A 秋葉原 18:50 神田 18:51 · 京浜東北・根岸線 普通
-    神田 · 4 min available / 3 min required / 1 min spare
-  658d2 1857T 神田 18:55 新宿 19:09 · 中央線快速 中央特快
-    新宿 · 7 min available / 4 min required / 3 min spare
-  628u2 271M 新宿 19:16 大崎 19:27 · 埼京・川越線 普通
-    大崎 · 5 min available / 3 min required / 2 min spare
-  630u2 1914G 大崎 19:32 品川 19:35 · 山手線 普通
-    品川 · 9 min available / 4 min required / 5 min spare
-  101d2 1631E 品川 19:44 川崎 19:53 · 東海道線 普通
-    川崎 · 6 min available / 4 min required / 2 min spare
-  703d2 1905F 川崎 19:59 武蔵小杉 20:11 · 南武線 普通
-    武蔵小杉 · 14 min available / 8 min required / 6 min spare
-  222d2 2087S 武蔵小杉 20:25 横浜 20:37 · 総武快速・横須賀線 普通
-    横浜 · 10 min available / 3 min required / 7 min spare
-  608u2 1924K 横浜 20:47 桜木町 20:50 · 横浜線 普通
-    桜木町 · 4 min available / 3 min required / 1 min spare
-  623d2 1911A 桜木町 20:54 大船 21:22 · 京浜東北・根岸線 普通
-    大船 · 6 min available / 3 min required / 3 min spare
-  101d2 1939E 大船 21:28 茅ケ崎 21:41 · 東海道線 普通
-    茅ケ崎 · 10 min available / 4 min required / 6 min spare
-  103d2 2167F 茅ケ崎 21:51 橋本 22:45 · 相模線 普通
-    橋本 · 13 min available / 3 min required / 10 min spare
-  608d2 2235K 橋本 22:58 八王子 23:09 · 横浜線 普通
-    八王子 · 17 min available / 3 min required / 14 min spare
-  658u2 2368T 八王子 23:26 立川 23:37 · 中央線快速 快速
-    立川 overnight wait · 262 min available / 3 min required / 259 min spare
-  652d2 9545M 立川 03:59+1 拝島 04:10+1 · 青梅線 快速 武蔵御嶽神社初日の出号
-    拝島 · 51 min available / 3 min required / 48 min spare
-  706d2 461E/460H 拝島 05:01+1 川越 05:46+1 · 八高・川越線 普通
-    川越 · 17 min available / 3 min required / 14 min spare
-  628u2 644F 川越 06:03+1 大宮 06:29+1 · 埼京・川越線 快速
-    大宮 · 12 min available / 6 min required / 6 min spare
-  238d2 825M 大宮 06:41+1 高崎 08:03+1 · 高崎・上越線 普通
-    高崎 · 4 min available / 3 min required / 1 min spare
-  237d2 627M 高崎 08:07+1 伊勢崎 08:40+1 · 両毛線 普通
-    伊勢崎 · 29 min available / 3 min required / 26 min spare
-  237d2 439M 伊勢崎 09:09+1 小山 10:25+1 · 両毛線 普通
-    小山 · 11 min available / 6 min required / 5 min spare
-  246d2 743M 小山 10:36+1 友部 11:42+1 · 水戸線 普通
-    友部 · 11 min available / 3 min required / 8 min spare
-  240u2 630M 友部 11:53+1 土浦 12:32+1 · 常磐線 普通
-    土浦 · 3 min available / 3 min required / 0 min spare
-  240u2 1174M 土浦 12:35+1 柏 13:10+1 · 常磐線 普通
-    柏 · 12 min available / 3 min required / 9 min spare
-  641u2 1330S 柏 13:22+1 北小金 13:28+1 · 常磐線各駅停車 普通
-06:16 16:41+1
-  641u2 512S 馬橋 06:16 松戸 06:21 · 常磐線各駅停車 普通
-    松戸 · 5 min available / 4 min required / 1 min spare
-  642u2 682H 松戸 06:26 上野 06:45 · 常磐線快速 快速
-    上野 · 8 min available / 4 min required / 4 min spare
-  623d2 617B 上野 06:53 東京 07:00 · 京浜東北・根岸線 普通
-    東京 · 5 min available / 4 min required / 1 min spare
-  630u2 608G 東京 07:05 新宿 07:38 · 山手線 普通
-    新宿 · 6 min available / 4 min required / 2 min spare
-  658d2 795T 新宿 07:44 国分寺 08:04 · 中央線快速 特別快速 ホリデー快速おくたま3号
-    国分寺 · 9 min available / 3 min required / 6 min spare
-  658d2 765T 国分寺 08:13 西国分寺 08:14 · 中央線快速 快速
+  658d2 697T 新宿 06:40 西国分寺 07:12 · 中央線快速 快速 高尾行
     西国分寺 · 3 min available / 3 min required / 0 min spare
-  708d2 813E 西国分寺 08:17 武蔵浦和 08:42 · 武蔵野線 普通
-    武蔵浦和 · 6 min available / 4 min required / 2 min spare
-  628u2 888K 武蔵浦和 08:48 赤羽 09:03 · 埼京・川越線 普通
-    赤羽 · 7 min available / 4 min required / 3 min spare
-  623u2 746B 赤羽 09:10 南浦和 09:22 · 京浜東北・根岸線 普通
-    南浦和 · 4 min available / 3 min required / 1 min spare
-  708d2 903E 南浦和 09:26 西船橋 10:15 · 武蔵野線 普通 しもうさ号
-    西船橋 · 7 min available / 4 min required / 3 min spare
-  659u2 982B 西船橋 10:22 千葉 10:46 · 中央・総武線各駅停車 普通
-    千葉 · 14 min available / 5 min required / 9 min spare
-  213d2 3907F 千葉 11:00 成田 11:30 · 総武本線・成田線 快速
-    成田 · 10 min available / 3 min required / 7 min spare
-  213d2 2445M 成田 11:40 松岸 12:53 · 総武本線・成田線 普通
-    松岸 · 6 min available / 3 min required / 3 min spare
-  213u2 356M 松岸 12:59 成東 13:43 · 総武本線・成田線 普通
-    成東 · 5 min available / 3 min required / 2 min spare
-  216u2 1646M 成東 13:48 大網 14:06 · 東金線 普通
-    大網 · 30 min available / 4 min required / 26 min spare
-  220d2 257M 大網 14:36 上総一ノ宮 15:05 · 外房線 普通
-    上総一ノ宮 · 32 min available / 3 min required / 29 min spare
-  220d2+221u2 3245M/3144M 上総一ノ宮 15:37 君津 18:53 · 外房線 → 内房線 普通
-    君津 · 3 min available / 3 min required / 0 min spare
-  221u2 198M 君津 18:56 蘇我 19:38 · 内房線 普通
-    蘇我 · 8 min available / 4 min required / 4 min spare
-  624u2 1934Y 蘇我 19:46 東京 20:43 · 京葉線 普通
-    東京 · 18 min available / 13 min required / 5 min spare
-  222u2 1943F 東京 21:01 錦糸町 21:09 · 総武快速・横須賀線 快速
-    錦糸町 · 9 min available / 4 min required / 5 min spare
-  659d2 2059B 錦糸町 21:18 秋葉原 21:25 · 中央・総武線各駅停車 普通
-    秋葉原 · 3 min available / 3 min required / 0 min spare
-  630d2 2023G 秋葉原 21:28 神田 21:30 · 山手線 普通
-    神田 · 5 min available / 3 min required / 2 min spare
-  658d2 2195T 神田 21:35 新宿 21:48 · 中央線快速 中央特快
-    新宿 · 8 min available / 4 min required / 4 min spare
-  628u2 143M 新宿 21:56 大崎 22:07 · 埼京・川越線 普通
-    大崎 · 7 min available / 3 min required / 4 min spare
-  630u2 2266G 大崎 22:14 品川 22:17 · 山手線 普通
-    品川 · 5 min available / 4 min required / 1 min spare
-  101d2 1949E 品川 22:22 川崎 22:31 · 東海道線 普通
-    川崎 · 9 min available / 4 min required / 5 min spare
-  703d2 2243F 川崎 22:40 武蔵小杉 22:53 · 南武線 普通
-    武蔵小杉 · 11 min available / 8 min required / 3 min spare
-  102d2 2865Y 武蔵小杉 23:04 横浜 23:15 · 湘南新宿ライン 快速
-    横浜 · 4 min available / 3 min required / 1 min spare
-  623d2 2235B 横浜 23:19 磯子 23:34 · 京浜東北・根岸線 普通
-    磯子 · 8 min available / 3 min required / 5 min spare
-  623d2 2151B 磯子 23:42 大船 23:57 · 京浜東北・根岸線 普通
-    大船 overnight wait · 313 min available / 3 min required / 310 min spare
-  101d2 721M 大船 05:10+1 茅ケ崎 05:22+1 · 東海道線 普通
-    茅ケ崎 · 23 min available / 4 min required / 19 min spare
-  103d2 579F 茅ケ崎 05:45+1 橋本 06:47+1 · 相模線 普通
-    橋本 · 8 min available / 3 min required / 5 min spare
-  608d2 647K 橋本 06:55+1 八王子 07:06+1 · 横浜線 普通
-    八王子 · 4 min available / 3 min required / 1 min spare
-  223u2 724T 八王子 07:10+1 立川 07:22+1 · 中央本線 中央特快
-    立川 · 8 min available / 3 min required / 5 min spare
-  652d2 693T 立川 07:30+1 拝島 07:44+1 · 青梅線 快速
-    拝島 · 23 min available / 3 min required / 20 min spare
-  706d2 777E/776H 拝島 08:07+1 川越 09:02+1 · 八高・川越線 普通
-    川越 · 3 min available / 3 min required / 0 min spare
-  628u2 986F 川越 09:05+1 大宮 09:29+1 · 埼京・川越線 快速
-    大宮 · 20 min available / 6 min required / 14 min spare
-  238d2 1844E 大宮 09:49+1 籠原 10:34+1 · 高崎・上越線 普通
-    籠原 · 7 min available / 3 min required / 4 min spare
-  238d2 3922E 籠原 10:41+1 高崎 11:13+1 · 高崎・上越線 快速 アーバン
-    高崎 · 24 min available / 3 min required / 21 min spare
-  237d2 445M 高崎 11:37+1 小山 13:23+1 · 両毛線 普通
-    小山 · 43 min available / 6 min required / 37 min spare
-  246d2 751M 小山 14:06+1 友部 15:13+1 · 水戸線 普通
-    友部 · 3 min available / 3 min required / 0 min spare
-  240u2 644M 友部 15:16+1 土浦 15:47+1 · 常磐線 普通
-    土浦 · 3 min available / 3 min required / 0 min spare
-  240u2 2394M 土浦 15:50+1 柏 16:29+1 · 常磐線 普通
-    柏 · 6 min available / 3 min required / 3 min spare
-  641u2 1638S 柏 16:35+1 北小金 16:41+1 · 常磐線各駅停車 普通
-10:24 19:29+1
-  641u2 1022S 馬橋 10:24 松戸 10:30 · 常磐線各駅停車 普通
-    松戸 · 10 min available / 4 min required / 6 min spare
-  240u2 3156M 松戸 10:40 東京 11:04 · 常磐線 特別快速
-    東京 · 5 min available / 4 min required / 1 min spare
-  630u2 1006G 東京 11:09 新宿 11:43 · 山手線 普通
-    新宿 · 4 min available / 4 min required / 0 min spare
-  658d2 1121H 新宿 11:47 西国分寺 12:21 · 中央線快速 快速
-    西国分寺 · 4 min available / 3 min required / 1 min spare
-  708d2 1253E 西国分寺 12:25 武蔵浦和 12:51 · 武蔵野線 普通
-    武蔵浦和 · 10 min available / 4 min required / 6 min spare
-  628u2 1268F 武蔵浦和 13:01 赤羽 13:11 · 埼京・川越線 快速
+  708d2 725E 西国分寺 07:15 武蔵浦和 07:40 · 武蔵野線 普通 東京行
+    武蔵浦和 · 8 min available / 4 min required / 4 min spare
+  628u2 718K 武蔵浦和 07:48 赤羽 08:02 · 埼京・川越線 普通 新木場行
     赤羽 · 8 min available / 4 min required / 4 min spare
-  623u2 1222B 赤羽 13:19 南浦和 13:31 · 京浜東北・根岸線 快速
-    南浦和 · 3 min available / 3 min required / 0 min spare
-  708d2 1341E 南浦和 13:34 西船橋 14:20 · 武蔵野線 普通
-    西船橋 · 7 min available / 4 min required / 3 min spare
-  659u2 1310B 西船橋 14:27 津田沼 14:35 · 中央・総武線各駅停車 普通
-    津田沼 · 9 min available / 3 min required / 6 min spare
-  213d2 1251F/4251F 津田沼 14:44 成田 15:30 · 総武本線・成田線 快速
-    成田 · 6 min available / 3 min required / 3 min spare
-  213d2 2461M 成田 15:36 松岸 16:53 · 総武本線・成田線 普通
-    松岸 · 38 min available / 3 min required / 35 min spare
-  213u2 380M 松岸 17:31 成東 18:26 · 総武本線・成田線 普通
-    成東 · 5 min available / 3 min required / 2 min spare
-  216u2 660M 成東 18:31 大網 18:51 · 東金線 普通
-    大網 · 7 min available / 4 min required / 3 min spare
-  220d2 283M 大網 18:58 茂原 19:11 · 外房線 普通
-    茂原 · 6 min available / 3 min required / 3 min spare
-  220d2 4693F 茂原 19:17 上総一ノ宮 19:24 · 外房線 快速
-    上総一ノ宮 · 17 min available / 3 min required / 14 min spare
-  220d2 2253M 上総一ノ宮 19:41 勝浦 20:12 · 外房線 普通
-    勝浦 · 21 min available / 3 min required / 18 min spare
-  220d2 5265M 勝浦 20:33 安房鴨川 21:02 · 外房線 普通
-    安房鴨川 · 16 min available / 3 min required / 13 min spare
-  221u2 2152M 安房鴨川 21:18 木更津 23:05 · 内房線 普通
-    木更津 · 3 min available / 3 min required / 0 min spare
-  221u2 1136M 木更津 23:08 蘇我 23:41 · 内房線 普通
-    蘇我 · 8 min available / 4 min required / 4 min spare
-  624u2 2334Y 蘇我 23:49 東京 00:38+1 · 京葉線 普通
-    東京 overnight wait · 266 min available / 13 min required / 253 min spare
-  222u2 565F 東京 05:04+1 錦糸町 05:12+1 · 総武快速・横須賀線 快速
-    錦糸町 · 19 min available / 4 min required / 15 min spare
-  659d2 409B 錦糸町 05:31+1 秋葉原 05:38+1 · 中央・総武線各駅停車 普通
-    秋葉原 · 7 min available / 3 min required / 4 min spare
-  623d2 507A 秋葉原 05:45+1 神田 05:46+1 · 京浜東北・根岸線 普通
-    神田 · 11 min available / 3 min required / 8 min spare
-  658d2 513H 神田 05:57+1 新宿 06:10+1 · 中央線快速 快速
-    新宿 · 6 min available / 4 min required / 2 min spare
-  630u2 506G/606G 新宿 06:16+1 品川 06:35+1 · 山手線 普通
-    品川 · 5 min available / 3 min required / 2 min spare
-  623d2 511A 品川 06:40+1 川崎 06:54+1 · 京浜東北・根岸線 普通
-    川崎 · 6 min available / 4 min required / 2 min spare
-  703d2 753F 川崎 07:00+1 武蔵小杉 07:12+1 · 南武線 普通
-    武蔵小杉 · 18 min available / 8 min required / 10 min spare
-  222d2 657S 武蔵小杉 07:30+1 横浜 07:43+1 · 総武快速・横須賀線 普通
-    横浜 · 8 min available / 3 min required / 5 min spare
-  623d2 619B 横浜 07:51+1 大船 08:21+1 · 京浜東北・根岸線 普通
-    大船 · 6 min available / 3 min required / 3 min spare
-  101d2 2823Y 大船 08:27+1 茅ケ崎 08:39+1 · 東海道線 快速
-    茅ケ崎 · 11 min available / 4 min required / 7 min spare
-  103d2 877F 茅ケ崎 08:50+1 橋本 09:53+1 · 相模線 普通
-    橋本 · 9 min available / 3 min required / 6 min spare
-  608d2 907K 橋本 10:02+1 八王子 10:14+1 · 横浜線 普通
-    八王子 · 10 min available / 3 min required / 7 min spare
-  658u2 1002H 八王子 10:24+1 立川 10:36+1 · 中央線快速 中央特快
-    立川 · 3 min available / 3 min required / 0 min spare
-  652d2 981T 立川 10:39+1 拝島 10:52+1 · 青梅線 青梅特快
-    拝島 · 9 min available / 3 min required / 6 min spare
-  706d2 1071E 拝島 11:01+1 高麗川 11:26+1 · 八高・川越線 普通
-    高麗川 · 8 min available / 3 min required / 5 min spare
-  706d2 1178H 高麗川 11:34+1 川越 11:53+1 · 八高・川越線 普通
-    川越 · 12 min available / 3 min required / 9 min spare
-  628u2 1280F 川越 12:05+1 大宮 12:29+1 · 埼京・川越線 快速
-    大宮 · 8 min available / 6 min required / 2 min spare
-  238d2 1860E 大宮 12:37+1 籠原 13:23+1 · 高崎・上越線 普通
-    籠原 · 9 min available / 3 min required / 6 min spare
-  238d2 4824Y 籠原 13:32+1 高崎 14:04+1 · 高崎・上越線 特別快速
-    高崎 · 3 min available / 3 min required / 0 min spare
-  237d2 641M 高崎 14:07+1 伊勢崎 14:35+1 · 両毛線 普通
-    伊勢崎 · 32 min available / 3 min required / 29 min spare
-  237d2 451M 伊勢崎 15:07+1 小山 16:23+1 · 両毛線 普通
-    小山 · 7 min available / 6 min required / 1 min spare
-  246d2 757M 小山 16:30+1 友部 17:37+1 · 水戸線 普通
-    友部 · 12 min available / 3 min required / 9 min spare
-  240u2 434M 友部 17:49+1 柏 19:13+1 · 常磐線 普通
-    柏 · 10 min available / 3 min required / 7 min spare
-  641u2 1928K 柏 19:23+1 北小金 19:29+1 · 常磐線各駅停車 普通
-北小金 → 馬橋
-09:43 20:06+1
-  641d2 823S 北小金 09:43 我孫子 09:55 · 常磐線各駅停車 普通
-    我孫子 · 5 min available / 3 min required / 2 min spare
-  240d2 1147M 我孫子 10:00 土浦 10:34 · 常磐線 普通
-    土浦 · 6 min available / 3 min required / 3 min spare
-  240d2 627M 土浦 10:40 友部 11:14 · 常磐線 普通
-    友部 · 9 min available / 3 min required / 6 min spare
-  246u2 746M 友部 11:23 小山 12:24 · 水戸線 普通
-    小山 · 38 min available / 6 min required / 32 min spare
-  237u2 452M 小山 13:02 高崎 14:49 · 両毛線 普通
-    高崎 · 3 min available / 3 min required / 0 min spare
-  238u2 1893E 高崎 14:52 大宮 16:15 · 高崎・上越線 普通
-    大宮 · 16 min available / 6 min required / 10 min spare
-  628d2 1519F 大宮 16:31 川越 16:54 · 埼京・川越線 快速
-    川越 · 14 min available / 3 min required / 11 min spare
-  706u2 1771H/1770E 川越 17:08 拝島 18:09 · 八高・川越線 普通
-    拝島 · 12 min available / 3 min required / 9 min spare
-  652u2 1864T 拝島 18:21 立川 18:33 · 青梅線 青梅特快
-    立川 · 4 min available / 3 min required / 1 min spare
-  658d2 1745T 立川 18:37 八王子 18:48 · 中央線快速 快速
-    八王子 · 8 min available / 3 min required / 5 min spare
-  608u2 1812K 八王子 18:56 橋本 19:08 · 横浜線 普通
-    橋本 · 8 min available / 3 min required / 5 min spare
-  103u2 1962F 橋本 19:16 茅ケ崎 20:16 · 相模線 普通
-    茅ケ崎 · 7 min available / 4 min required / 3 min spare
-  101u2 1938E 茅ケ崎 20:23 大船 20:35 · 東海道線 普通
-    大船 · 7 min available / 3 min required / 4 min spare
-  623u2 2082C 大船 20:42 横浜 21:13 · 京浜東北・根岸線 普通
-    横浜 · 8 min available / 3 min required / 5 min spare
-  222u2 2102S 横浜 21:21 武蔵小杉 21:34 · 総武快速・横須賀線 普通
-    武蔵小杉 · 12 min available / 8 min required / 4 min spare
-  703u2 2140F 武蔵小杉 21:46 川崎 21:59 · 南武線 普通
-    川崎 · 12 min available / 4 min required / 8 min spare
-  101u2 1946E 川崎 22:11 品川 22:20 · 東海道線 普通
-    品川 · 5 min available / 4 min required / 1 min spare
-  630d2 2109G/2209G 品川 22:25 新宿 22:45 · 山手線 普通
-    新宿 · 5 min available / 4 min required / 1 min spare
-  658u2 2138T 新宿 22:50 神田 23:02 · 中央線快速 快速
-    神田 · 4 min available / 3 min required / 1 min spare
-  623u2 2146B 神田 23:06 秋葉原 23:08 · 京浜東北・根岸線 普通
-    秋葉原 · 4 min available / 3 min required / 1 min spare
-  659u2 2218B 秋葉原 23:12 錦糸町 23:19 · 中央・総武線各駅停車 普通
-    錦糸町 · 5 min available / 4 min required / 1 min spare
-  222d2 2216F 錦糸町 23:24 東京 23:32 · 総武快速・横須賀線 快速
-    東京 overnight wait · 323 min available / 13 min required / 310 min spare
-  624d2 437Y 東京 04:55+1 蘇我 05:45+1 · 京葉線 普通
-    蘇我 · 8 min available / 4 min required / 4 min spare
-  221d2 127M 蘇我 05:53+1 君津 06:34+1 · 内房線 普通
-    君津 · 20 min available / 3 min required / 17 min spare
-  221d2 129M 君津 06:54+1 安房鴨川 08:48+1 · 内房線 普通
-    安房鴨川 · 29 min available / 3 min required / 26 min spare
-  220u2 2224M 安房鴨川 09:17+1 上総一ノ宮 10:18+1 · 外房線 普通
-    上総一ノ宮 · 3 min available / 3 min required / 0 min spare
-  220u2 4018F 上総一ノ宮 10:21+1 大網 10:36+1 · 外房線 快速
-    大網 · 46 min available / 4 min required / 42 min spare
-  216d2 1643M 大網 11:22+1 成東 11:39+1 · 東金線 普通
-    成東 · 21 min available / 3 min required / 18 min spare
-  213d2 345M 成東 12:00+1 松岸 12:59+1 · 総武本線・成田線 普通
-    松岸 · 12 min available / 3 min required / 9 min spare
-  213u2 2452M 松岸 13:11+1 成田 14:25+1 · 総武本線・成田線 普通
-    成田 · 21 min available / 3 min required / 18 min spare
-  213u2 1454M 成田 14:46+1 千葉 15:17+1 · 総武本線・成田線 普通
-    千葉 · 9 min available / 3 min required / 6 min spare
-  222d2 1558F 千葉 15:26+1 船橋 15:40+1 · 総武快速・横須賀線 快速
-    船橋 · 4 min available / 3 min required / 1 min spare
-  659d2 1507C 船橋 15:44+1 西船橋 15:48+1 · 中央・総武線各駅停車 普通
-    西船橋 · 8 min available / 4 min required / 4 min spare
-  708u2 1516E 西船橋 15:56+1 南浦和 16:40+1 · 武蔵野線 普通
-    南浦和 · 6 min available / 3 min required / 3 min spare
-  623d2 1633B 南浦和 16:46+1 赤羽 16:58+1 · 京浜東北・根岸線 普通
-    赤羽 · 10 min available / 4 min required / 6 min spare
-  628d2 1669F 赤羽 17:08+1 武蔵浦和 17:18+1 · 埼京・川越線 快速
-    武蔵浦和 · 5 min available / 4 min required / 1 min spare
-  708u2 1638E 武蔵浦和 17:23+1 西国分寺 17:49+1 · 武蔵野線 普通
-    西国分寺 · 8 min available / 3 min required / 5 min spare
-  658u2 1720H 西国分寺 17:57+1 新宿 18:33+1 · 中央線快速 快速
-    新宿 · 5 min available / 4 min required / 1 min spare
-  630d2 1805G 新宿 18:38+1 東京 19:11+1 · 山手線 普通
-    東京 · 4 min available / 4 min required / 0 min spare
-  630u2 1816G 東京 19:15+1 日暮里 19:26+1 · 山手線 普通
-    日暮里 · 10 min available / 3 min required / 7 min spare
-  642d2 1991H 日暮里 19:36+1 松戸 19:53+1 · 常磐線快速 快速
-    松戸 · 8 min available / 4 min required / 4 min spare
-  641d2 1859E 松戸 20:01+1 馬橋 20:06+1 · 常磐線各駅停車 普通
-11:48 21:55+1
-  641d2 1045E 北小金 11:48 我孫子 12:00 · 常磐線各駅停車 普通
-    我孫子 · 7 min available / 3 min required / 4 min spare
-  240d2 1159M 我孫子 12:07 土浦 12:45 · 常磐線 普通
-    土浦 · 3 min available / 3 min required / 0 min spare
-  240d2 635M 土浦 12:48 友部 13:18 · 常磐線 普通
-    友部 · 5 min available / 3 min required / 2 min spare
-  246u2 750M 友部 13:23 小山 14:24 · 水戸線 普通
-    小山 · 38 min available / 6 min required / 32 min spare
-  237u2 456M 小山 15:02 高崎 17:09 · 両毛線 普通
-    高崎 · 3 min available / 3 min required / 0 min spare
-  238u2 2853Y 高崎 17:12 大宮 18:33 · 高崎・上越線 快速
-    大宮 · 12 min available / 6 min required / 6 min spare
-  628d2 1767K 大宮 18:45 川越 19:04 · 埼京・川越線 普通
-    川越 · 15 min available / 3 min required / 12 min spare
-  706u2 1965H/1964E 川越 19:19 拝島 20:20 · 八高・川越線 普通
-    拝島 · 4 min available / 3 min required / 1 min spare
-  652u2 2094T 拝島 20:24 立川 20:36 · 青梅線 快速
-    立川 · 4 min available / 3 min required / 1 min spare
-  223d2 1991T 立川 20:40 八王子 20:52 · 中央本線 中央特快
-    八王子 · 7 min available / 3 min required / 4 min spare
-  608u2 2020K 八王子 20:59 橋本 21:11 · 横浜線 普通
-    橋本 · 20 min available / 3 min required / 17 min spare
-  103u2 2172F 橋本 21:31 茅ケ崎 22:28 · 相模線 普通
-    茅ケ崎 · 5 min available / 4 min required / 1 min spare
-  101u2 2870Y 茅ケ崎 22:33 大船 22:45 · 東海道線 快速
-    大船 · 12 min available / 3 min required / 9 min spare
-  623u2 2276C 大船 22:57 横浜 23:28 · 京浜東北・根岸線 普通
-    横浜 · 17 min available / 3 min required / 14 min spare
-  222u2 2356S 横浜 23:45 武蔵小杉 23:57 · 総武快速・横須賀線 普通
-    武蔵小杉 · 12 min available / 8 min required / 4 min spare
-  703u2 2304F 武蔵小杉 00:09+1 川崎 00:21+1 · 南武線 普通
-    川崎 · 13 min available / 4 min required / 9 min spare
-  623u2 2312B 川崎 00:34+1 蒲田 00:39+1 · 京浜東北・根岸線 普通
-    蒲田 overnight wait · 223 min available / 3 min required / 220 min spare
-  623u2 460C 蒲田 04:22+1 品川 04:32+1 · 京浜東北・根岸線 普通
-    品川 · 11 min available / 3 min required / 8 min spare
-  630d2 301G/401G 品川 04:43+1 新宿 05:03+1 · 山手線 普通
-    新宿 · 5 min available / 4 min required / 1 min spare
-  658u2 420H 新宿 05:08+1 神田 05:20+1 · 中央線快速 快速
-    神田 · 7 min available / 3 min required / 4 min spare
-  623u2 418B 神田 05:27+1 秋葉原 05:29+1 · 京浜東北・根岸線 普通
-    秋葉原 · 6 min available / 3 min required / 3 min spare
-  659u2 450B 秋葉原 05:35+1 錦糸町 05:41+1 · 中央・総武線各駅停車 普通
-    錦糸町 · 27 min available / 4 min required / 23 min spare
-  222d2 550F 錦糸町 06:08+1 東京 06:16+1 · 総武快速・横須賀線 快速
-    東京 · 19 min available / 13 min required / 6 min spare
-  624d2 644E 東京 06:35+1 市川塩浜 06:57+1 · 京葉線 普通
-    市川塩浜 · 6 min available / 3 min required / 3 min spare
-  624d2 635Y 市川塩浜 07:03+1 蘇我 07:31+1 · 京葉線 普通
-    蘇我 · 4 min available / 4 min required / 0 min spare
-  221d2 139M 蘇我 07:35+1 君津 08:15+1 · 内房線 普通
-    君津 · 22 min available / 3 min required / 19 min spare
-  221d2 141M 君津 08:37+1 上総湊 08:58+1 · 内房線 普通
-    上総湊 · 62 min available / 3 min required / 59 min spare
-  221d2+220u2 3129M/3228M 上総湊 10:00+1 上総一ノ宮 12:30+1 · 内房線 → 外房線 普通
-    上総一ノ宮 · 9 min available / 3 min required / 6 min spare
-  220u2 4236A 上総一ノ宮 12:39+1 大網 13:00+1 · 外房線 快速
-    大網 · 22 min available / 4 min required / 18 min spare
-  216d2 1647M 大網 13:22+1 成東 13:39+1 · 東金線 普通
-    成東 · 21 min available / 3 min required / 18 min spare
-  213d2 353M 成東 14:00+1 松岸 14:47+1 · 総武本線・成田線 普通
-    松岸 · 23 min available / 3 min required / 20 min spare
-  213u2 458M 松岸 15:10+1 千葉 17:15+1 · 総武本線・成田線 普通
-    千葉 · 7 min available / 3 min required / 4 min spare
-  222d2 1662F 千葉 17:22+1 船橋 17:41+1 · 総武快速・横須賀線 快速
-    船橋 · 3 min available / 3 min required / 0 min spare
-  659d2 1715B 船橋 17:44+1 西船橋 17:48+1 · 中央・総武線各駅停車 普通
+  623u2 634B 赤羽 08:10 南浦和 08:22 · 京浜東北・根岸線 普通 大宮行
+    南浦和 · 9 min available / 3 min required / 6 min spare
+  708d2 735E 南浦和 08:31 西船橋 09:14 · 武蔵野線 普通 海浜幕張行
     西船橋 · 5 min available / 4 min required / 1 min spare
-  708u2 1718E 西船橋 17:53+1 南浦和 18:38+1 · 武蔵野線 普通
-    南浦和 · 3 min available / 3 min required / 0 min spare
-  623d2 1883C 南浦和 18:41+1 赤羽 18:53+1 · 京浜東北・根岸線 普通
-    赤羽 · 8 min available / 4 min required / 4 min spare
-  628d2 1865K 赤羽 19:01+1 武蔵浦和 19:16+1 · 埼京・川越線 普通
-    武蔵浦和 · 8 min available / 4 min required / 4 min spare
-  708u2 1834E 武蔵浦和 19:24+1 西国分寺 19:50+1 · 武蔵野線 普通
+  659u2 840B 西船橋 09:19 津田沼 09:27 · 中央・総武線各駅停車 普通 千葉行
+    津田沼 · 5 min available / 3 min required / 2 min spare
+  222u2 793F 津田沼 09:32 千葉 09:43 · 総武快速・横須賀線 快速 千葉行
+    千葉 · 4 min available / 3 min required / 1 min spare
+  213d2 1339M 千葉 09:47 佐倉 10:05 · 総武本線・成田線 普通 成東行
+    佐倉 · 12 min available / 3 min required / 9 min spare
+  213d2 3763F 佐倉 10:17 成田 10:30 · 総武本線・成田線 快速 成田空港行
+    成田 · 10 min available / 3 min required / 7 min spare
+  213d2 2441M 成田 10:40 松岸 11:50 · 総武本線・成田線 普通 銚子行
+    松岸 · 7 min available / 3 min required / 4 min spare
+  213u2 352M 松岸 11:57 成東 12:43 · 総武本線・成田線 普通 千葉行
+    成東 · 5 min available / 3 min required / 2 min spare
+  216u2 1644M 成東 12:48 大網 13:05 · 東金線 普通 千葉行
+    大網 · 4 min available / 4 min required / 0 min spare
+  220d2 4207A 大網 13:09 上総一ノ宮 13:30 · 外房線 快速 上総一ノ宮行
+    上総一ノ宮 · 10 min available / 3 min required / 7 min spare
+  220d2+221u2 3241M/3140M 上総一ノ宮 13:40 君津 16:29 · 外房線 → 内房線 普通 木更津行
+    君津 · 6 min available / 3 min required / 3 min spare
+  221u2 4662F 君津 16:35 蘇我 17:13 · 内房線 快速 久里浜行
+    蘇我 · 7 min available / 4 min required / 3 min spare
+  624u2 1728Y 蘇我 17:20 東京 18:10 · 京葉線 普通 東京行
+    東京 · 16 min available / 13 min required / 3 min spare
+  222u2 1773F 東京 18:26 錦糸町 18:33 · 総武快速・横須賀線 快速 千葉行
+    錦糸町 · 6 min available / 4 min required / 2 min spare
+  659d2 1803B 錦糸町 18:39 秋葉原 18:45 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 5 min available / 3 min required / 2 min spare
+  623d2 1809A 秋葉原 18:50 神田 18:51 · 京浜東北・根岸線 普通 大船行
+    神田 · 4 min available / 3 min required / 1 min spare
+  658d2 1857T 神田 18:55 新宿 19:07 · 中央線快速 中央特快 高尾行
+    新宿 · 9 min available / 4 min required / 5 min spare
+  628u2 271M 新宿 19:16 大崎 19:27 · 埼京・川越線 普通 海老名行
+    大崎 · 5 min available / 3 min required / 2 min spare
+  630u2 1914G 大崎 19:32 品川 19:35 · 山手線 普通 内回り（品川・東京方面） 環状運転
+    品川 · 9 min available / 4 min required / 5 min spare
+  101d2 1631E 品川 19:44 川崎 19:52 · 東海道線 普通 小田原行
+    川崎 · 7 min available / 4 min required / 3 min spare
+  703d2 1905F 川崎 19:59 武蔵小杉 20:11 · 南武線 普通 立川行
+    武蔵小杉 · 14 min available / 8 min required / 6 min spare
+  222d2 2087S 武蔵小杉 20:25 横浜 20:37 · 総武快速・横須賀線 普通 久里浜行
+    横浜 · 10 min available / 3 min required / 7 min spare
+  608u2 1924K 横浜 20:47 桜木町 20:50 · 横浜線 普通 桜木町行
+    桜木町 · 4 min available / 3 min required / 1 min spare
+  623d2 1911A 桜木町 20:54 大船 21:22 · 京浜東北・根岸線 普通 大船行
+    大船 · 6 min available / 3 min required / 3 min spare
+  101d2 1939E 大船 21:28 茅ケ崎 21:41 · 東海道線 普通 小田原行
+    茅ケ崎 · 10 min available / 4 min required / 6 min spare
+  103d2 2167F 茅ケ崎 21:51 橋本 22:45 · 相模線 普通 橋本行
+    橋本 · 13 min available / 3 min required / 10 min spare
+  608d2 2235K 橋本 22:58 八王子 23:09 · 横浜線 普通 八王子行
+    八王子 · 17 min available / 3 min required / 14 min spare
+  658u2 2368T 八王子 23:26 立川 23:37 · 中央線快速 快速 東京行
+    立川 overnight wait · 262 min available / 3 min required / 259 min spare
+  652d2 9545M 立川 03:59+1 拝島 04:10+1 · 青梅線 快速 武蔵御嶽神社初日の出号 御嶽行
+    拝島 · 51 min available / 3 min required / 48 min spare
+  706d2 461E/460H 拝島 05:01+1 川越 05:46+1 · 八高・川越線 普通 川越行
+    川越 · 17 min available / 3 min required / 14 min spare
+  628u2 644F 川越 06:03+1 大宮 06:26+1 · 埼京・川越線 快速 新木場行
+    大宮 · 15 min available / 6 min required / 9 min spare
+  238d2 825M 大宮 06:41+1 高崎 08:03+1 · 高崎・上越線 普通 高崎行
+    高崎 · 4 min available / 3 min required / 1 min spare
+  237d2 627M 高崎 08:07+1 伊勢崎 08:40+1 · 両毛線 普通 伊勢崎行
+    伊勢崎 · 29 min available / 3 min required / 26 min spare
+  237d2 439M 伊勢崎 09:09+1 小山 10:25+1 · 両毛線 普通 小山行
+    小山 · 11 min available / 6 min required / 5 min spare
+  246d2 743M 小山 10:36+1 友部 11:42+1 · 水戸線 普通 勝田行
+    友部 · 11 min available / 3 min required / 8 min spare
+  240u2 630M 友部 11:53+1 土浦 12:32+1 · 常磐線 普通 土浦行
+    土浦 · 3 min available / 3 min required / 0 min spare
+  240u2 1174M 土浦 12:35+1 柏 13:09+1 · 常磐線 普通 品川行
+    柏 · 3 min available / 3 min required / 0 min spare
+  641u2 1320S 柏 13:12+1 北小金 13:18+1 · 常磐線各駅停車 普通 代々木上原行
+06:16 16:41+1
+  641u2 512S 馬橋 06:16 松戸 06:21 · 常磐線各駅停車 普通 代々木上原行
+    松戸 · 5 min available / 4 min required / 1 min spare
+  642u2 682H 松戸 06:26 上野 06:45 · 常磐線快速 快速 上野行
+    上野 · 8 min available / 4 min required / 4 min spare
+  623d2 617B 上野 06:53 東京 07:00 · 京浜東北・根岸線 普通 大船行
+    東京 · 5 min available / 4 min required / 1 min spare
+  630u2 608G 東京 07:05 新宿 07:38 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    新宿 · 6 min available / 4 min required / 2 min spare
+  658d2 795T 新宿 07:44 国分寺 08:04 · 中央線快速 特別快速 ホリデー快速おくたま3号 青梅行
+    国分寺 · 9 min available / 3 min required / 6 min spare
+  658d2 765T 国分寺 08:13 西国分寺 08:14 · 中央線快速 快速 青梅行
     西国分寺 · 3 min available / 3 min required / 0 min spare
-  658u2 1992T 西国分寺 19:53+1 新宿 20:25+1 · 中央線快速 快速
-    新宿 · 7 min available / 4 min required / 3 min spare
-  630d2 2009G 新宿 20:32+1 東京 21:05+1 · 山手線 普通
-    東京 · 6 min available / 4 min required / 2 min spare
-  623u2 2042B 東京 21:11+1 日暮里 21:23+1 · 京浜東北・根岸線 普通
-    日暮里 · 5 min available / 3 min required / 2 min spare
-  642d2 2187H 日暮里 21:28+1 松戸 21:47+1 · 常磐線快速 快速
+  708d2 813E 西国分寺 08:17 武蔵浦和 08:42 · 武蔵野線 普通 東京行
+    武蔵浦和 · 6 min available / 4 min required / 2 min spare
+  628u2 888K 武蔵浦和 08:48 赤羽 09:02 · 埼京・川越線 普通 新木場行
+    赤羽 · 8 min available / 4 min required / 4 min spare
+  623u2 746B 赤羽 09:10 南浦和 09:22 · 京浜東北・根岸線 普通 大宮行
+    南浦和 · 4 min available / 3 min required / 1 min spare
+  708d2 903E 南浦和 09:26 西船橋 10:10 · 武蔵野線 普通 しもうさ号 海浜幕張行
+    西船橋 · 7 min available / 4 min required / 3 min spare
+  659u2 996B 西船橋 10:17 津田沼 10:25 · 中央・総武線各駅停車 普通 津田沼行
+    津田沼 · 6 min available / 3 min required / 3 min spare
+  659u2 982B 津田沼 10:31 千葉 10:46 · 中央・総武線各駅停車 普通 千葉行
+    千葉 · 14 min available / 5 min required / 9 min spare
+  213d2 3907F 千葉 11:00 成田 11:30 · 総武本線・成田線 快速 成田空港行
+    成田 · 10 min available / 3 min required / 7 min spare
+  213d2 2445M 成田 11:40 松岸 12:52 · 総武本線・成田線 普通 銚子行
+    松岸 · 7 min available / 3 min required / 4 min spare
+  213u2 356M 松岸 12:59 成東 13:43 · 総武本線・成田線 普通 千葉行
+    成東 · 5 min available / 3 min required / 2 min spare
+  216u2 1646M 成東 13:48 大網 14:06 · 東金線 普通 千葉行
+    大網 · 30 min available / 4 min required / 26 min spare
+  220d2 257M 大網 14:36 上総一ノ宮 15:05 · 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 32 min available / 3 min required / 29 min spare
+  220d2+221u2 3245M/3144M 上総一ノ宮 15:37 君津 18:53 · 外房線 → 内房線 普通 木更津行
+    君津 · 3 min available / 3 min required / 0 min spare
+  221u2 198M 君津 18:56 蘇我 19:35 · 内房線 普通 千葉行
+    蘇我 · 11 min available / 4 min required / 7 min spare
+  624u2 1934Y 蘇我 19:46 東京 20:43 · 京葉線 普通 東京行
+    東京 · 18 min available / 13 min required / 5 min spare
+  222u2 1943F 東京 21:01 錦糸町 21:08 · 総武快速・横須賀線 快速 佐倉行
+    錦糸町 · 10 min available / 4 min required / 6 min spare
+  659d2 2059B 錦糸町 21:18 秋葉原 21:24 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 3 min available / 3 min required / 0 min spare
+  623d2 2077C 秋葉原 21:27 神田 21:28 · 京浜東北・根岸線 普通 大船行
+    神田 · 3 min available / 3 min required / 0 min spare
+  658d2 2123H 神田 21:31 新宿 21:42 · 中央線快速 快速 豊田行
+    新宿 · 5 min available / 4 min required / 1 min spare
+  628u2 2062F 新宿 21:47 大崎 21:58 · 埼京・川越線 快速 新木場行
+    大崎 · 5 min available / 3 min required / 2 min spare
+  630u2 2264G 大崎 22:03 品川 22:06 · 山手線 普通 内回り（品川・東京方面） 環状運転
+    品川 · 6 min available / 4 min required / 2 min spare
+  101d2 1947E 品川 22:12 川崎 22:20 · 東海道線 普通 国府津行
+    川崎 · 11 min available / 4 min required / 7 min spare
+  703d2 2231F 川崎 22:31 武蔵小杉 22:43 · 南武線 普通 立川行
+    武蔵小杉 · 21 min available / 8 min required / 13 min spare
+  102d2 2865Y 武蔵小杉 23:04 横浜 23:14 · 湘南新宿ライン 快速 小田原行
+    横浜 · 5 min available / 3 min required / 2 min spare
+  623d2 2235B 横浜 23:19 磯子 23:34 · 京浜東北・根岸線 普通 磯子行
+    磯子 · 8 min available / 3 min required / 5 min spare
+  623d2 2151B 磯子 23:42 大船 23:57 · 京浜東北・根岸線 普通 大船行
+    大船 overnight wait · 313 min available / 3 min required / 310 min spare
+  101d2 721M 大船 05:10+1 茅ケ崎 05:22+1 · 東海道線 普通 熱海行
+    茅ケ崎 · 23 min available / 4 min required / 19 min spare
+  103d2 579F 茅ケ崎 05:45+1 橋本 06:47+1 · 相模線 普通 橋本行
+    橋本 · 8 min available / 3 min required / 5 min spare
+  608d2 647K 橋本 06:55+1 八王子 07:06+1 · 横浜線 普通 八王子行
+    八王子 · 4 min available / 3 min required / 1 min spare
+  223u2 724T 八王子 07:10+1 立川 07:21+1 · 中央本線 中央特快 東京行
+    立川 · 9 min available / 3 min required / 6 min spare
+  652d2 693T 立川 07:30+1 拝島 07:44+1 · 青梅線 快速 青梅行
+    拝島 · 23 min available / 3 min required / 20 min spare
+  706d2 777E/776H 拝島 08:07+1 川越 09:02+1 · 八高・川越線 普通 川越行
+    川越 · 3 min available / 3 min required / 0 min spare
+  628u2 986F 川越 09:05+1 大宮 09:27+1 · 埼京・川越線 快速 新木場行
+    大宮 · 7 min available / 6 min required / 1 min spare
+  238d2 1840E 大宮 09:34+1 新前橋 11:09+1 · 高崎・上越線 普通 新前橋行
+    新前橋 · 11 min available / 3 min required / 8 min spare
+  237d2 635M 新前橋 11:20+1 伊勢崎 11:37+1 · 両毛線 普通 伊勢崎行
+    伊勢崎 · 30 min available / 3 min required / 27 min spare
+  237d2 445M 伊勢崎 12:07+1 小山 13:23+1 · 両毛線 普通 小山行
+    小山 · 43 min available / 6 min required / 37 min spare
+  246d2 751M 小山 14:06+1 友部 15:13+1 · 水戸線 普通 友部行
+    友部 · 3 min available / 3 min required / 0 min spare
+  240u2 644M 友部 15:16+1 土浦 15:47+1 · 常磐線 普通 土浦行
+    土浦 · 3 min available / 3 min required / 0 min spare
+  240u2 2394M 土浦 15:50+1 柏 16:29+1 · 常磐線 普通 上野行
+    柏 · 6 min available / 3 min required / 3 min spare
+  641u2 1638S 柏 16:35+1 北小金 16:41+1 · 常磐線各駅停車 普通 代々木上原行
+10:24 19:29+1
+  641u2 1022S 馬橋 10:24 松戸 10:30 · 常磐線各駅停車 普通 代々木上原行
+    松戸 · 6 min available / 4 min required / 2 min spare
+  240u2 358M 松戸 10:36 北千住 10:46 · 常磐線 普通 上野行
+    北千住 · 3 min available / 3 min required / 0 min spare
+  240u2 3156M 北千住 10:49 東京 11:04 · 常磐線 特別快速 品川行
+    東京 · 5 min available / 4 min required / 1 min spare
+  630u2 1006G 東京 11:09 新宿 11:43 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    新宿 · 4 min available / 4 min required / 0 min spare
+  658d2 1121H 新宿 11:47 西国分寺 12:21 · 中央線快速 快速 豊田行
+    西国分寺 · 4 min available / 3 min required / 1 min spare
+  708d2 1253E 西国分寺 12:25 武蔵浦和 12:50 · 武蔵野線 普通 東京行
+    武蔵浦和 · 11 min available / 4 min required / 7 min spare
+  628u2 1268F 武蔵浦和 13:01 赤羽 13:11 · 埼京・川越線 快速 新木場行
+    赤羽 · 8 min available / 4 min required / 4 min spare
+  623u2 1222B 赤羽 13:19 南浦和 13:31 · 京浜東北・根岸線 快速 南浦和行
+    南浦和 · 3 min available / 3 min required / 0 min spare
+  708d2 1341E 南浦和 13:34 西船橋 14:18 · 武蔵野線 普通 東京行
+    西船橋 · 4 min available / 4 min required / 0 min spare
+  659u2 1318B 西船橋 14:22 千葉 14:46 · 中央・総武線各駅停車 普通 千葉行
+    千葉 · 14 min available / 5 min required / 9 min spare
+  213d2 4251F 千葉 15:00 成田 15:30 · 総武本線・成田線 快速 成田空港行
+    成田 · 6 min available / 3 min required / 3 min spare
+  213d2 2461M 成田 15:36 松岸 16:52 · 総武本線・成田線 普通 銚子行
+    松岸 · 39 min available / 3 min required / 36 min spare
+  213u2 380M 松岸 17:31 成東 18:26 · 総武本線・成田線 普通 千葉行
+    成東 · 5 min available / 3 min required / 2 min spare
+  216u2 660M 成東 18:31 大網 18:51 · 東金線 普通 大網行
+    大網 · 7 min available / 4 min required / 3 min spare
+  220d2 283M 大網 18:58 茂原 19:11 · 外房線 普通 茂原行
+    茂原 · 6 min available / 3 min required / 3 min spare
+  220d2 4693F 茂原 19:17 上総一ノ宮 19:24 · 外房線 快速 上総一ノ宮行
+    上総一ノ宮 · 17 min available / 3 min required / 14 min spare
+  220d2 2253M 上総一ノ宮 19:41 勝浦 20:12 · 外房線 普通 勝浦行
+    勝浦 · 21 min available / 3 min required / 18 min spare
+  220d2 5265M 勝浦 20:33 安房鴨川 21:02 · 外房線 普通 安房鴨川行
+    安房鴨川 · 16 min available / 3 min required / 13 min spare
+  221u2 2152M 安房鴨川 21:18 木更津 23:05 · 内房線 普通 木更津行
+    木更津 · 3 min available / 3 min required / 0 min spare
+  221u2 1136M 木更津 23:08 蘇我 23:39 · 内房線 普通 千葉行
+    蘇我 · 10 min available / 4 min required / 6 min spare
+  624u2 2334Y 蘇我 23:49 東京 00:38+1 · 京葉線 普通 東京行
+    東京 overnight wait · 266 min available / 13 min required / 253 min spare
+  222u2 565F 東京 05:04+1 錦糸町 05:11+1 · 総武快速・横須賀線 快速 成田空港行
+    錦糸町 · 4 min available / 4 min required / 0 min spare
+  659d2 485B 錦糸町 05:15+1 秋葉原 05:22+1 · 中央・総武線各駅停車 普通 三鷹行
+    秋葉原 · 9 min available / 3 min required / 6 min spare
+  630d2 401G 秋葉原 05:31+1 神田 05:33+1 · 山手線 普通 外回り（東京・品川方面） 環状運転
+    神田 · 12 min available / 3 min required / 9 min spare
+  658d2 559T 神田 05:45+1 新宿 05:57+1 · 中央線快速 快速 高尾行
+    新宿 · 11 min available / 4 min required / 7 min spare
+  630u2 562G/662G 新宿 06:08+1 品川 06:29+1 · 山手線 普通 内回り（渋谷・品川方面） 環状運転
+    品川 · 4 min available / 4 min required / 0 min spare
+  101d2 1821E 品川 06:33+1 川崎 06:41+1 · 東海道線 普通 小田原行
+    川崎 · 10 min available / 4 min required / 6 min spare
+  703d2 643F 川崎 06:51+1 武蔵小杉 07:03+1 · 南武線 普通 立川行
+    武蔵小杉 · 13 min available / 8 min required / 5 min spare
+  222d2 585S 武蔵小杉 07:16+1 横浜 07:28+1 · 総武快速・横須賀線 普通 逗子行
+    横浜 · 6 min available / 3 min required / 3 min spare
+  623d2 613A 横浜 07:34+1 大船 08:05+1 · 京浜東北・根岸線 普通 大船行
+    大船 · 6 min available / 3 min required / 3 min spare
+  101d2 1527E 大船 08:11+1 茅ケ崎 08:22+1 · 東海道線 普通 熱海行
+    茅ケ崎 · 8 min available / 4 min required / 4 min spare
+  103d2 879F 茅ケ崎 08:30+1 橋本 09:25+1 · 相模線 普通 橋本行
+    橋本 · 3 min available / 3 min required / 0 min spare
+  608d2 827K 橋本 09:28+1 八王子 09:40+1 · 横浜線 普通 八王子行
+    八王子 · 3 min available / 3 min required / 0 min spare
+  658u2 974T 八王子 09:43+1 立川 09:54+1 · 中央線快速 快速 東京行
+    立川 · 10 min available / 3 min required / 7 min spare
+  652d2 1011 立川 10:04+1 拝島 10:17+1 · 青梅線 普通 青梅行
+    拝島 · 16 min available / 3 min required / 13 min spare
+  706d2 1067E/1066H 拝島 10:33+1 川越 11:23+1 · 八高・川越線 普通 川越行
+    川越 · 22 min available / 3 min required / 19 min spare
+  628u2 1118F 川越 11:45+1 大宮 12:07+1 · 埼京・川越線 快速 新木場行
+    大宮 · 14 min available / 6 min required / 8 min spare
+  238d2 2832Y 大宮 12:21+1 籠原 13:04+1 · 高崎・上越線 快速 籠原行
+    籠原 · 4 min available / 3 min required / 1 min spare
+  238d2 1858E 籠原 13:08+1 高崎 13:41+1 · 高崎・上越線 普通 高崎行
+    高崎 · 14 min available / 3 min required / 11 min spare
+  238d2 533M 高崎 13:55+1 新前橋 14:06+1 · 高崎・上越線 普通 万座・鹿沢口行
+    新前橋 · 12 min available / 3 min required / 9 min spare
+  237d2 641M 新前橋 14:18+1 伊勢崎 14:35+1 · 両毛線 普通 伊勢崎行
+    伊勢崎 · 32 min available / 3 min required / 29 min spare
+  237d2 451M 伊勢崎 15:07+1 小山 16:23+1 · 両毛線 普通 小山行
+    小山 · 7 min available / 6 min required / 1 min spare
+  246d2 757M 小山 16:30+1 友部 17:37+1 · 水戸線 普通 友部行
+    友部 · 12 min available / 3 min required / 9 min spare
+  240u2 434M 友部 17:49+1 柏 19:12+1 · 常磐線 普通 上野行
+    柏 · 11 min available / 3 min required / 8 min spare
+  641u2 1928K 柏 19:23+1 北小金 19:29+1 · 常磐線各駅停車 普通 代々木上原行
+北小金 → 馬橋
+09:43 19:45+1
+  641d2 823S 北小金 09:43 我孫子 09:55 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 5 min available / 3 min required / 2 min spare
+  240d2 1147M 我孫子 10:00 土浦 10:34 · 常磐線 普通 土浦行
+    土浦 · 6 min available / 3 min required / 3 min spare
+  240d2 627M 土浦 10:40 友部 11:14 · 常磐線 普通 水戸行
+    友部 · 9 min available / 3 min required / 6 min spare
+  246u2 746M 友部 11:23 小山 12:24 · 水戸線 普通 小山行
+    小山 · 38 min available / 6 min required / 32 min spare
+  237u2 452M 小山 13:02 高崎 14:49 · 両毛線 普通 高崎行
+    高崎 · 3 min available / 3 min required / 0 min spare
+  238u2 1893E 高崎 14:52 大宮 16:15 · 高崎・上越線 普通 熱海行（東京経由）
+    大宮 · 16 min available / 6 min required / 10 min spare
+  628d2 1519F 大宮 16:31 川越 16:54 · 埼京・川越線 快速 川越行
+    川越 · 14 min available / 3 min required / 11 min spare
+  706u2 1771H/1770E 川越 17:08 拝島 18:00 · 八高・川越線 普通 八王子行
+    拝島 · 11 min available / 3 min required / 8 min spare
+  652u2 1746T 拝島 18:11 立川 18:23 · 青梅線 快速 東京行
+    立川 · 3 min available / 3 min required / 0 min spare
+  658d2 1781T 立川 18:26 八王子 18:37 · 中央線快速 快速 高尾行
+    八王子 · 6 min available / 3 min required / 3 min spare
+  608u2 1804K 八王子 18:43 橋本 18:54 · 横浜線 普通 東神奈川行
+    橋本 · 8 min available / 3 min required / 5 min spare
+  103u2 1978F 橋本 19:02 茅ケ崎 19:56 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 4 min available / 4 min required / 0 min spare
+  101u2 1936E 茅ケ崎 20:00 大船 20:12 · 東海道線 普通 高崎行（東京経由）
+    大船 · 5 min available / 3 min required / 2 min spare
+  623u2 2008A 大船 20:17 横浜 20:48 · 京浜東北・根岸線 普通 南浦和行
+    横浜 · 5 min available / 3 min required / 2 min spare
+  222u2 1962S 横浜 20:53 武蔵小杉 21:05 · 総武快速・横須賀線 普通 成田空港行
+    武蔵小杉 · 12 min available / 8 min required / 4 min spare
+  703u2 2048F 武蔵小杉 21:17 川崎 21:29 · 南武線 普通 川崎行
+    川崎 · 4 min available / 4 min required / 0 min spare
+  623u2 2012A 川崎 21:33 品川 21:47 · 京浜東北・根岸線 普通 大宮行
+    品川 · 3 min available / 3 min required / 0 min spare
+  630d2 2031G/2131G 品川 21:50 新宿 22:11 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
+    新宿 · 6 min available / 4 min required / 2 min spare
+  658u2 2166T 新宿 22:17 神田 22:29 · 中央線快速 中央特快 東京行
+    神田 · 4 min available / 3 min required / 1 min spare
+  630u2 2266G 神田 22:33 秋葉原 22:35 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    秋葉原 · 9 min available / 3 min required / 6 min spare
+  659u2 2284B 秋葉原 22:44 錦糸町 22:51 · 中央・総武線各駅停車 普通 津田沼行
+    錦糸町 · 20 min available / 4 min required / 16 min spare
+  222d2 2292F 錦糸町 23:11 東京 23:19 · 総武快速・横須賀線 快速 大船行
+    東京 overnight wait · 336 min available / 13 min required / 323 min spare
+  624d2 437Y 東京 04:55+1 蘇我 05:45+1 · 京葉線 普通 蘇我行
+    蘇我 · 8 min available / 4 min required / 4 min spare
+  221d2 127M 蘇我 05:53+1 君津 06:34+1 · 内房線 普通 君津行
+    君津 · 20 min available / 3 min required / 17 min spare
+  221d2 129M 君津 06:54+1 安房鴨川 08:48+1 · 内房線 普通 安房鴨川行
+    安房鴨川 · 29 min available / 3 min required / 26 min spare
+  220u2 2224M 安房鴨川 09:17+1 上総一ノ宮 10:18+1 · 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 3 min available / 3 min required / 0 min spare
+  220u2 4018F 上総一ノ宮 10:21+1 大網 10:36+1 · 外房線 快速 東京行
+    大網 · 46 min available / 4 min required / 42 min spare
+  216d2 1643M 大網 11:22+1 成東 11:39+1 · 東金線 普通 成東行
+    成東 · 21 min available / 3 min required / 18 min spare
+  213d2 345M 成東 12:00+1 松岸 12:58+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 13 min available / 3 min required / 10 min spare
+  213u2 2452M 松岸 13:11+1 成田 14:25+1 · 総武本線・成田線 普通 成田行
+    成田 · 21 min available / 3 min required / 18 min spare
+  213u2 1454M 成田 14:46+1 千葉 15:17+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 9 min available / 3 min required / 6 min spare
+  222d2 1558F 千葉 15:26+1 船橋 15:40+1 · 総武快速・横須賀線 快速 久里浜行
+    船橋 · 4 min available / 3 min required / 1 min spare
+  659d2 1507C 船橋 15:44+1 西船橋 15:47+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 9 min available / 4 min required / 5 min spare
+  708u2 1516E 西船橋 15:56+1 南浦和 16:40+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 6 min available / 3 min required / 3 min spare
+  623d2 1633B 南浦和 16:46+1 赤羽 16:58+1 · 京浜東北・根岸線 普通 鶴見行
+    赤羽 · 10 min available / 4 min required / 6 min spare
+  628d2 1669F 赤羽 17:08+1 武蔵浦和 17:17+1 · 埼京・川越線 快速 川越行
+    武蔵浦和 · 6 min available / 4 min required / 2 min spare
+  708u2 1638E 武蔵浦和 17:23+1 西国分寺 17:49+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 8 min available / 3 min required / 5 min spare
+  658u2 1720H 西国分寺 17:57+1 国分寺 17:59+1 · 中央線快速 快速 東京行
+    国分寺 · 3 min available / 3 min required / 0 min spare
+  658u2 1722T 国分寺 18:02+1 新宿 18:22+1 · 中央線快速 特別快速 ホリデー快速おくたま6号 東京行
+    新宿 · 5 min available / 4 min required / 1 min spare
+  630d2 1861G 新宿 18:27+1 東京 19:01+1 · 山手線 普通 外回り（池袋・上野方面） 環状運転
+    東京 · 7 min available / 4 min required / 3 min spare
+  101u2 1924E 東京 19:08+1 上野 19:13+1 · 東海道線 普通 高崎行
+    上野 · 4 min available / 3 min required / 1 min spare
+  642d2 1951H 上野 19:17+1 松戸 19:36+1 · 常磐線快速 快速 取手行
     松戸 · 4 min available / 4 min required / 0 min spare
-  641d2 2123K 松戸 21:51+1 馬橋 21:55+1 · 常磐線各駅停車 普通
+  641d2 1843S 松戸 19:40+1 馬橋 19:45+1 · 常磐線各駅停車 普通 我孫子行
+12:48 21:55+1
+  641d2 1121S 北小金 12:48 我孫子 13:00 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 7 min available / 3 min required / 4 min spare
+  240d2 1165M 我孫子 13:07 土浦 13:45 · 常磐線 普通 土浦行
+    土浦 · 3 min available / 3 min required / 0 min spare
+  240d2 639M 土浦 13:48 友部 14:18 · 常磐線 普通 いわき行
+    友部 · 5 min available / 3 min required / 2 min spare
+  246u2 752M 友部 14:23 小山 15:24 · 水戸線 普通 小山行
+    小山 · 38 min available / 6 min required / 32 min spare
+  237u2 460M 小山 16:02 高崎 17:56 · 両毛線 普通 高崎行
+    高崎 · 3 min available / 3 min required / 0 min spare
+  238u2 1935E 高崎 17:59 大宮 19:25 · 高崎・上越線 普通 熱海行（東京経由）
+    大宮 · 6 min available / 6 min required / 0 min spare
+  628d2 1805F 大宮 19:31 川越 19:54 · 埼京・川越線 快速 川越行
+    川越 · 6 min available / 3 min required / 3 min spare
+  706u2 2061H/2060E 川越 20:00 拝島 20:51 · 八高・川越線 普通 八王子行
+    拝島 · 3 min available / 3 min required / 0 min spare
+  652u2 2074T 拝島 20:54 立川 21:06 · 青梅線 快速 東京行
+    立川 · 8 min available / 3 min required / 5 min spare
+  658d2 2089T 立川 21:14 八王子 21:24 · 中央線快速 中央特快 高尾行
+    八王子 · 9 min available / 3 min required / 6 min spare
+  608u2 2140K 八王子 21:33 橋本 21:44 · 横浜線 普通 東神奈川行
+    橋本 · 13 min available / 3 min required / 10 min spare
+  103u2 2160F 橋本 21:57 茅ケ崎 22:57 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 14 min available / 4 min required / 10 min spare
+  101u2 730M 茅ケ崎 23:11 大船 23:22 · 東海道線 普通 品川行
+    大船 · 7 min available / 3 min required / 4 min spare
+  623u2 2306A 大船 23:29 横浜 00:00+1 · 京浜東北・根岸線 普通 上野行
+    横浜 overnight wait · 322 min available / 3 min required / 319 min spare
+  222u2 462S 横浜 05:22+1 武蔵小杉 05:33+1 · 総武快速・横須賀線 普通 東京行
+    武蔵小杉 · 8 min available / 8 min required / 0 min spare
+  703u2 544F 武蔵小杉 05:41+1 川崎 05:54+1 · 南武線 普通 川崎行
+    川崎 · 7 min available / 4 min required / 3 min spare
+  101u2 1822E 川崎 06:01+1 品川 06:10+1 · 東海道線 普通 高崎行
+    品川 · 11 min available / 4 min required / 7 min spare
+  630d2 505G/605G 品川 06:21+1 新宿 06:40+1 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
+    新宿 · 4 min available / 4 min required / 0 min spare
+  658u2 586T 新宿 06:44+1 神田 06:56+1 · 中央線快速 快速 東京行
+    神田 · 3 min available / 3 min required / 0 min spare
+  630u2 600G 神田 06:59+1 秋葉原 07:01+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    秋葉原 · 4 min available / 3 min required / 1 min spare
+  659u2 624B 秋葉原 07:05+1 錦糸町 07:12+1 · 中央・総武線各駅停車 普通 千葉行
+    錦糸町 · 10 min available / 4 min required / 6 min spare
+  222d2 680F 錦糸町 07:22+1 東京 07:30+1 · 総武快速・横須賀線 快速 東京行
+    東京 · 15 min available / 13 min required / 2 min spare
+  624d2 723Y 東京 07:45+1 蘇我 08:35+1 · 京葉線 普通 蘇我行
+    蘇我 · 16 min available / 4 min required / 12 min spare
+  221d2 2659F 蘇我 08:51+1 君津 09:29+1 · 内房線 快速 君津行
+    君津 · 10 min available / 3 min required / 7 min spare
+  221d2+220u2 3129M/3228M 君津 09:39+1 上総一ノ宮 12:30+1 · 内房線 → 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 9 min available / 3 min required / 6 min spare
+  220u2 4236A 上総一ノ宮 12:39+1 大網 13:00+1 · 外房線 快速 東京行（京葉線経由）
+    大網 · 22 min available / 4 min required / 18 min spare
+  216d2 1647M 大網 13:22+1 成東 13:39+1 · 東金線 普通 成東行
+    成東 · 21 min available / 3 min required / 18 min spare
+  213d2 353M 成東 14:00+1 松岸 14:46+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 24 min available / 3 min required / 21 min spare
+  213u2 458M 松岸 15:10+1 千葉 17:15+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 7 min available / 3 min required / 4 min spare
+  222d2 1662F 千葉 17:22+1 船橋 17:40+1 · 総武快速・横須賀線 快速 久里浜行
+    船橋 · 4 min available / 3 min required / 1 min spare
+  659d2 1715B 船橋 17:44+1 西船橋 17:47+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 6 min available / 4 min required / 2 min spare
+  708u2 1718E 西船橋 17:53+1 南浦和 18:37+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 4 min available / 3 min required / 1 min spare
+  623d2 1883C 南浦和 18:41+1 赤羽 18:53+1 · 京浜東北・根岸線 普通 大船行
+    赤羽 · 8 min available / 4 min required / 4 min spare
+  628d2 1865K 赤羽 19:01+1 武蔵浦和 19:16+1 · 埼京・川越線 普通 武蔵浦和行
+    武蔵浦和 · 8 min available / 4 min required / 4 min spare
+  708u2 1834E 武蔵浦和 19:24+1 西国分寺 19:49+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 4 min available / 3 min required / 1 min spare
+  658u2 1992T 西国分寺 19:53+1 新宿 20:25+1 · 中央線快速 快速 東京行
+    新宿 · 7 min available / 4 min required / 3 min spare
+  630d2 2009G 新宿 20:32+1 東京 21:05+1 · 山手線 普通 外回り（池袋・上野方面） 環状運転
+    東京 · 6 min available / 4 min required / 2 min spare
+  623u2 2042B 東京 21:11+1 日暮里 21:23+1 · 京浜東北・根岸線 普通 大宮行
+    日暮里 · 5 min available / 3 min required / 2 min spare
+  642d2 2187H 日暮里 21:28+1 松戸 21:44+1 · 常磐線快速 快速 取手行
+    松戸 · 7 min available / 4 min required / 3 min spare
+  641d2 2123K 松戸 21:51+1 馬橋 21:55+1 · 常磐線各駅停車 普通 我孫子行
+15:29 23:43+1
+  641d2 1421S 北小金 15:29 我孫子 15:42 · 常磐線各駅停車 普通 我孫子行
+    我孫子 · 3 min available / 3 min required / 0 min spare
+  240d2 383M 我孫子 15:45 友部 17:06 · 常磐線 普通 勝田行
+    友部 · 12 min available / 3 min required / 9 min spare
+  246u2 762M 友部 17:18 小山 18:23 · 水戸線 普通 小山行
+    小山 · 7 min available / 6 min required / 1 min spare
+  237u2 470M 小山 18:30 高崎 20:19 · 両毛線 普通 高崎行
+    高崎 · 17 min available / 3 min required / 14 min spare
+  238u2 1951E 高崎 20:36 大宮 21:55 · 高崎・上越線 普通 小田原行（東京経由）
+    大宮 · 16 min available / 6 min required / 10 min spare
+  628d2 2107F 大宮 22:11 川越 22:33 · 埼京・川越線 快速 川越行
+    川越 · 13 min available / 3 min required / 10 min spare
+  706u2 2267H/2266E 川越 22:46 拝島 23:31 · 八高・川越線 普通 拝島行
+    拝島 · 6 min available / 3 min required / 3 min spare
+  652u2 2344 拝島 23:37 立川 23:49 · 青梅線 普通 立川行
+    立川 · 5 min available / 3 min required / 2 min spare
+  658d2 2327T 立川 23:54 八王子 00:04+1 · 中央線快速 快速 高尾行
+    八王子 overnight wait · 289 min available / 3 min required / 286 min spare
+  608u2 446K 八王子 04:53+1 橋本 05:04+1 · 横浜線 普通 桜木町行
+    橋本 · 8 min available / 3 min required / 5 min spare
+  103u2 568F 橋本 05:12+1 茅ケ崎 06:04+1 · 相模線 普通 茅ケ崎行
+    茅ケ崎 · 11 min available / 4 min required / 7 min spare
+  101u2 1826E 茅ケ崎 06:15+1 大船 06:28+1 · 東海道線 普通 高崎行（東京経由）
+    大船 · 7 min available / 3 min required / 4 min spare
+  623u2 610B 大船 06:35+1 横浜 07:07+1 · 京浜東北・根岸線 普通 大宮行
+    横浜 · 6 min available / 3 min required / 3 min spare
+  222u2 622S 横浜 07:13+1 武蔵小杉 07:25+1 · 総武快速・横須賀線 普通 千葉行
+    武蔵小杉 · 8 min available / 8 min required / 0 min spare
+  703u2 608F 武蔵小杉 07:33+1 川崎 07:45+1 · 南武線 普通 川崎行
+    川崎 · 5 min available / 4 min required / 1 min spare
+  101u2 1834E 川崎 07:50+1 品川 07:59+1 · 東海道線 普通 籠原行
+    品川 · 6 min available / 4 min required / 2 min spare
+  630d2 719G/819G 品川 08:05+1 新宿 08:25+1 · 山手線 普通 外回り（渋谷・新宿方面） 環状運転
+    新宿 · 5 min available / 4 min required / 1 min spare
+  658u2 704H 新宿 08:30+1 神田 08:41+1 · 中央線快速 快速 東京行
+    神田 · 4 min available / 3 min required / 1 min spare
+  630u2 870G 神田 08:45+1 秋葉原 08:47+1 · 山手線 普通 内回り（上野・池袋方面） 環状運転
+    秋葉原 · 3 min available / 3 min required / 0 min spare
+  659u2 840B 秋葉原 08:50+1 錦糸町 08:57+1 · 中央・総武線各駅停車 普通 千葉行
+    錦糸町 · 10 min available / 4 min required / 6 min spare
+  222d2 822F 錦糸町 09:07+1 東京 09:15+1 · 総武快速・横須賀線 快速 大船行
+    東京 · 13 min available / 13 min required / 0 min spare
+  624d2 921Y 東京 09:28+1 新浦安 09:47+1 · 京葉線 普通 海浜幕張行
+    新浦安 · 3 min available / 3 min required / 0 min spare
+  624d2 903A 新浦安 09:50+1 蘇我 10:15+1 · 京葉線 快速 蘇我行
+    蘇我 · 15 min available / 4 min required / 11 min spare
+  221d2 153M 蘇我 10:30+1 君津 11:09+1 · 内房線 普通 君津行
+    君津 · 28 min available / 3 min required / 25 min spare
+  221d2+220u2 3133M/3232M 君津 11:37+1 上総一ノ宮 14:28+1 · 内房線 → 外房線 普通 上総一ノ宮行
+    上総一ノ宮 · 11 min available / 3 min required / 8 min spare
+  220u2 4408A 上総一ノ宮 14:39+1 大網 15:00+1 · 外房線 快速 東京行（京葉線経由）
+    大網 · 10 min available / 4 min required / 6 min spare
+  216d2 651M 大網 15:10+1 成東 15:26+1 · 東金線 普通 成東行
+    成東 · 5 min available / 3 min required / 2 min spare
+  213d2 359M 成東 15:31+1 松岸 16:32+1 · 総武本線・成田線 普通 銚子行
+    松岸 · 44 min available / 3 min required / 41 min spare
+  213u2 466M 松岸 17:16+1 千葉 19:06+1 · 総武本線・成田線 普通 千葉行
+    千葉 · 9 min available / 3 min required / 6 min spare
+  222d2 1874F 千葉 19:15+1 津田沼 19:26+1 · 総武快速・横須賀線 快速 東京行
+    津田沼 · 3 min available / 3 min required / 0 min spare
+  659d2 1997B 津田沼 19:29+1 西船橋 19:37+1 · 中央・総武線各駅停車 普通 三鷹行
+    西船橋 · 5 min available / 4 min required / 1 min spare
+  708u2 1966E 西船橋 19:42+1 南浦和 20:26+1 · 武蔵野線 普通 府中本町行
+    南浦和 · 3 min available / 3 min required / 0 min spare
+  623d2 2031B 南浦和 20:29+1 赤羽 20:41+1 · 京浜東北・根岸線 普通 磯子行
+    赤羽 · 8 min available / 4 min required / 4 min spare
+  628d2 2011F 赤羽 20:49+1 武蔵浦和 20:58+1 · 埼京・川越線 快速 川越行
+    武蔵浦和 · 6 min available / 4 min required / 2 min spare
+  708u2 2074E 武蔵浦和 21:04+1 西国分寺 21:29+1 · 武蔵野線 普通 府中本町行
+    西国分寺 · 4 min available / 3 min required / 1 min spare
+  658u2 2186T 西国分寺 21:33+1 新宿 22:02+1 · 中央線快速 快速 東京行
+    新宿 · 4 min available / 4 min required / 0 min spare
+  628d2 2201K 新宿 22:06+1 池袋 22:11+1 · 埼京・川越線 普通 大宮行
+    池袋 · 9 min available / 4 min required / 5 min spare
+  630d2 2131G 池袋 22:20+1 東京 22:44+1 · 山手線 普通 外回り（上野・東京方面） 環状運転
+    東京 · 4 min available / 4 min required / 0 min spare
+  101u2 1948E 東京 22:48+1 上野 22:53+1 · 東海道線 普通 籠原行
+    上野 · 5 min available / 4 min required / 1 min spare
+  623u2 2172C 上野 22:58+1 日暮里 23:02+1 · 京浜東北・根岸線 普通 大宮行
+    日暮里 · 3 min available / 3 min required / 0 min spare
+  642d2 2363H 日暮里 23:05+1 松戸 23:21+1 · 常磐線快速 快速 取手行
+    松戸 · 18 min available / 4 min required / 14 min spare
+  641d2 2227K 松戸 23:39+1 馬橋 23:43+1 · 常磐線各駅停車 普通 我孫子行

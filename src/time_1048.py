@@ -7,6 +7,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import groupby
 
+from fetch_new_year import update_boarding_sources
+from new_year_destinations import destination_label
 from new_year_trains import ROOT, SERVICE_NAMES, SPANS, WALK, Run, load_runs, overnight_stations
 
 # Change allowances in minutes, assumed for the calculation. Staying aboard a
@@ -246,7 +248,7 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
     return result[::-1]
 
 
-def print_itineraries(runs, args, profile):
+def print_itineraries(runs, args, profile, published):
     if args.zero_change:
         print('\nZERO CHANGE — all transfer allowances set to 0 min')
     elif profile in PROFILE_DEFAULT:
@@ -265,11 +267,19 @@ def print_itineraries(runs, args, profile):
                 while leg:
                     columns = [leg.run.line, leg.run.number, WALK[leg.start], display(leg.dep),
                                WALK[leg.end], display(leg.arr)]
-                    if profile != 'legacy':
-                        service = ' → '.join(SERVICE_NAMES[table[:3]] for table in leg.run.line.split('+'))
-                        columns.append('· ' + service)
-                        if leg.run.service:
-                            columns.append(leg.run.service)
+                    tables = leg.run.line.split('+')
+                    service = ' → '.join(SERVICE_NAMES[table[:3]] for table in tables)
+                    columns.append('· ' + service)
+                    if leg.run.service:
+                        columns.append(leg.run.service)
+                    first_family = family_on_edge(leg.run, leg.start, leg.start + (-1 if reverse else 1))
+                    table = next(table for table in tables if table[:3] == first_family)
+                    columns.append(destination_label(table, leg.run.number, WALK[leg.start], leg.dep))
+                    if leg.run.number != 'BOUND' and not any(
+                        (t, n, WALK[leg.end], leg.arr) in published
+                        for t in tables for n in leg.run.number.split('/')
+                    ):
+                        columns.append('［着未掲載・発時刻を表示］')
                     print(' ', *columns)
                     nxt = leg.next
                     if nxt and profile != 'legacy':
@@ -306,22 +316,25 @@ def main():
         help='audit the forward prefix through the second Tokyo arrival',
     )
     args = parser.parse_args()
-    runs = load_runs()
+    published = set() if args.details else None
+    runs = load_runs(published)
     if args.bound_overnight:
         print('Optimistic bound with hypothetical instantaneous night service')
         runs.extend(overnight_bound())
     if args.details and args.profile != 'legacy':
         print('1,048.1 km · 31 December 2026 → 1 January 2027 · Japan Standard Time')
-        print('5 December timetable snapshot. +1 means 1 January. Ordinary cars, no supplement.')
-        print('Each ride shows JR timetable ID, train number, boarding and alighting station and time, and service.')
-        print('Alighting times use the JR departure minute where a separate arrival has not been verified.')
+        print('December 2026 timetable. +1 means 1 January. Ordinary cars, no supplement.')
+        print('Each ride shows JR timetable ID, train number, boarding and alighting station and time, service and signed destination. 山手線 shows its loop direction.')
+        print('Boarding times are departures and alighting times are arrivals. ［着未掲載・発時刻を表示］ marks a departure used as an arrival bound.')
         print('A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.')
         print('9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.')
         print('The overnight wait must be on a section with announced all-night service.')
         print('Detailed times of additional overnight services are due from 7 December.')
     profiles = list(PROFILE_DEFAULT) if args.profile == 'both' else [args.profile]
     for profile in profiles[:1] if args.zero_change else profiles:
-        print_itineraries(runs, args, profile)
+        print_itineraries(runs, args, profile, published)
+    if args.details:
+        update_boarding_sources()
 
 
 if __name__ == '__main__':

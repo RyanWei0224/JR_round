@@ -22,3 +22,6 @@ from	to	dep	jr_stop_time	planner_arrival	file	url
 柏	北小金	17:45	17:51	17:51	checks/柏-北小金-1745.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9F%8F&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=17&m1=4&m2=5&type=1
 柏	北小金	18:15	18:21	18:21	checks/柏-北小金-1815.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9F%8F&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=18&m1=1&m2=5&type=1
 柏	北小金	19:23	19:29	19:29	checks/柏-北小金-1923.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9F%8F&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=19&m1=2&m2=3&type=1
+柏	北小金	13:12	13:18	13:18	yahoo-trains/22332-1000.json.gz	https://transit.yahoo.co.jp/timetable/22332/1000/35527?kind=4&hh=13&mm=20
+松戸	馬橋	21:34	21:38	21:38	yahoo-trains/22499-1001.json.gz	https://transit.yahoo.co.jp/timetable/22499/1001/121?kind=4&hh=21&mm=24
+松戸	馬橋	23:39	23:43	23:43	yahoo-trains/22499-1001.json.gz	https://transit.yahoo.co.jp/timetable/22499/1001/139?kind=4&hh=23&mm=29
