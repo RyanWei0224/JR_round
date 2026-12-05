@@ -1,29 +1,37 @@
 # Riding the 1,048.1 km route on 31 December 2026 and 1 January 2027
 
-Timetable snapshot checked on 5 December 2026. Each row is an actual first-train departure on December 31 and a last-train arrival on January 1, in Japan Standard Time. For each direction, the search drops an earlier departure whenever a later train can finish at the same time or earlier. It follows all 356 station occurrences of the saved route, including the 日暮里–東京 and 代々木–新宿 turnbacks. The ticket is one ¥160 adult ordinary paper ticket. The trains below can all be ridden in ordinary cars without an additional charge. [Station sequence](results/tokyo-registered.json) · [JR East ticket combinations](https://www.jreast.co.jp/kippu/03.html)
+The December 5, 2026 timetable snapshot includes arrival-minute checks made on December 6. Each row is an actual first-train departure on December 31 and a last-train arrival on January 1, in Japan Standard Time. For each direction, the search drops an earlier departure whenever a later train can finish at the same time or earlier. It follows all 356 station occurrences of the saved route, including the 日暮里–東京 and 代々木–新宿 turnbacks. The ticket is one ¥160 adult ordinary paper ticket. The trains below can all be ridden in ordinary cars without an additional charge. [Station sequence](results/tokyo-registered.json) · [JR East ticket combinations](https://www.jreast.co.jp/kippu/03.html)
 
 ## Departure and arrival times
 
-The tight schedule allows **1 minute** for an ordinary change of train. The relaxed schedule allows **3 minutes**, including changes between two different trains on the same line. Staying on a through train takes no transfer allowance. Both schedules require any overnight wait to be at a station on one of the six announced sections. The file gives one complete set of trains for each efficient timing, including the time available and the minimum required at every change. [Train-by-train itineraries for both schedules](results/new-year-2026-transfer-profiles.txt) · [JR East overnight sections, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+The tight schedule allows **2 minutes** for an ordinary change of train. The relaxed schedule allows **3 minutes**, including changes between two different trains on the same line. Staying on a through train takes no transfer allowance. Both schedules require any overnight wait to be at a station on one of the six announced sections. The file gives one complete set of trains for each efficient timing, including the time available and the minimum required at every change. [Train-by-train itineraries for both schedules](results/new-year-2026-transfer-profiles.txt) · [JR East overnight sections, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 | Setting | Direction | Dec 31 departure | Jan 1 arrival | Overnight station and wait |
 |---|---|---:|---:|---|
-| Tight | 馬橋 → 北小金 | 06:34 | 13:08 | 立川 00:33–03:59 |
-| Tight | 馬橋 → 北小金 | 08:26 | 17:51 | 品川 00:13–04:35 |
-| Tight | 馬橋 → 北小金 | 10:53 | 18:21 | 東京 00:38–05:04 |
-| Tight | 北小金 → 馬橋 | 09:43 | 19:45 | 東京 23:32 (Dec 31)–04:55 |
-| Tight | 北小金 → 馬橋 | 11:48 | 20:36 | 品川 00:25–04:43 |
-| Tight | 北小金 → 馬橋 | 12:48 | 21:46 | 横浜 00:19–05:22 |
-| Tight | 北小金 → 馬橋 | 15:29 | 22:53 | 八王子 00:11–04:53 |
-| Relaxed | 馬橋 → 北小金 | 05:08 | 13:28 | 立川 00:33–03:59 |
-| Relaxed | 馬橋 → 北小金 | 06:16 | 16:41 | 大船 00:33–05:10 |
+| Tight | 馬橋 → 北小金 | 06:34 | 13:08 | 立川 23:50 (Dec 31)–03:59 |
+| Tight | 馬橋 → 北小金 | 08:26 | 17:51 | 蒲田 00:27–04:33 |
+| Tight | 馬橋 → 北小金 | 10:24 | 18:21 | 東京 00:38–05:04 |
+| Tight | 北小金 → 馬橋 | 09:43 | 19:45 | 東京 23:01 (Dec 31)–04:55 |
+| Tight | 北小金 → 馬橋 | 11:48 | 20:36 | 大崎 00:40–04:28 |
+| Tight | 北小金 → 馬橋 | 12:48 | 21:46 | 横浜 00:00–05:22 |
+| Tight | 北小金 → 馬橋 | 15:29 | 22:53 | 八王子 00:05–04:53 |
+| Relaxed | 馬橋 → 北小金 | 05:08 | 13:28 | 立川 23:37 (Dec 31)–03:59 |
+| Relaxed | 馬橋 → 北小金 | 06:16 | 16:41 | 大船 23:57 (Dec 31)–05:10 |
 | Relaxed | 馬橋 → 北小金 | 10:24 | 19:29 | 東京 00:38–05:04 |
 | Relaxed | 北小金 → 馬橋 | 09:43 | 20:06 | 東京 23:32 (Dec 31)–04:55 |
-| Relaxed | 北小金 → 馬橋 | 11:48 | 21:55 | 川崎 00:21–05:34 |
+| Relaxed | 北小金 → 馬橋 | 11:48 | 21:55 | 蒲田 00:39–04:22 |
 
 The forward and backward searches agree on the earliest arrival for every feasible first departure in both directions under each setting. Each saved final leg also agrees with a dated January 1 journey-planner result. Both 立川 itineraries use the all-unreserved 03:59 sunrise rapid 9545M to 拝島. [Forward search](src/audit_new_year.py) · [Endpoint checks](sources/timetables/new-year-2026/endpoint-checks.tsv) · [JR East winter notice, p. 7](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=7)
 
 JR says the detailed overnight timetable will appear in its journey search from December 7. An optimistic calculation allows instantaneous rides every minute on the relevant night-service sections from midnight through 06:00. All seven tight timings survive even that test. Two relaxed results could improve once the actual trains are available. For the **10:24 from 馬橋**, the optimistic earliest finish is **18:21** versus the scheduled **19:29**. For the **11:48 from 北小金**, it is **20:56** versus the scheduled **21:55**. These bounds have no passenger itineraries in the December 5 snapshot. Intermediate efficient departure–arrival pairs are also possible within those bounds. [JR East release, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8) · [Overnight bound calculation](src/time_1048.py)
+
+### Earliest intermediate arrivals and delay margins
+
+For each reported departure the dynamic program first finds the earliest possible finish. Among plans with that finish it minimizes the sum of the times at all 356 station occurrences, weighting each occurrence equally. If two plans tie on both measures, it chooses the one with fewer boardings. This gives every station its individual earliest time whenever those times can all be achieved on one trip. Where earlier arrivals conflict, the selected plan minimizes the total minutes later than the individual minima. For a skipped station with no published passing time, the next timed stop gives an upper bound on when the passenger has passed it. Unverified arrival minutes use the JR departure minute where the table only prints departures. [Dynamic program](src/time_1048.py) · [Verified arrivals and dated sources](sources/timetables/new-year-2026/station-arrivals.tsv)
+
+The station report compares each selected time with the earliest time attainable there on **any complete itinerary with the same first departure and final arrival**. The audit joins forward reachability with the earliest finish available after taking each train segment. The report marks each route occurrence as a departure, arrival or pass-by bound. A difference of zero means the plan meets that occurrence’s individual minimum. The train-by-train report separately shows how many minutes each connection can lose after allowing for the walk. [Every station and its individual minimum](results/new-year-2026-station-times.tsv) · [Train-by-train margins](results/new-year-2026-transfer-profiles.txt)
+
+On the tight **馬橋 06:34 → 北小金 13:08+1** ride, change at 新宿 from the 07:48 山手線 arrival to the **07:50 中央特快 767T**. At 国分寺 arrive 08:11 and take 快速 765T at 08:13. It reaches 西国分寺 at **08:14**, with three minutes for the 08:17 武蔵野線 813E to 武蔵浦和, arriving **08:42**. The old plan using 731T reached 西国分寺 at 08:27 and 武蔵浦和 at 09:02. The revised full itinerary reaches the overnight station 立川 at **23:50 on December 31**, 39 minutes before the old train’s verified 00:29 arrival, and takes the same 03:59 sunrise rapid. It attains the individual minimum at **349 of 356 occurrences**, including every station where its trains stop. All seven differences concern upper bounds for express pass-throughs. The 2-minute rule also moves the latest 馬橋 departure that can finish at 18:21 from 10:53 to **10:24**. [JR Chūō holiday timetable](https://timetables.jreast.co.jp/2612/timetable-v/658d2.html) · [JR Musashino holiday timetable](https://timetables.jreast.co.jp/2612/timetable-v/708d2.html) · [Dated connections and URLs](sources/timetables/new-year-2026/additional-sources.tsv)
 
 ### Walking assumptions for the two schedules
 
@@ -49,7 +57,7 @@ An overnight wait must be at a station served on one of the six sections in JR E
 
 | Direction | December 31 departure | January 1 arrival | Overnight wait | Announced service at the station |
 |---|---:|---:|---|---|
-| 馬橋 → 北小金 | 06:16 | 13:28 | 立川 00:33–03:59 | 中央線快速 三鷹–高尾 |
+| 馬橋 → 北小金 | 06:16 | 13:28 | 立川 00:29–03:59 | 中央線快速 三鷹–高尾 |
 | 馬橋 → 北小金 | 08:11 | 17:51 | 品川 00:25–04:35 | 山手線 |
 | 馬橋 → 北小金 | 10:06 | 19:40 | 東京 00:38–05:04 | 山手線 |
 | 北小金 → 馬橋 | 09:43 | 20:06 | 東京 00:29–04:55 | 山手線 |
@@ -81,7 +89,7 @@ A later departure can also eliminate an earlier departure by tying its finish. F
 - Article 155 allows a passenger who has already entered to continue after the ticket's validity expires while the journey remains continuous. A temporary exit directed by JR requires using its designated onward train. The search permits waiting across the gap between the night and morning services only at a station on the six announced sections. It expands the sections using JR’s station rows and excludes 東千葉, which the announcement says the trains pass. 橋本 and 木更津 permit ordinary transfers while trains are running. The implementation uses 03:00 to identify a wait spanning the overnight gap. This is a timetable convention for the calculation. [JR East Articles 154–155](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/)
 - At 東京 the search uses **13 minutes** for 京葉線 ↔ 総武快速線. Jorudan gives that standard time for the platform-to-platform walk in both directions. JR East lists 20 minutes for 京葉線 under its Shinkansen transfer heading. The earlier run used 20 as a planning assumption. [Jorudan, 京葉 → 総武快速](https://mb.jorudan.co.jp/os/noritxt/tokyo/keiyo_line-yokosuka_line.html) · [Jorudan, 総武快速 → 京葉](https://mb.jorudan.co.jp/os/noritxt/tokyo/yokosuka_line-keiyo_line.html) · [JR East, 東京 station](https://www.jreast.co.jp/estation/stations/1039.html) · [Cached transfer guides](sources/timetables/new-year-2026/transfers/)
 - The decisive connection on the 06:16 departure is 京葉線 1832Y arriving at 東京 at **19:16**, followed by 総武快速線 1891F leaving at **19:34**. This gives 18 minutes. With an allowance of 18 minutes the passenger reaches 北小金 at 13:28 the next day. At 19 minutes the earliest finish for the same start moves to 16:41. With the 13-minute standard the 06:16 start therefore supersedes 05:08 under the later-departure rule. [JR 京葉線 timetable](https://timetables.jreast.co.jp/2612/timetable-v/624u2.html) · [JR 総武快速線 timetable](https://timetables.jreast.co.jp/2612/timetable-v/222u2.html)
-- The other walking allowances are model estimates, including 10 minutes at 武蔵小杉 for a change of line, 7 at 北千住 and 5 at 新宿. Most other changes take 1–5 minutes in the model. Where JR prints only a departure minute at an intermediate station, the program also uses that minute for alighting. Faster walks, platform assignments or an earlier actual arrival can change which connections work. Each saved final arrival was checked separately against a January 1 journey planner. [All transfer allowances](src/time_1048.py) · [Endpoint checks and URLs](sources/timetables/new-year-2026/endpoint-checks.tsv)
+- The other walking allowances are model estimates, including 10 minutes at 武蔵小杉 for a change of line, 7 at 北千住 and 5 at 新宿. Most other changes take 1–5 minutes in the model. Where JR prints only a departure minute at an intermediate station, the program uses a verified dated arrival when available and otherwise uses that departure minute for alighting. Faster walks, platform assignments or an earlier actual arrival can change which connections work. Each saved final arrival was checked separately against a January 1 journey planner. [All transfer allowances](src/time_1048.py) · [Endpoint checks and URLs](sources/timetables/new-year-2026/endpoint-checks.tsv)
 - At the 新宿 turn, at least one train must skip 代々木. On the separate 日暮里–東京 detour, the default permits in-gate changes along the authorized section between the prescribed sides. This models the geographical riding permission in Article 160-2(1). Requiring a single train on each side of 東京 is a stricter preference. Running `--direct-nippori` with the overnight-service waiting policy then gives 馬橋 starts 05:57 → 13:28, 08:11 → 17:51 and 10:06 → 19:40. The reverse pairs become 09:43 → 20:16, 10:50 → 21:20 and 12:48 → 23:25. [JR East Articles 160-2 and 160-4](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html)
 
 ### Evidence for the walking allowances
@@ -102,11 +110,12 @@ Other stations can affect the result. In a sensitivity test, capping every trans
 
 The source cache contains both holiday directions for 28 services, station indexes, the winter notice and dated cross-checks. The parser applies the operating day, reconciles changed-time columns with their ordinary counterparts, and links through trains across timetable columns and line boundaries. The route-span file identifies each occurrence of a station separately. This distinguishes, for example, changing at 東京 on the 日暮里 detour from the later transfer at the 京葉 platforms. [JR source manifest](sources/timetables/new-year-2026/urls.tsv) · [Other cached URLs](sources/timetables/new-year-2026/additional-sources.tsv) · [Route spans](data/tokyo-1048-timetable-spans.tsv) · [Timetable parser](src/new_year_trains.py)
 
-The search works backwards along the fixed route. For each boardable train it tries every later attainable stop on that train, then looks up the best onward arrival subject to walking time, train type and overnight access. It retains the earliest end time for each actual start and scans the starts from latest to earliest, keeping an arrival only if it is strictly earlier than all those already kept. The tests replay each saved leg against dated train calls. The following commands use the repository's Python environment.
+The search works backwards along the fixed route. For each boardable train it tries every later attainable stop on that train, then looks up the best onward arrival subject to walking time, train type and overnight access. It retains the earliest end time for each actual start and scans the starts from latest to earliest, keeping an arrival only if it is strictly earlier than all those already kept. The tests replay each saved leg against dated train calls, verify the 国分寺 overtake and exercise conflicting intermediate arrival times in both directions. The following commands use the repository's Python environment.
 
 ```sh
 .venv/bin/python -B src/time_1048.py
 .venv/bin/python -B src/time_1048.py --details > results/new-year-2026-transfer-profiles.txt
+.venv/bin/python -B src/audit_new_year.py --station-times > results/new-year-2026-station-times.tsv
 .venv/bin/python -B src/audit_new_year.py --profile tight
 .venv/bin/python -B src/audit_new_year.py --profile relaxed
 .venv/bin/python -B src/time_1048.py --bound-overnight

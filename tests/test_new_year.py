@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from audit_new_year import efficient, forward_arrivals
+from audit_new_year import efficient, forward_arrivals, station_times
 from new_year_trains import (
     BASE_DATE,
     CACHE,
@@ -85,7 +85,7 @@ class NewYearTimetable(unittest.TestCase):
             choices = []
             for run in known[table, num]:
                 for i, (p, _, d) in enumerate(run.calls[:-1]):
-                    if (p, d) == (position, dep):
+                    if (p, d) == (position, dep) and (run.calls[i + 1][0] > p) == (target > start):
                         choices.extend(
                             (run, i, j)
                             for j in range(i + 1, len(run.calls))
@@ -116,6 +116,7 @@ class NewYearTimetable(unittest.TestCase):
         self.assertEqual(pairs, saved)
 
     def test_transfer_profiles_and_saved_timings(self):
+        self.assertEqual(PROFILE_DEFAULT, {'tight': 2, 'relaxed': 3})
         text = (ROOT / 'results/new-year-2026-transfer-profiles.txt').read_text()
         for profile, default in PROFILE_DEFAULT.items():
             with self.subTest(profile=profile):
@@ -133,6 +134,59 @@ class NewYearTimetable(unittest.TestCase):
                     arrivals = forward_arrivals(self.runs, reverse, [end], profile=profile)[end]
                     independently_found.extend(efficient(arrivals))
                 self.assertEqual(independently_found, saved)
+
+    def test_earlier_intermediate_arrival_wins_a_tied_finish_in_both_directions(self):
+        end = len(WALK) - 1
+        for reverse in (False, True):
+            def train(number, stops):
+                return Run('641', number, tuple((end - p if reverse else p, t, t) for p, t in stops))
+
+            runs = [
+                train('direct', [(0, 360), (1, 365), (2, 390), (3, 400), (end, 440)]),
+                train('express', [(0, 360), (2, 370)]),
+                train('local', [(2, 372), (3, 380)]),
+                train('finish', [(3, 405), (end, 440)]),
+            ]
+            [(dep, arr, leg)] = frontier(runs, reverse, profile='tight')
+            self.assertEqual((dep, arr), (360, 440))
+            self.assertEqual((leg.run.number, leg.next.run.number, leg.next.arr), ('express', 'local', 380))
+            rows = list(station_times(runs, reverse, 'tight'))
+            self.assertEqual(len(rows), len(WALK))
+            # The direct train serves the first stop earlier, but reaching the
+            # second and third stops earlier saves more station-minutes overall.
+            self.assertEqual(rows[1][7:], ('passed by', 'express', '06:10', '06:05', 5))
+            self.assertEqual(rows[2][9:], ('06:10', '06:10', 0))
+            self.assertEqual(rows[3][9:], ('06:20', '06:20', 0))
+            # A one-minute connection to the local no longer qualifies.
+            runs[2] = train('local', [(2, 371), (3, 380)])
+            [(dep, arr, leg)] = frontier(runs, reverse, profile='tight')
+            self.assertEqual((dep, arr, leg.run.number, leg.next.run.number), (360, 440, 'express', 'direct'))
+
+    def test_station_minimum_must_allow_the_same_finish(self):
+        end = len(WALK) - 1
+        runs = [
+            Run('630', 'early', ((0, 360, 360), (202, 480, 480))),
+            Run('658', 'later', ((0, 360, 360), (202, 485, 485))),
+            Run('659', 'fast finish', ((202, 500, 500), (end, 550, 550))),
+            Run('628', 'slow finish', ((202, 515, 515), (end, 600, 600))),
+        ]
+        # The 08:00 arrival cannot take the train for the earliest finish:
+        # neither of those two trains skips 代々木 at the 新宿 turnback.
+        row = list(station_times(runs, False, 'tight'))[202]
+        self.assertEqual(row[7:], ('arrival', 'later', '08:05', '08:05', 0))
+
+    def test_shinjuku_special_rapid_overtake(self):
+        trip = next(leg for dep, _, leg in frontier(self.runs, profile='tight') if dep == minute('06:34'))
+        while WALK[trip.start] != '新宿':
+            trip = trip.next
+        for number, service, dep, dest, arr in (
+            ('767T', '中央特快', '07:50', '国分寺', '08:11'),
+            ('765T', '快速', '08:13', '西国分寺', '08:14'),
+            ('813E', '普通', '08:17', '武蔵浦和', '08:42'),
+        ):
+            self.assertEqual((trip.run.number, trip.run.service, trip.dep, WALK[trip.end], trip.arr),
+                             (number, service, minute(dep), dest, minute(arr)))
+            trip = trip.next
 
     def test_overnight_wait_requires_a_station_on_a_published_section(self):
         night = overnight_stations()

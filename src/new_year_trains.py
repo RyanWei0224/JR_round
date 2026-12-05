@@ -1,11 +1,12 @@
 """Read dated JR holiday train columns and project them onto the verified route."""
 
+import csv
 import gzip
 import json
 import re
 from bisect import bisect_left
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from functools import lru_cache
 from unicodedata import normalize
@@ -102,9 +103,28 @@ class Run:
     number: str
     # Ordered (index on the forward route, arrival, departure) in civil minutes.
     calls: tuple
+    service: str = field(default='', compare=False)
 
 
-def project(line, number, calls):
+@lru_cache(None)
+def dated_arrivals():
+    """Verified arrival minutes for rows where JR prints only departure."""
+    def clock(value):
+        hour, minute = map(int, value.split(':'))
+        return hour * 60 + minute
+
+    result = {}
+    with (CACHE / 'station-arrivals.tsv').open() as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            day = date.fromisoformat(row['date']).toordinal() - BASE_DATE
+            dep = day * 1440 + clock(row['jr_departure'])
+            # Date is the civil departure date, including dwells across midnight.
+            dwell = (clock(row['jr_departure']) - clock(row['arrival'])) % 1440
+            result[row['table'], row['train'], row['station'], dep] = dep - dwell
+    return result
+
+
+def project(line, number, calls, service=''):
     """Only consecutive actual calls on one authorized route span form a ride."""
     for low, high in SPANS[line[:3]]:
         idx = {WALK[k]: k for k in range(low, high + 1)}
@@ -118,16 +138,17 @@ def project(line, number, calls):
                 and (pos - section[-1][0]) * (section[-1][0] - section[-2][0]) < 0
             ):
                 if len(section) >= 2:
-                    yield Run(line, number, tuple(section))
+                    yield Run(line, number, tuple(section), service)
                 section = []
             if pos is not None:
                 section.append((pos, arr, dep))
         if len(section) >= 2:
-            yield Run(line, number, tuple(section))
+            yield Run(line, number, tuple(section), service)
 
 
 def read_table(path, joins):
     line = path.name[:5]
+    arrivals = dated_arrivals()
     dom = html.fromstring(gzip.decompress(path.read_bytes()).decode())
     rows = dom.xpath('//table[@class="paper_table"]/tr')
     labels = [r[0].text_content().strip() for r in rows]
@@ -192,9 +213,10 @@ def read_table(path, joins):
                     if calls and calls[-1][0] == station and flag == '発':
                         calls[-1][2] = when
                     else:
-                        calls.append([station, when, when])
+                        arrival = arrivals.get((line, number, station, when), when) if flag == '発' else when
+                        calls.append([station, arrival, when])
                 if calls and calls[-1][2] >= 0 and calls[0][1] < 2880:
-                    for run in project(line, number, calls):
+                    for run in project(line, number, calls, names[i]):
                         runs.add(run)
                         by_column[i].append(run)
                         for before, at in ((True, run.calls[0]), (False, run.calls[-1])):
@@ -231,6 +253,7 @@ def read_table(path, joins):
                         line,
                         left.number + '/' + right.number,
                         left.calls[:-1] + ((pos, arrival, dep),) + right.calls[1:],
+                        left.service if left.service == right.service else '',
                     )
                     if joined not in runs:
                         runs.add(joined)
@@ -272,6 +295,7 @@ def osaki_continuations(runs):
                 line,
                 left.number + '/' + right.number,
                 left.calls[:-1] + ((osaki, arrival, departures[i]),) + right.calls[1:],
+                left.service if left.service == right.service else '',
             )
 
 
@@ -299,6 +323,7 @@ def load_runs():
                             left.line + '+' + right.line,
                             left.number + '/' + right.number,
                             left.calls[:-1] + ((p, a, d),) + right.calls[1:],
+                            left.service if left.service == right.service else '',
                         )
                     )
     runs |= set(osaki_continuations(runs))

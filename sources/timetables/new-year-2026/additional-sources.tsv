@@ -1,9 +1,16 @@
 file	url
+checks/八王子-立川-0019.html.gz	https://transit.yahoo.co.jp/search/result?from=%E5%85%AB%E7%8E%8B%E5%AD%90&to=%E7%AB%8B%E5%B7%9D&y=2027&m=01&d=01&hh=00&m1=1&m2=9&type=1
+checks/八王子-立川-2326.html.gz	https://transit.yahoo.co.jp/search/result?from=%E5%85%AB%E7%8E%8B%E5%AD%90&to=%E7%AB%8B%E5%B7%9D&y=2026&m=12&d=31&hh=23&m1=2&m2=6&type=1
+checks/八王子-立川-2340.html.gz	https://transit.yahoo.co.jp/search/result?from=%E5%85%AB%E7%8E%8B%E5%AD%90&to=%E7%AB%8B%E5%B7%9D&y=2026&m=12&d=31&hh=23&m1=4&m2=0&type=1
 checks/千葉-成田-0110.html.gz	https://transit.yahoo.co.jp/search/result?from=%E5%8D%83%E8%91%89&to=%E6%88%90%E7%94%B0&y=2027&m=01&d=01&hh=01&m1=1&m2=0&type=1
 checks/新宿-新大久保-0200.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%96%B0%E5%AE%BF&to=%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D&y=2027&m=01&d=01&hh=02&m1=0&m2=0&type=1
+checks/新宿-西国分寺-0750.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%96%B0%E5%AE%BF&to=%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA&y=2026&m=12&d=31&hh=07&m1=5&m2=0&type=1
+checks/新宿-西国分寺-0754.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%96%B0%E5%AE%BF&to=%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA&y=2026&m=12&d=31&hh=07&m1=5&m2=4&type=1
 checks/横浜-桜木町-0200.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%A8%AA%E6%B5%9C&to=%E6%A1%9C%E6%9C%A8%E7%94%BA&y=2027&m=01&d=01&hh=02&m1=0&m2=0&type=1
 checks/立川-拝島-0210.html.gz	https://transit.yahoo.co.jp/search/result?from=%E7%AB%8B%E5%B7%9D&to=%E6%8B%9D%E5%B3%B6&y=2027&m=01&d=01&hh=02&m1=1&m2=0&type=1
 checks/立川-拝島-0355.html.gz	https://transit.yahoo.co.jp/search/result?from=%E7%AB%8B%E5%B7%9D&to=%E6%8B%9D%E5%B3%B6&y=2027&m=01&d=01&hh=03&m1=5&m2=5&type=1
+checks/西国分寺-武蔵浦和-0817.html.gz	https://transit.yahoo.co.jp/search/result?from=%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA&to=%E6%AD%A6%E8%94%B5%E6%B5%A6%E5%92%8C&y=2026&m=12&d=31&hh=08&m1=1&m2=7&type=1
+checks/西国分寺-武蔵浦和-0837.html.gz	https://transit.yahoo.co.jp/search/result?from=%E8%A5%BF%E5%9B%BD%E5%88%86%E5%AF%BA&to=%E6%AD%A6%E8%94%B5%E6%B5%A6%E5%92%8C&y=2026&m=12&d=31&hh=08&m1=3&m2=7&type=1
 stations/0319041.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0319/0319041.html
 stations/0319051.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0319/0319051.html
 stations/0566011.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0566/0566011.html

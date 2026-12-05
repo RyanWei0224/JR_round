@@ -1,5 +1,7 @@
 """Check the backward timetable search by propagating all first trains forward."""
 
+import csv
+import sys
 from argparse import ArgumentParser
 from bisect import bisect_right
 from collections import defaultdict
@@ -11,7 +13,8 @@ from new_year_trains import WALK, load_runs, overnight_stations
 from time_1048 import PROFILE_DEFAULT, allowed_change, change_time, display, family_on_edge, frontier
 
 
-def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='legacy'):
+def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='legacy',
+                     first_departures=None, on_edge=None):
     """For each requested station, return each first departure's earliest arrival."""
     origin = len(WALK) - 1 if reverse else 0
     stations = range(len(WALK) - 1, -1, -1) if reverse else range(len(WALK))
@@ -25,7 +28,8 @@ def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='
 
     # A bit denotes an actual first departure. Never discard a slow start merely
     # because another start got to the same intermediate station earlier.
-    first = sorted({dep for _, _, dep, _, _, _ in boards[origin] if dep < 1440})
+    first = (sorted({dep for _, _, dep, _, _, _ in boards[origin] if dep < 1440})
+             if first_departures is None else first_departures)
     starts = {dep: 1 << i for i, dep in enumerate(first)}
     onboard = {}
     arrivals = defaultdict(list)
@@ -70,6 +74,8 @@ def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='
             if mask:
                 onboard[train, i + 1] = mask
                 arrivals[dest].append((arr, outgoing, mask))
+                if on_edge is not None:
+                    on_edge(train, i, pos, dest, arr, mask)
     return answer
 
 
@@ -81,28 +87,88 @@ def efficient(starts):
     return output[::-1]
 
 
+def station_times(runs, reverse, profile, departure=None, zero_change=False):
+    """Compare a single rideable plan with the individual minima at the same start and finish."""
+    suffix = {}
+    trips = frontier(runs, reverse, zero_change=zero_change, profile=profile,
+                    all_departures=departure is not None, edge_finishes=suffix)
+    if departure is not None:
+        trips = [trip for trip in trips if trip[0] == departure]
+    starts = [dep for dep, _, _ in trips]
+    origin, end = (len(WALK) - 1, 0) if reverse else (0, len(WALK) - 1)
+    step = -1 if reverse else 1
+    earliest = [[2880] * len(WALK) for _ in trips]
+
+    def consider_edge(train, i, pos, dest, arr, mask):
+        finish = suffix.get((train, i))
+        if finish is None:
+            return
+        while mask:
+            bit = mask & -mask
+            k = bit.bit_length() - 1
+            mask ^= bit
+            if finish == trips[k][1]:
+                times = earliest[k]
+                for p in range(pos + step, dest + step, step):
+                    times[p] = min(times[p], arr)
+
+    checked = forward_arrivals(runs, reverse, [end], zero_change=zero_change, profile=profile,
+                               first_departures=starts, on_edge=consider_edge)
+    for k, (dep, finish, leg) in enumerate(trips):
+        if checked[end][dep] != finish:
+            raise ValueError('Forward and backward searches disagree on the finish')
+        prefix = ('zero-change' if zero_change else profile, WALK[origin], display(dep), WALK[end], display(finish))
+        yield (*prefix, origin, WALK[origin], 'depart', leg.run.number, display(dep), display(dep), 0)
+        while leg:
+            i = next(i for i, call in enumerate(leg.run.calls) if call[0] == leg.start)
+            previous = leg.start
+            for dest, arr, _ in leg.run.calls[i + 1:]:
+                for p in range(previous + step, dest + step, step):
+                    best = earliest[k][p]
+                    if best > arr:
+                        raise ValueError(f'Forward audit missed the saved ride at {WALK[p]}')
+                    event = 'arrival' if p == dest else 'passed by'
+                    yield (*prefix, p, WALK[p], event, leg.run.number, display(arr), display(best), arr - best)
+                if dest == leg.end:
+                    break
+                previous = dest
+            leg = leg.next
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', choices=[*PROFILE_DEFAULT, 'legacy'], default='legacy')
+    parser.add_argument('--profile', choices=[*PROFILE_DEFAULT, 'legacy'])
+    parser.add_argument('--station-times', action='store_true',
+                        help='print a TSV comparing every stop and pass-through (default: tight and relaxed)')
     parser.add_argument('--zero-change', action='store_true', help='also admit instantaneous transfers')
     parser.add_argument('--departure', type=time.fromisoformat, metavar='HH:MM',
                         help='show the arrival for this exact first departure, including a dominated one')
     args = parser.parse_args()
     runs = load_runs()
+    dep = args.departure.hour * 60 + args.departure.minute if args.departure is not None else None
+    if args.station_times:
+        writer = csv.writer(sys.stdout, delimiter='\t', lineterminator='\n')
+        writer.writerow(('profile', 'origin', 'departure', 'destination', 'finish', 'route_index', 'station',
+                         'event', 'train', 'scheduled_time', 'earliest_with_same_finish', 'minutes_later'))
+        profiles = [args.profile] if args.profile else list(PROFILE_DEFAULT)
+        for profile in profiles[:1] if args.zero_change else profiles:
+            for reverse in (False, True):
+                writer.writerows(station_times(runs, reverse, profile, dep, args.zero_change))
+        return
+    profile = args.profile or 'legacy'
     for reverse in (False, True):
         end = 0 if reverse else len(WALK) - 1
         checkpoints = [end]
         if reverse:
             checkpoints = [WALK.index(s) for s in ('木更津', '安房鴨川', '成田')] + [end]
-        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change, profile=args.profile)
+        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change, profile=profile)
         for pos in checkpoints:
             backward = frontier(runs, reverse, zero_change=args.zero_change, finish=pos,
-                                all_departures=True, profile=args.profile)
+                                all_departures=True, profile=profile)
             if at[pos] != {d: a for d, a, _ in backward}:
                 raise RuntimeError(f'{WALK[pos]}: forward and backward arrivals differ')
             pairs = efficient(at[pos])
-            if args.departure is not None:
-                dep = args.departure.hour * 60 + args.departure.minute
+            if dep is not None:
                 pairs = [(dep, at[pos][dep])] if dep in at[pos] else []
             times = ' '.join(f'{display(d)}/{display(a)}' for d, a in pairs)
             print(WALK[-1 if reverse else 0], '→', WALK[pos], times or 'no reachable arrival')

@@ -75,7 +75,7 @@ def allowed_change(pos, a, b):
     return pos != 202 or (a in ('658', '628', '102') or b in ('658', '628', '102'))
 
 
-PROFILE_DEFAULT = {'tight': 1, 'relaxed': 3}
+PROFILE_DEFAULT = {'tight': 2, 'relaxed': 3}
 with (ROOT / 'data/tokyo-1048-transfer-times.tsv').open() as file:
     TRANSFERS = list(csv.DictReader(file, delimiter='\t'))
 
@@ -138,15 +138,20 @@ def family_on_edge(run, a, b):
 
 
 def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None, *,
-             all_departures=False, profile='legacy'):
-    """Backward dynamic programming over station occurrences and train calls."""
+             all_departures=False, profile='legacy', edge_finishes=None):
+    """Minimize final arrival, total station times, then boardings.
+
+    If requested, record the earliest possible finish after riding each edge.
+    These suffix times let the forward audit restrict station minima to trips
+    that can still make the selected finish.
+    """
     size = len(WALK)
     by_station = defaultdict(list)
     night_stations = overnight_stations()
-    for run in runs:
+    for train, run in enumerate(runs):
         for i, (pos, arr, dep) in enumerate(run.calls[:-1]):
             if (run.calls[i + 1][0] < pos) == reverse and 0 <= dep < 2880:
-                by_station[pos].append((dep, run, i))
+                by_station[pos].append((dep, train, run, i))
     start, end = (size - 1, 0) if reverse else (0, size - 1)
     if finish is not None:
         end = finish
@@ -172,39 +177,48 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
                 if j == len(times):
                     continue
                 option = labels[j]
-                if waiting_period(pos, option[2].dep) != waiting_period(pos, arrival):
+                if waiting_period(pos, option[1].dep) != waiting_period(pos, arrival):
                     continue
-                if best is None or option[:2] < best[:2]:
+                if best is None or option[0] < best[0]:
                     best = option
         return best
 
     starts = []
     for pos in reversed(order):
         groups = defaultdict(dict)
-        for departure, run, i in by_station[pos]:
+        for departure, train, run, i in by_station[pos]:
             line = family_on_edge(run, pos, run.calls[i + 1][0])
             best = None
             previous = pos
+            station_total = 0
             for target, arrive, _ in run.calls[i + 1 :]:
                 if arrive >= 2880 or not low <= target <= high:
                     break
+                # At a skipped station the next timed call is the first
+                # published confirmation that the train has reached or passed it.
+                if profile != 'legacy':
+                    station_total += abs(target - previous) * arrive
+                incoming = family_on_edge(run, previous, target)
+                previous = target
                 if target == end:
-                    option = (arrive, 1, None)
+                    score = (arrive, station_total, 1)
+                    onward = None
                 else:
-                    incoming = family_on_edge(run, previous, target)
-                    previous = target
                     nxt = connection(target, arrive, incoming)
                     if nxt is None:
                         continue
-                    option = (nxt[0], nxt[1] + 1, nxt[2])
-                if best is None or option[:2] < best[:2]:
-                    best = (*option[:2], Leg(run, pos, departure, target, arrive, option[2]))
+                    (final, later_total, boardings), onward = nxt
+                    score = (final, station_total + later_total, boardings + 1)
+                if best is None or score < best[0]:
+                    best = (score, Leg(run, pos, departure, target, arrive, onward))
             if best is None:
                 continue
+            if edge_finishes is not None:
+                edge_finishes[train, i] = best[0][0]
             if pos == start and departure < 1440:
                 starts.append((departure, *best))
             group = groups[line]
-            if departure not in group or best[:2] < group[departure][:2]:
+            if departure not in group or best[0] < group[departure][0]:
                 group[departure] = best
         schedules[pos] = {}
         for line, group in groups.items():
@@ -215,13 +229,14 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
                 window = list(departures)
                 labels = [group[t] for t in window]
                 for j in range(len(labels) - 2, -1, -1):
-                    if labels[j + 1][:2] < labels[j][:2]:
+                    if labels[j + 1][0] < labels[j][0]:
                         labels[j] = labels[j + 1]
                 schedules[pos].setdefault(line, []).append((window, labels))
     seen = 2880
     result = []
     last_departure = None
-    for departure, arrival, legs, itinerary in sorted(starts, key=lambda r: (-r[0], r[1], r[2])):
+    for departure, score, itinerary in sorted(starts, key=lambda r: (-r[0], r[1])):
+        arrival = score[0]
         if departure == last_departure:
             continue
         last_departure = departure
@@ -253,6 +268,8 @@ def print_itineraries(runs, args, profile):
                     if profile != 'legacy':
                         service = ' → '.join(SERVICE_NAMES[table[:3]] for table in leg.run.line.split('+'))
                         columns.append('· ' + service)
+                        if leg.run.service:
+                            columns.append(leg.run.service)
                     print(' ', *columns)
                     nxt = leg.next
                     if nxt and profile != 'legacy':
@@ -262,7 +279,8 @@ def print_itineraries(runs, args, profile):
                         b = family_on_edge(nxt.run, pos, pos + step)
                         walk = 0 if args.zero_change else change_time(pos, a, b, profile)
                         overnight = ' overnight wait' if leg.arr < 1620 <= nxt.dep else ''
-                        print(f'    {WALK[pos]}{overnight} · {nxt.dep - leg.arr} min available / {walk} min required')
+                        gap = nxt.dep - leg.arr
+                        print(f'    {WALK[pos]}{overnight} · {gap} min available / {walk} min required / {gap - walk} min spare')
                     leg = nxt
 
 
@@ -296,6 +314,7 @@ def main():
         print('1,048.1 km · 31 December 2026 → 1 January 2027 · Japan Standard Time')
         print('5 December timetable snapshot. +1 means 1 January. Ordinary cars, no supplement.')
         print('Each ride shows JR timetable ID, train number, boarding and alighting station and time, and service.')
+        print('Alighting times use the JR departure minute where a separate arrival has not been verified.')
         print('A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.')
         print('9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.')
         print('The overnight wait must be on a section with announced all-night service.')
