@@ -17,5 +17,9 @@ trains/125891.html.gz	https://timetables.jreast.co.jp/2612/train/125/125891.html
 trains/152171.html.gz	https://timetables.jreast.co.jp/2612/train/150/152171.html
 trains/179371.html.gz	https://timetables.jreast.co.jp/2612/train/175/179371.html
 transfers/jreast-tokyo.txt	https://www.jreast.co.jp/estation/stations/1039.html
+transfers/kitasenju-walk.html.gz	https://wadattsu261.com/content/kitasenju-jrjoban-metrochiyodaline-transfer-information/
+transfers/mlit-urban-rail.pdf	https://www.mlit.go.jp/common/001179750.pdf
+transfers/omiya-kawagoe-takasaki.html.gz	https://wadattsu261.com/content/omiya-saikyo-kawagoe-utsunomiya-takasakiline-transfer-information/
+transfers/omiya-takasaki-kawagoe.html.gz	https://wadattsu261.com/content/omiya-takasaki-shonanshinjukuline-saikyo-kawagoe-transfer-information/
 transfers/tokyo-keiyo-sobu.html.gz	https://mb.jorudan.co.jp/os/noritxt/tokyo/keiyo_line-yokosuka_line.html
 transfers/tokyo-sobu-keiyo.html.gz	https://mb.jorudan.co.jp/os/noritxt/tokyo/yokosuka_line-keiyo_line.html
