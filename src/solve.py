@@ -46,8 +46,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', choices=PROFILES, default='registered')
     parser.add_argument('--kanda', choices=KANDA_POLICIES, default='regular',
-                        help='神田–東京 turnback: regular no-supplement trains (default), '
-                             'off, or hypothetical nearest-station transfers')
+                        help='use documented free 神田 connections (default), or also '
+                             'allow a hypothetical 御茶ノ水–東京–秋葉原 transfer')
     shape = parser.add_mutually_exclusive_group()
     shape.add_argument('--allow-six-shape', dest='allow_six_shape', action='store_true',
                        help='also allow one circuit to close on the final arrival at the destination')

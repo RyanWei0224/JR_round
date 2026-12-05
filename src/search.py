@@ -6,7 +6,7 @@ from itertools import chain, pairwise, product
 from tokyo import ROOT, length
 
 PROFILES = ('simple', 'registered', 'exclusive', 'relaxed', 'terminal')
-KANDA_POLICIES = ('regular', 'off', 'hypothetical')
+KANDA_POLICIES = ('regular', 'hypothetical')
 
 
 @dataclass(frozen=True)
@@ -54,8 +54,6 @@ def build_moves(graph, profile, kanda='regular'):
         if profile == 'relaxed':
             rows = chain(rows, records('tokyo-sensitivity.tsv'))
         for name, seq, walk, info, endpoint in rows:
-            if name == '160-4.2-kanda' and kanda == 'off':
-                continue
             logical = tuple(seq.split())
             ridden = logical if walk == '=' else tuple(walk.split())
             moves.append(Move(name, logical, ridden, info, endpoint))

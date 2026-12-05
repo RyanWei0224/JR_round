@@ -13,17 +13,16 @@ For a **¥160 total** and no timetable constraint, the 5 December 2026 search gi
 
 Both maxima equal their solver upper bounds. Allowing a six-shape searches both classes and takes the larger maximum. The earlier calculation which *requires* a circuit ending at the destination is also available. All 605 pairs have a ¥160 adult ordinary paper fare on the input network. A longer candidate would have to use a movement or combination outside the certified search. The section distances, the 鶴見 example, and the remaining scope of a network-wide claim are documented in the [coverage audit](AUDIT.md). [JR East ordinary fare](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/09.html) · [Circuit-required route](results/tokyo-terminal.json)
 
-### 神田 junction switch
+### Free transfers at 神田 and 代々木
 
-The following results keep the other registered movements and all 605 fare pairs. The switch applies only to the Article 160-4 transfer via 東京 at the 神田 junction. Other trains and the independent 日暮里–東京 permission can still pass through 神田.
+Every passenger-route search allows the documented 神田–東京 and 代々木–新宿 detours in either direction. At 東京, the 中央線快速 connects with the 上野東京ライン. At 新宿, the 中央線快速 can connect with the 山手線 or 埼京線, and the 埼京線 can also connect with the 中央・総武線各駅停車. Each qualifying change counts one out-and-back, adding 2.6 km at 神田 or 1.4 km at 代々木. [JR East Article 160-4](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Registered movements](data/tokyo-movements.tsv)
 
 | `--kanda` | Six-shape off | Six-shape allowed | Train assumption |
 |---|---:|---:|---|
 | `regular` (default) | 1,048.1 km | 1,058.0 km | Documented no-supplement connection between the 中央快速 and 上野東京 lines at 東京. |
-| `off` | 1,048.1 km | 1,058.0 km | Disable the 神田 turnback entirely. |
 | `hypothetical` | [1,050.7 km](results/tokyo-kanda-hypothetical.json) | [1,060.6 km](results/tokyo-kanda-hypothetical-six-shape.json) | Assume a qualifying train can be used with transfers as close as 御茶ノ水 and 秋葉原. These are conditional upper bounds. |
 
-Of the other five junctions, **代々木 matters** with six-shapes off. Removing its authorized turnback at 新宿 gives **1,047.0 km**. Removing all five gives the same figure. The six-shape maximum stays at **1,058.0 km** in both tests. Granting more generous stops at all five leaves both registered optima unchanged. The documented paid Kaiji has a separate comparison below. [Junction audit](AUDIT.md)
+The default 1,048.1 km route uses the 埼京線 connection at 新宿. The only additional movement enabled by `--kanda hypothetical` is the assumed 御茶ノ水–東京–秋葉原 connection in either direction. The audit records the stopping patterns and the effect of the other five junctions. [Junction audit](AUDIT.md)
 
 ### Other comparisons
 
@@ -33,7 +32,7 @@ Of the other five junctions, **代々木 matters** with six-shapes off. Removing
 | [Simple station graph](results/tokyo-simple.json) | 1,035.4 km | Use ordinary fare-graph adjacencies without checking transfer platforms. |
 | [Relaxed endpoint and train assumptions](results/tokyo-relaxed.json) | 1,048.1 km off, 1,058.0 km allowed | Treat named Article 160-2 endpoints as subjourney endpoints and include the seven hypothetical train movements. Every reversal still needs a permission. |
 
-New witnesses record the 神田 setting in `kanda_policy`. Witnesses predating the switch use `regular`. The route files contain both the ordered tariff stations used to test simplicity (`canonical`) and the expanded sequence used to total operating distance (`operating`). These include pass-through stations. The movement records identify where to change trains and which part of the route each permission replaces. All distances in the JSON are integers in tenths of a kilometre.
+New witnesses record the 神田 setting in `kanda_policy`. The verifier treats a missing setting as `regular` and replays historical `off` witnesses under their original restriction. The route files contain both the ordered tariff stations used to test simplicity (`canonical`) and the expanded sequence used to total operating distance (`operating`). These include pass-through stations. The movement records identify where to change trains and which part of the route each permission replaces. All distances in the JSON are integers in tenths of a kilometre.
 
 ### The 1,048.1 km route
 

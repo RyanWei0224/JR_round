@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from search import Move, build_moves, optimize
+from search import PROFILES, Move, build_moves, optimize
 from tokyo import ROOT, fare_pairs, length, load_network
 from verify import verify
 
@@ -35,19 +35,42 @@ def brute(graph, pairs, moves, exclusive):
 
 
 class Routes(unittest.TestCase):
-    def test_kanda_policy_changes_only_its_turnback(self):
+    def test_free_junction_detours(self):
         graph = load_network()
-        regular = set(build_moves(graph, 'registered'))
-        off = set(build_moves(graph, 'registered', 'off'))
-        hypothetical = set(build_moves(graph, 'registered', 'hypothetical'))
-        self.assertTrue(off < regular < hypothetical)
-        self.assertEqual({m.name for m in regular - off}, {'160-4.2-kanda'})
-        self.assertEqual({m.logical for m in hypothetical - regular},
-                         {('御茶ノ水', '神田', '秋葉原'), ('秋葉原', '神田', '御茶ノ水')})
-        self.assertTrue(any(m.name == '160-2.1' and '神田' in m.ridden for m in off))
+        detours = {
+            '160-4.2-kanda': ('御茶ノ水 神田 東京 神田 秋葉原 御徒町 上野', 26),
+            '160-4.2-yoyogi-chuo': ('原宿 代々木 新宿 代々木 千駄ケ谷 信濃町 四ツ谷', 14),
+            '160-4.2-yoyogi-yamanote': ('渋谷 原宿 代々木 新宿 代々木 千駄ケ谷', 14),
+            '160-4.2-yoyogi-chuo-saikyo': ('渋谷 原宿 代々木 新宿 代々木 千駄ケ谷 信濃町 四ツ谷', 14),
+        }
+        for profile in PROFILES:
+            if profile == 'simple':  # Station-graph baseline without train services.
+                continue
+            regular = set(build_moves(graph, profile))
+            for name, (stations, extra) in detours.items():
+                with self.subTest(profile=profile, detour=name):
+                    moves = [m for m in regular if m.name == name]
+                    walk = tuple(stations.split())
+                    self.assertEqual({m.ridden for m in moves}, {walk, walk[::-1]})
+                    for m in moves:
+                        self.assertEqual(length(graph, m.ridden) - length(graph, m.logical), extra)
+            hypothetical = set(build_moves(graph, profile, 'hypothetical'))
+            self.assertTrue(regular < hypothetical)
+            self.assertEqual({(m.name, m.logical) for m in hypothetical - regular}, {
+                ('hypothetical-kanda', ('御茶ノ水', '神田', '秋葉原')),
+                ('hypothetical-kanda', ('秋葉原', '神田', '御茶ノ水')),
+            })
+        with self.assertRaisesRegex(ValueError, 'Unknown Kanda policy'):
+            build_moves(graph, 'registered', 'off')
+
+    def test_replay_kanda_settings(self):
+        graph = load_network()
+        old = json.loads((ROOT / 'results/tokyo-registered.json').read_text())
+        self.assertEqual(verify(dict(old, kanda_policy='off'), graph), old['objective'])
         route = json.loads((ROOT / 'results/tokyo-kanda-hypothetical.json').read_text())
-        with self.assertRaisesRegex(ValueError, 'missing permitted movement'):
-            verify(dict(route, kanda_policy='regular'), graph)
+        for policy in ('regular', 'off'):
+            with self.assertRaisesRegex(ValueError, 'missing permitted movement'):
+                verify(dict(route, kanda_policy=policy), graph)
         with self.assertRaisesRegex(ValueError, 'unknown Kanda policy'):
             verify(dict(route, kanda_policy='unknown'), graph)
 

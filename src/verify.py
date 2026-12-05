@@ -16,7 +16,7 @@ def verify(result, graph):
     profile = result['profile']
     require(profile in PROFILES, 'unknown profile')
     kanda = result.get('kanda_policy', 'regular')
-    require(kanda in KANDA_POLICIES, 'unknown Kanda policy')
+    require(kanda in KANDA_POLICIES or kanda == 'off', 'unknown Kanda policy')
     pairs = list(fare_pairs(graph))
     fares = {frozenset((a, b)): distance for a, b, distance in pairs}
     path = result['canonical']
@@ -40,7 +40,10 @@ def verify(result, graph):
             (result['graph_stations'], result['graph_sections'], result['permitted_fare_pairs']),
             'graph changed')
 
-    catalog = {(m.name, m.logical): m for m in build_moves(graph, profile, kanda)}
+    # Old witnesses can request the former, narrower catalog.
+    moves = build_moves(graph, profile, 'regular' if kanda == 'off' else kanda)
+    catalog = {(m.name, m.logical): m for m in moves
+               if kanda != 'off' or m.name not in ('160-4.2-kanda', '160-4.2-yoyogi-chuo-saikyo')}
     entries = {m['offset']: m for m in result['movements']}
     require(len(entries) == len(result['movements']), 'duplicate movement offset')
     occupied = set(path)
