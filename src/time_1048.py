@@ -27,7 +27,7 @@ CHANGE = {
     77: 5,
     86: 5,
     169: 4,
-    186: 20,
+    186: 13,  # 東京, 京葉 ↔ 総武快速. Jorudan's platform guides in NEW_YEAR_2026.md.
     189: 4,
     192: 4,
     193: 4,

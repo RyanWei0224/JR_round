@@ -21,7 +21,7 @@ Both maxima equal their solver upper bounds. Allowing a six-shape searches both 
 
 ### Riding the 1,048.1 km route on New Year’s Eve 2026
 
-The December 5 timetable snapshot gives four efficient departures from 馬橋 and three from 北小金 under the rule that the overnight wait must be at a station on one of the six announced sections. The earliest scheduled finish is **北小金 at 13:28 on January 1**, starting at 馬橋 at **05:08 on December 31**. JR plans to publish additional overnight timings from December 7. [Departure–arrival table, assumptions and reproduction commands](NEW_YEAR_2026.md) · [Train numbers and every change](results/new-year-2026-itineraries.txt) · [JR East announcement, pp. 7–8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+The December 5 timetable snapshot gives three efficient departures from 馬橋 and three from 北小金 under the rule that the overnight wait must be at a station on one of the six announced sections. The earliest scheduled finish is **北小金 at 13:28 on January 1**, starting at 馬橋 at **06:16 on December 31**. The 18-minute connection at 東京 exceeds the 13-minute standard for 京葉線 to 総武快速線. JR plans to publish additional overnight timings from December 7. [Departure–arrival table, assumptions and reproduction commands](NEW_YEAR_2026.md) · [Train numbers and every change](results/new-year-2026-itineraries.txt) · [JR East announcement, pp. 7–8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 ### Free transfers at 神田 and 代々木
 

@@ -1,0 +1,8 @@
+JR East, Tokyo Station. Relevant entries checked 2026-12-05.
+https://www.jreast.co.jp/estation/stations/1039.html
+
+新幹線との乗り換え標準時分
+  総武本線：15分
+  京葉線：20分
+
+The heading identifies these as standard times for changing to or from the Shinkansen.

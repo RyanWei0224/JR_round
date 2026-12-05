@@ -11,3 +11,6 @@ stations/1449021.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt1449/1
 trains/125891.html.gz	https://timetables.jreast.co.jp/2612/train/125/125891.html
 trains/152171.html.gz	https://timetables.jreast.co.jp/2612/train/150/152171.html
 trains/179371.html.gz	https://timetables.jreast.co.jp/2612/train/175/179371.html
+transfers/jreast-tokyo.txt	https://www.jreast.co.jp/estation/stations/1039.html
+transfers/tokyo-keiyo-sobu.html.gz	https://mb.jorudan.co.jp/os/noritxt/tokyo/keiyo_line-yokosuka_line.html
+transfers/tokyo-sobu-keiyo.html.gz	https://mb.jorudan.co.jp/os/noritxt/tokyo/yokosuka_line-keiyo_line.html
