@@ -52,8 +52,9 @@ def verify(result, graph):
             key = 'rail', tuple(path[i:i+2])
         require(key in catalog, f'missing permitted movement at offset {i}')
         move = catalog[key]
-        if profile != 'relaxed' and len(actual) > 1:
-            require(actual[-2] != move.ridden[1], 'extra reversal between two movements')
+        if len(actual) > 1:
+            require(actual[-2] != move.ridden[1],
+                    f'unauthorized reversal at {actual[-1]} back toward {move.ridden[1]}')
         next_index = i + len(move.logical) - 1
         require(tuple(path[i:next_index+1]) == move.logical, 'logical legs do not match')
         require(move.endpoint == '-' or set(move.endpoint.split('+')) <= endpoints,

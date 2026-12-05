@@ -5,6 +5,7 @@ from pathlib import Path
 
 from search import PROFILES, build_moves, optimize
 from tokyo import fare_pairs, length, load_network
+from verify import verify
 
 
 def describe(graph, pairs, moves, objective, bound, profile, allow_six_shape=False):
@@ -61,9 +62,9 @@ def main():
     moves, score, bound = optimize(graph, pairs, build_moves(graph, args.profile),
                                    args.workers, exclusive=args.profile == 'exclusive',
                                    terminal_closure=args.profile == 'terminal',
-                                   allow_six_shape=allow_six_shape,
-                                   require_turnback_permission=args.profile != 'relaxed')
+                                   allow_six_shape=allow_six_shape)
     result = describe(graph, pairs, moves, score, bound, args.profile, allow_six_shape)
+    verify(result, graph)
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     shape_label = 'allowed' if allow_six_shape else 'off'

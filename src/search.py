@@ -77,7 +77,7 @@ def build_moves(graph, profile):
 
 
 def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=False,
-             allow_six_shape=False, require_turnback_permission=True):
+             allow_six_shape=False):
     # The optional case is a union of two disjoint classes. In particular a
     # winning simple path can be longer than every circuit-closing path.
     shapes = (False, True) if allow_six_shape and not terminal_closure else (terminal_closure,)
@@ -85,8 +85,7 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     moves = tuple(moves)
     results = []
     for closed in shapes:
-        result = _optimize_shape(graph, pairs, moves, workers, exclusive, closed,
-                                 require_turnback_permission)
+        result = _optimize_shape(graph, pairs, moves, workers, exclusive, closed)
         if result is not None:
             results.append(result)
     if not results:
@@ -94,8 +93,7 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     return max(results, key=lambda result: result[1])
 
 
-def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure,
-                    require_turnback_permission):
+def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure):
     from ortools.sat.python import cp_model
 
     model = cp_model.CpModel()
@@ -151,13 +149,12 @@ def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure,
             if move.endpoint != '-':
                 for station in move.endpoint.split('+'):
                     model.add(used <= sum(endpoint_tickets[station]))
-            if require_turnback_permission:
-                # An ordinary join cannot add an immediate reversal which
-                # neither component movement authorizes. A second arrival at
-                # the ticket destination has no onward movement.
-                if target != finish_vertex:
-                    arrivals[end, move.ridden[-2]].append(used)
-                departures[start, move.ridden[1]].append(used)
+            # A permitted turnback is contained in a movement. Compare the
+            # actual sections on either side of each join. The final arrival
+            # at a six-shaped destination has no onward movement.
+            if target != finish_vertex:
+                arrivals[end, move.ridden[-2]].append(used)
+            departures[start, move.ridden[1]].append(used)
             if terminal_closure:
                 if exclusive:
                     for station in set(move.ridden) - set(move.logical):
@@ -171,9 +168,8 @@ def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure,
     for station, uses in interiors.items():
         model.add(sum(uses) <= idle[station])
 
-    if require_turnback_permission:
-        for side in arrivals.keys() & departures.keys():
-            model.add(sum(arrivals[side]) + sum(departures[side]) <= 1)
+    for side in arrivals.keys() & departures.keys():
+        model.add(sum(arrivals[side]) + sum(departures[side]) <= 1)
     if terminal_closure:
         for station, choices in destination_tickets.items():
             chosen_end = sum(choices)

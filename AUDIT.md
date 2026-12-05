@@ -2,7 +2,7 @@
 
 Reviewed on 5 December 2026 for one adult ¥160 ordinary paper ticket, with no additional fare or supplement. The objective counts published operating kilometres, including both legs of an authorized turnback. Timetable connections and elapsed time are outside the calculation.
 
-## Where the 1,062.3 km route gains 14.2 km
+## Why the former 1,062.3 km result is rejected
 
 | Passage | What the rider does | Distance on the 鶴見–横浜 corridor |
 |---|---|---:|
@@ -10,9 +10,9 @@ Reviewed on 5 December 2026 for one adult ¥160 ordinary paper ticket, with no a
 | 2 | Change at 横浜 to the 京浜東北線 and ride to 鶴見. | 7.1 km north |
 | 3 | Change direction at 鶴見, return to 横浜 and continue to 桜木町. | 7.1 km south |
 
-The distance is 鶴見–新子安 3.1 km, 新子安–東神奈川 2.2 km, and 東神奈川–横浜 1.8 km each way. Both directions can involve several tracks between the same tariff stations. The 1,048.1 km route uses passage 1 and continues from 横浜 to 桜木町. The relaxed route uses all three, adding 14.2 km. [Relaxed station sequence](results/tokyo-relaxed.json) · [Default station sequence](results/tokyo-registered.json)
+The distance is 鶴見–新子安 3.1 km, 新子安–東神奈川 2.2 km, and 東神奈川–横浜 1.8 km each way. Both directions can involve several tracks between the same tariff stations. The 1,048.1 km route uses passage 1 and continues from 横浜 to 桜木町. The earlier result used all three, adding 14.2 km. Every profile now rejects passage 3 when it immediately follows passage 2. [Rejected itinerary used in the regression test](tests/fixtures/rejected-tsurumi-1062.3.json) · [Corrected relaxed result](results/tokyo-relaxed.json) · [Default station sequence](results/tokyo-registered.json)
 
-Article 160-2(7) specifies the sides between which a transfer detour via 横浜 can be used. A passenger arriving from the 武蔵中原 side, for example, can go via 横浜 back to 鶴見 to continue towards 国道. Passage 3 of the relaxed itinerary introduces a second turnaround, this time at 鶴見. Neither the transfer at 横浜 nor the general metropolitan route-choice clause supplies a permission for that second turn. Article 68(4)(2) normally splits the fare calculation at an ordinary reversal. We exclude that join. Restrictions on reusing the same section elsewhere depend on the particular permissions. [Article 160-2](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [JR East diagrams](https://www.jreast.co.jp/kippu/1106.html) · [Article 68](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/01_setsu/02.html)
+Article 160-2(7) specifies the sides between which a transfer detour via 横浜 can be used. A passenger arriving from the 武蔵中原 side, for example, can go via 横浜 back to 鶴見 to continue towards 国道. Passage 3 of the rejected itinerary introduces a second turnaround, this time at 鶴見. Neither the transfer at 横浜 nor the general metropolitan route-choice clause supplies a permission for that second turn. Article 68(4)(2) normally splits the fare calculation at an ordinary reversal. We exclude that join. Restrictions on reusing the same section elsewhere depend on the particular permissions. [Article 160-2](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [JR East diagrams](https://www.jreast.co.jp/kippu/1106.html) · [Article 68](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/01_setsu/02.html)
 
 ## Which assumptions affect the maximum
 
@@ -26,7 +26,7 @@ Each cell is a completed integer optimization with equal objective and upper bou
 | Also grant nearest-station transfers at 代々木 and 東神奈川 | 1,048.1 km | 1,058.0 km | 1,058.0 km |
 | Also grant a 神田–東京 turnback with no restrictions on train stops | 1,050.7 km | 1,060.6 km | 1,060.6 km |
 
-The second row grants all seven hypotheses together and even omits the check on joins to give that collection every advantage. The third row forbids a train change between two movements from adding an immediate retracing of the section just ridden. Reversals inside a permitted movement still count. The seven hypotheses cover the listed 新前橋, 倉賀野 and 塩尻 skipped-junction variants, two 品川–大崎 distance cases, and two through reversals at 上野. Both 1,048.1 and 1,058.0 km have witnesses using only registered movements. [Seven hypotheses](data/tokyo-sensitivity.tsv) · [Optimization audit](src/audit_moves.py)
+The second row grants all seven hypotheses together. The third also applies Article 160-2 to subjourney endpoints. All rows check the sections actually ridden on either side of a transfer and exclude an immediate reversal at the join. Reversals inside a permitted movement still count. The seven hypotheses cover the listed 新前橋, 倉賀野 and 塩尻 skipped-junction variants, two 品川–大崎 distance cases, and two through reversals at 上野. Both 1,048.1 and 1,058.0 km have witnesses using only registered movements. [Seven hypotheses](data/tokyo-sensitivity.tsv) · [Optimization audit](src/audit_moves.py)
 
 A further test grants the best possible stop spacing at 代々木 and 東神奈川. It lets the rider board and alight as close as the first station on each branch and then continue anywhere the network allows. The three hypothetical rural junctions already use their first branch stations. Thus all five Tokyo Article 160-4(2) junctions other than 神田 can receive this advantage simultaneously on the ordinary graph, independently of whether any train actually qualifies. Granting those five still gives **1,048.1 km** and **1,058.0 km**. The last row shows the effect of granting the sixth, 神田, even when both trains stop there. Those larger numbers are bounds for that hypothetical catalog. The stopping-pattern check below tests the premise for the free regular services. [JR East's list of junctions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Optimization audit](src/audit_moves.py)
 

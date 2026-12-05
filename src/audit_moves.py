@@ -1,4 +1,4 @@
-"""Measure the effects of endpoint, reversal and skipped-junction assumptions."""
+"""Measure the effects of endpoint and skipped-junction assumptions."""
 import argparse
 
 from search import Move, build_moves, optimize
@@ -27,14 +27,13 @@ if __name__ == '__main__':
                      hypothetical_skip(graph, '東神奈川', '横浜'))
     kanda = hypothetical_skip(graph, '神田', '東京')
     cases = [
-        ('All seven hypothetical movements, registered endpoint conditions', registered + hypotheses, False),
-        ('All relaxed movements, separate permission for each reversal', relaxed, True),
-        ('Also allow nearest-branch boarding at Yoyogi and Higashi-Kanagawa', relaxed + shorter_stops, True),
-        ('Also grant an unrestricted Kanda skip', relaxed + shorter_stops + kanda, True),
+        ('All seven hypothetical movements, registered endpoint conditions', registered + hypotheses),
+        ('All seven hypothetical movements, subjourney endpoints allowed', relaxed),
+        ('Also allow nearest-branch boarding at Yoyogi and Higashi-Kanagawa', relaxed + shorter_stops),
+        ('Also grant an unrestricted Kanda skip', relaxed + shorter_stops + kanda),
     ]
-    for label, moves, protect in cases:
+    for label, moves in cases:
         for closed in (False, True):
-            route, score, bound = optimize(graph, pairs, moves, workers=args.workers,
-                                           terminal_closure=closed, require_turnback_permission=protect)
+            route, score, bound = optimize(graph, pairs, moves, workers=args.workers, terminal_closure=closed)
             print(f'{label} | circuit closure {closed} | {route[0].logical[0]} → '
                   f'{route[-1].logical[-1]} | {score/10:.1f} km | upper bound {bound/10:.1f}', flush=True)

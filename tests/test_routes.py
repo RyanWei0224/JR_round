@@ -15,7 +15,7 @@ def brute(graph, pairs, moves, exclusive):
     best = -1
     for a,b,_ in pairs:
         for start,end in ((a,b),(b,a)):
-            def search(u, seen, score):
+            def search(u, seen, score, previous_station):
                 nonlocal best
                 if u == end:
                     best = max(best, score)
@@ -25,9 +25,11 @@ def brute(graph, pairs, moves, exclusive):
                     if exclusive:
                         footprint |= set(m.ridden) - set(m.logical)
                     guards = set() if m.endpoint == '-' else set(m.endpoint.split('+'))
-                    if m.logical[0] == u and not footprint & seen and guards <= {start,end}:
-                        search(m.logical[-1], seen | footprint, score + length(graph, m.ridden))
-            search(start, {start}, 0)
+                    if (m.logical[0] == u and m.ridden[1] != previous_station
+                            and not footprint & seen and guards <= {start,end}):
+                        search(m.logical[-1], seen | footprint, score + length(graph, m.ridden),
+                               m.ridden[-2])
+            search(start, {start}, 0, None)
     return best
 
 
@@ -104,10 +106,22 @@ class Routes(unittest.TestCase):
     def test_turnbacks_at_movement_boundaries(self):
         graph = {'A': {'B': 1}, 'B': {'A': 1, 'C': 2}, 'C': {'B': 2, 'D': 1}, 'D': {'C': 1}}
         moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
-        moves.append(Move('excursion', ('A', 'B'), ('A', 'B', 'C', 'B')))
-        pairs = [('A', 'D', 1)]
-        self.assertEqual(optimize(graph, pairs, moves, 1, require_turnback_permission=False)[1], 8)
-        self.assertEqual(optimize(graph, pairs, moves, 1)[1], 4)
+        excursion = Move('excursion', ('A', 'B'), ('A', 'B', 'C', 'B'))
+        moves.extend((excursion, excursion.reverse()))
+        # The reversal at C belongs to the excursion, so a trip ending at B
+        # can use it. Continuing from B back to C would create a second turn.
+        for end, expected in [('B', 5), ('D', 4)]:
+            pairs = [('A', end, 1)]
+            self.assertEqual(brute(graph, pairs, moves, False), expected)
+            self.assertEqual(optimize(graph, pairs, moves, 1)[1:], (expected, expected))
+
+    def test_rejects_former_relaxed_tsurumi_route(self):
+        path = ROOT / 'tests/fixtures/rejected-tsurumi-1062.3.json'
+        result = json.loads(path.read_text())
+        graph = load_network()
+        for allow_six_shape in (False, True):
+            with self.assertRaisesRegex(ValueError, 'unauthorized reversal at 鶴見 back toward 新子安'):
+                verify(dict(result, allow_six_shape=allow_six_shape), graph)
 
     def test_every_saved_witness(self):
         graph = load_network()

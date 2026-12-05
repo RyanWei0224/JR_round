@@ -1,9 +1,10 @@
 {
   "profile": "relaxed",
+  "allow_six_shape": false,
   "units": "0.1 operating km",
   "status": "OPTIMAL",
-  "objective": 10623,
-  "upper_bound": 10623,
+  "objective": 10481,
+  "upper_bound": 10481,
   "ticket_yen": 160,
   "origin": "馬橋",
   "destination": "北小金",
@@ -583,12 +584,6 @@
     "新子安",
     "東神奈川",
     "横浜",
-    "東神奈川",
-    "新子安",
-    "鶴見",
-    "新子安",
-    "東神奈川",
-    "横浜",
     "桜木町",
     "関内",
     "石川町",
@@ -768,23 +763,23 @@
       "instruction": "Change at Shinjuku between Saikyo and Chuo-Sobu local"
     },
     {
-      "id": "160-2.7-tsurumi-shinkawasaki",
+      "id": "yokosuka-through",
       "offset": 207,
       "logical": [
         "新川崎",
-        "鶴見"
+        "鶴見",
+        "新子安",
+        "東神奈川",
+        "横浜"
       ],
       "operating": [
         "新川崎",
         "鶴見",
         "新子安",
         "東神奈川",
-        "横浜",
-        "東神奈川",
-        "新子安",
-        "鶴見"
+        "横浜"
       ],
-      "instruction": "Change at Yokohama"
+      "instruction": "Through between Shin-Kawasaki and Yokohama"
     }
   ]
 }
