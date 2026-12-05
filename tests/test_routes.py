@@ -1,0 +1,95 @@
+"""Independent exhaustive oracle on small instances and regression checks on Tokyo."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+
+from search import PROFILES, Move, optimize
+from tokyo import ROOT, fare_pairs, length, load_network
+from verify import verify
+
+
+def brute(graph, pairs, moves, exclusive):
+    best = -1
+    for a,b,_ in pairs:
+        for start,end in ((a,b),(b,a)):
+            def search(u, seen, score):
+                nonlocal best
+                if u == end:
+                    best = max(best, score)
+                    return
+                for m in moves:
+                    footprint = set(m.logical[1:])
+                    if exclusive:
+                        footprint |= set(m.ridden) - set(m.logical)
+                    guards = set() if m.endpoint == '-' else set(m.endpoint.split('+'))
+                    if m.logical[0] == u and not footprint & seen and guards <= {start,end}:
+                        search(m.logical[-1], seen | footprint, score + length(graph, m.ridden))
+            search(start, {start}, 0)
+    return best
+
+
+class Routes(unittest.TestCase):
+    def test_exact_integer_model(self):
+        # X-Y-Z is a lucrative disconnected cycle. B-D-B is a conditional
+        # excursion inside a move. One variant is directional and one is guarded.
+        graph = {}
+        for a,b,d in [('A','B',1),('B','C',1),('B','D',4),('D','E',3),('E','C',1),
+                      ('C','F',1),('B','F',1),('X','Y',90),('Y','Z',90),('X','Z',90)]:
+            graph.setdefault(a, {})[b] = d
+            graph.setdefault(b, {})[a] = d
+        base = [Move('rail',(u,v),(u,v)) for u in graph for v in graph[u]]
+        special = Move('transfer',('A','B','C'),('A','B','D','B','C'))
+        pairs = [('A','F',2), ('E','F',2)]
+        for extras in ([special], [special,special.reverse()],
+                       [Move(special.name,special.logical,special.ridden,endpoint='X')]):
+            for exclusive in (False, True):
+                moves = base + extras
+                result, score, bound = optimize(graph, pairs, moves, 1, exclusive)
+                self.assertEqual(score, bound)
+                self.assertEqual(score, brute(graph, pairs, moves, exclusive))
+                self.assertTrue(result)
+
+    def test_pricing_and_shared_track(self):
+        graph = load_network()
+        pairs = {frozenset((a,b)):d for a,b,d in fare_pairs(graph)}
+        self.assertEqual(pairs[frozenset(('馬橋','北小金'))],29)
+        self.assertEqual(graph['馬橋']['新松戸']+graph['新松戸']['北小金'],29)
+        self.assertNotIn(frozenset(('綾瀬','北千住')),pairs)
+        self.assertEqual(graph['東京']['神田'],13)
+        self.assertNotIn('上総亀山',graph)
+        self.assertIn('白馬',graph)
+        self.assertNotIn('南小谷',graph)
+
+    def test_terminal_closure(self):
+        # A-B-C-D-B is the only circuit that can close at a ticket endpoint.
+        # The lucrative B-X spur cannot be ridden twice. A through move can
+        # account for the earlier visit to B without a transfer there.
+        graph = {}
+        for a, b, km in [('A', 'B', 1), ('B', 'C', 2), ('C', 'D', 3),
+                         ('D', 'B', 4), ('B', 'X', 99)]:
+            graph.setdefault(a, {})[b] = km
+            graph.setdefault(b, {})[a] = km
+        moves = [Move('rail', (u, v), (u, v))
+                 for u in graph for v in graph[u] if u != 'A']
+        through = ('A', 'B', 'C')
+        moves.append(Move('through', through, through))
+        route, score, upper = optimize(graph, [('A', 'B', 1)], moves,
+                                       workers=1, terminal_closure=True)
+        self.assertEqual([move.logical for move in route], [through, ('C', 'D'), ('D', 'B')])
+        self.assertEqual((score, upper), (10, 10))
+
+    def test_every_saved_witness(self):
+        graph = load_network()
+        for profile in PROFILES:
+            data = json.loads((ROOT / f'results/tokyo-{profile}.json').read_text())
+            self.assertEqual(verify(data,graph),data['objective'])
+            data['objective'] += 1
+            with self.assertRaises(ValueError):
+                verify(data,graph)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,2 @@
+# Preserve the downloaded HTML snapshots byte for byte, including original CRLF.
+sources/**/*.html -text -whitespace

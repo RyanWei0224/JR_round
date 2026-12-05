@@ -1,0 +1,18 @@
+# id | legal route (operating station sequence) | mileage walk if different | transfer or through service | whole-ticket endpoint guard, if any
+oku-through	上野 鶯谷 日暮里 尾久	=	Through between Ueno and Oku	-
+okawa-through	安善 武蔵白石 大川	=	Through between Anzen and Okawa	-
+yokosuka-through	新川崎 鶴見 新子安 東神奈川 横浜	=	Through between Shin-Kawasaki and Yokohama	-
+hazawa-through	武蔵小杉 新川崎 鶴見 羽沢横浜国大	=	Through between Musashi-Kosugi and Hazawa	-
+160-2.1	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 御徒町 秋葉原 神田 東京 神田 秋葉原 御徒町 上野 鶯谷 日暮里 三河島	Change at Tokyo between Yamanote and Joban rapid	-
+160-2.2-nishi	西日暮里 日暮里 尾久	西日暮里 日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	尾久
+160-2.2-mikawashima	三河島 日暮里 尾久	三河島 日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	尾久
+160-2.2-nippori	日暮里 尾久	日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	日暮里+尾久
+160-2.2-uguisudani	鶯谷 日暮里 尾久	鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	鶯谷+尾久
+160-2.4	横浜 東神奈川 新子安 鶴見 羽沢横浜国大	横浜 東神奈川 新子安 鶴見 新川崎 武蔵小杉 新川崎 鶴見 羽沢横浜国大	Change at Musashi-Kosugi for Hazawa	羽沢横浜国大
+160-2.5	新川崎 鶴見 羽沢横浜国大	新川崎 武蔵小杉 新川崎 鶴見 羽沢横浜国大	Change at Musashi-Kosugi for Hazawa	新川崎+羽沢横浜国大
+160-2.8	浜川崎 武蔵白石 大川	浜川崎 武蔵白石 安善 武蔵白石 大川	Change at Anzen for Okawa	大川
+160-2.8-origin	武蔵白石 大川	武蔵白石 安善 武蔵白石 大川	Change at Anzen for Okawa	武蔵白石+大川
+160-4.2-kanda	御茶ノ水 神田 秋葉原 御徒町 上野	御茶ノ水 神田 東京 神田 秋葉原 御徒町 上野	Change at Tokyo between Chuo rapid and Ueno-Tokyo Line	-
+160-4.2-yoyogi-chuo	原宿 代々木 千駄ケ谷 信濃町 四ツ谷	原宿 代々木 新宿 代々木 千駄ケ谷 信濃町 四ツ谷	Change at Shinjuku between Yamanote and Chuo rapid	-
+160-4.2-yoyogi-yamanote	渋谷 原宿 代々木 千駄ケ谷	渋谷 原宿 代々木 新宿 代々木 千駄ケ谷	Change at Shinjuku between Saikyo and Chuo-Sobu local	-
+160-4.2-higashikanagawa	大口 東神奈川 新子安 鶴見 川崎	大口 東神奈川 横浜 東神奈川 新子安 鶴見 川崎	Change at Yokohama between Yokohama Line and Tokaido Line	-

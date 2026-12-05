@@ -1,0 +1,167 @@
+"""Single-path integer optimization. A move can cover several tariff stations."""
+from collections import defaultdict
+from dataclasses import dataclass
+from itertools import chain, pairwise, product
+
+from tokyo import ROOT, length
+
+PROFILES = ('simple', 'registered', 'exclusive', 'relaxed', 'terminal')
+
+
+@dataclass(frozen=True)
+class Move:
+    name: str
+    logical: tuple[str, ...]
+    ridden: tuple[str, ...]
+    instruction: str = ''
+    endpoint: str = '-'
+
+    def reverse(self):
+        return Move(self.name, self.logical[::-1], self.ridden[::-1],
+                    self.instruction, self.endpoint)
+
+
+# These nominal edges have no train calling at the two named stations in turn.
+# The through moves in the data file reserve all canonical intermediate stations.
+NO_PLATFORM = {frozenset(edge) for edge in [
+    ('日暮里', '尾久'), ('武蔵白石', '大川'),
+    ('鶴見', '新川崎'), ('鶴見', '羽沢横浜国大')]}
+
+
+def records(name):
+    for row in (ROOT / 'data' / name).read_text().splitlines():
+        if row and not row.startswith('#'):
+            yield row.split('\t')
+
+
+def build_moves(graph, profile):
+    moves = []
+    for a in sorted(graph):
+        for b in sorted(graph[a]):
+            if a >= b or (profile != 'simple' and frozenset((a, b)) in NO_PLATFORM):
+                continue
+            moves.append(Move('rail', (a, b), (a, b)))
+    if profile != 'simple':
+        rows = records('tokyo-movements.tsv')
+        if profile == 'relaxed':
+            rows = chain(rows, records('tokyo-sensitivity.tsv'))
+        for name, seq, walk, info, endpoint in rows:
+            logical = tuple(seq.split())
+            ridden = logical if walk == '=' else tuple(walk.split())
+            moves.append(Move(name, logical, ridden, info, endpoint))
+        # Both sides must match one clause. A literal station without a
+        # directional "beyond" is used conservatively as a ticket endpoint.
+        for approach, exit_row in product(records('tsurumi-approaches.tsv'),
+                                          records('tsurumi-exits.tsv')):
+            side, canonical_in, riding_in, origin_guard = approach
+            article, dest, canonical_out, riding_out, dest_guard = exit_row
+            logical = tuple((canonical_in + ' ' + canonical_out).split())
+            ridden = tuple((riding_in + ' ' + riding_out).split())
+            guards = '+'.join(s for s in (origin_guard, dest_guard) if s != '-')
+            transfer = 'Change at Yokohama'
+            if dest == 'hazawa':
+                transfer += ' and Musashi-Kosugi'
+            moves.append(Move(f'{article}-{side}-{dest}', logical, ridden, transfer, guards or '-'))
+    if profile == 'relaxed':
+        # This sensitivity grants Article 160-2 endpoint conditions on
+        # subjourneys too. It is not used to certify passenger eligibility.
+        moves = [Move(m.name, m.logical, m.ridden, m.instruction)
+                 if m.name.startswith('160-2.') else m for m in moves]
+    for move in moves:
+        p, w = move.logical, move.ridden
+        if len(p) < 2 or len(set(p)) != len(p) or (p[0], p[-1]) != (w[0], w[-1]):
+            raise ValueError(f'Invalid movement {move.name}')
+        length(graph, p)
+        length(graph, w)
+    return [m for move in moves for m in (move, move.reverse())]
+
+
+def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=False):
+    from ortools.sat.python import cp_model
+
+    model = cp_model.CpModel()
+    index = {s: i for i, s in enumerate(sorted(graph))}
+    idle = {s: model.new_bool_var('') for s in graph}
+    arcs = [(index[s], index[s], skip) for s, skip in idle.items()]
+    # In the terminal sensitivity model the final arrival has its own vertex.
+    # Its corresponding real station must have been used once already.
+    finish_vertex = len(index)
+    tickets = []
+    endpoint_tickets = defaultdict(list)
+    destination_tickets = defaultdict(list)
+    available = set(moves)
+    symmetric = not terminal_closure and all(move.reverse() in available for move in moves)
+    for a, b, _ in pairs:
+        directions = [(a, b)] if symmetric else [(a, b), (b, a)]
+        for end, start in directions:
+            if terminal_closure and len(graph[end]) < 3:
+                continue  # Two visits at a distinct destination consume three different sections.
+            ticket = model.new_bool_var('')
+            tickets.append((ticket, end, start))
+            endpoint_tickets[end].append(ticket)
+            endpoint_tickets[start].append(ticket)
+            destination_tickets[end].append(ticket)
+            arcs.append((finish_vertex if terminal_closure else index[end], index[start], ticket))
+    model.add_exactly_one(t for t, _, _ in tickets)
+
+    used_moves = []
+    interiors = defaultdict(list)
+    sections = defaultdict(list)
+    final_arrivals = defaultdict(list)
+    objective = []
+    for move in moves:
+        start, end = move.logical[0], move.logical[-1]
+        reserved = set(move.logical[1:-1])
+        if exclusive:
+            reserved.update(set(move.ridden) - set(move.logical))
+        targets = [index[end]]
+        if terminal_closure and end in destination_tickets:
+            targets.append(finish_vertex)
+        weight = length(graph, move.ridden)
+        for target in targets:
+            used = model.new_bool_var('')
+            used_moves.append((move, used))
+            objective.append(weight * used)
+            arcs.append((index[start], target, used))
+            for station in reserved:
+                interiors[station].append(used)
+            if move.endpoint != '-':
+                for station in move.endpoint.split('+'):
+                    model.add(used <= sum(endpoint_tickets[station]))
+            if terminal_closure:
+                for a, b in pairwise(move.logical):
+                    sections[frozenset((a, b))].append(used)
+                if target == finish_vertex:
+                    final_arrivals[end].append(used)
+    # An internal pass-through consumes the station. No second move may pass
+    # through it or use it to board/alight. Circuit self-loops mean "idle".
+    for station, uses in interiors.items():
+        model.add(sum(uses) <= idle[station])
+
+    if terminal_closure:
+        for station, choices in destination_tickets.items():
+            chosen_end = sum(choices)
+            model.add(sum(final_arrivals[station]) == chosen_end)
+            model.add(chosen_end <= 1 - idle[station] + sum(interiors[station]))
+        for uses in sections.values():
+            model.add_at_most_one(uses)
+    model.add_circuit(arcs)
+    model.maximize(sum(objective))
+
+    solver = cp_model.CpSolver()
+    solver.parameters.num_workers = workers
+    status = solver.solve(model)
+    if status != cp_model.OPTIMAL:
+        raise RuntimeError(f'No proven optimum: {solver.status_name(status)}')
+    end, start = next((end, start) for t, end, start in tickets if solver.value(t))
+    chosen = {m.logical[0]: m for m, used in used_moves if solver.value(used)}
+    ordered = []
+    position = start
+    while position in chosen:
+        move = chosen.pop(position)
+        ordered.append(move)
+        position = move.logical[-1]
+    score = sum(length(graph, m.ridden) for m in ordered)
+    if chosen or position != end or not (score == solver.objective_value == solver.best_objective_bound):
+        raise RuntimeError('Reconstructed route, objective and solver bound disagree')
+    return ordered, score, int(solver.best_objective_bound)

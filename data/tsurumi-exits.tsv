@@ -1,0 +1,6 @@
+# Article case | side | logical stations after Tsurumi | operating stations after Yokohama | required literal endpoint
+160-2.6	hazawa	羽沢横浜国大	東神奈川 新子安 鶴見 新川崎 武蔵小杉 新川崎 鶴見 羽沢横浜国大	羽沢横浜国大
+160-2.7	shinkawasaki	新川崎	東神奈川 新子安 鶴見 新川崎	新川崎
+160-2.7	nishioi	新川崎 武蔵小杉 西大井	東神奈川 新子安 鶴見 新川崎 武蔵小杉 西大井	西大井
+160-2.7	nakahara	新川崎 武蔵小杉 武蔵中原	東神奈川 新子安 鶴見 新川崎 武蔵小杉 武蔵中原	-
+160-2.7	mukaigawara	新川崎 武蔵小杉 向河原	東神奈川 新子安 鶴見 新川崎 武蔵小杉 向河原	-

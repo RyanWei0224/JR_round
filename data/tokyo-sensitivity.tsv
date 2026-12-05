@@ -1,0 +1,8 @@
+# Hypotheses used only in the relaxed calculation. A row is not evidence of a qualifying train.
+potential-160-4-shinmaebashi	群馬総社 新前橋 前橋	群馬総社 新前橋 井野 高崎問屋町 高崎 高崎問屋町 井野 新前橋 前橋	Hypothetical no-supplement skipped junction	-
+potential-160-4-kuragano	新町 倉賀野 北藤岡	新町 倉賀野 高崎 倉賀野 北藤岡	Hypothetical no-supplement skipped junction	-
+potential-160-4-shiojiri	みどり湖 塩尻 （中）小野	みどり湖 塩尻 広丘 村井 平田 南松本 松本 南松本 平田 村井 広丘 塩尻 （中）小野	Hypothetical no-supplement skipped junction	-
+potential-160-2.3	西大井 品川 高輪ゲートウェイ	西大井 品川 大崎 品川 高輪ゲートウェイ	Test passenger operating-km attribution via Shinagawa on Nishi-Oi to Osaki	-
+potential-160-2.3-terminal	西大井 品川	西大井 品川 大崎 品川	Test same attribution with Shinagawa as named boundary	品川
+potential-160-6-oku-tabata	尾久 日暮里 西日暮里	尾久 日暮里 鶯谷 上野 鶯谷 日暮里 西日暮里	Hypothetical no-supplement through reversal at Ueno	-
+potential-160-6-oku-joban	尾久 日暮里 三河島	尾久 日暮里 鶯谷 上野 鶯谷 日暮里 三河島	Hypothetical no-supplement through reversal at Ueno	-
