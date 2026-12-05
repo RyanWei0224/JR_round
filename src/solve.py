@@ -3,12 +3,12 @@ import argparse
 import json
 from pathlib import Path
 
-from search import PROFILES, build_moves, optimize
+from search import KANDA_POLICIES, PROFILES, build_moves, optimize
 from tokyo import fare_pairs, length, load_network
 from verify import verify
 
 
-def describe(graph, pairs, moves, objective, bound, profile, allow_six_shape=False):
+def describe(graph, pairs, moves, objective, bound, profile, allow_six_shape=False, kanda='regular'):
     canonical = [moves[0].logical[0]]
     operating = [canonical[0]]
     permissions = []
@@ -32,7 +32,7 @@ def describe(graph, pairs, moves, objective, bound, profile, allow_six_shape=Fal
     if profile == 'terminal' and destination not in distinct_part:
         raise RuntimeError('Route does not close a circuit at its destination')
     return {
-        'profile': profile, 'allow_six_shape': allow_six_shape,
+        'profile': profile, 'allow_six_shape': allow_six_shape, 'kanda_policy': kanda,
         'units': '0.1 operating km', 'status': 'OPTIMAL',
         'objective': objective, 'upper_bound': bound, 'ticket_yen': 160,
         'origin': origin, 'destination': destination, 'fare_distance': fare_distance,
@@ -45,6 +45,9 @@ def describe(graph, pairs, moves, objective, bound, profile, allow_six_shape=Fal
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', choices=PROFILES, default='registered')
+    parser.add_argument('--kanda', choices=KANDA_POLICIES, default='regular',
+                        help='神田–東京 turnback: regular no-supplement trains (default), '
+                             'off, or hypothetical nearest-station transfers')
     shape = parser.add_mutually_exclusive_group()
     shape.add_argument('--allow-six-shape', dest='allow_six_shape', action='store_true',
                        help='also allow one circuit to close on the final arrival at the destination')
@@ -59,19 +62,20 @@ def main():
     allow_six_shape = bool(args.allow_six_shape)
     graph = load_network()
     pairs = list(fare_pairs(graph))
-    moves, score, bound = optimize(graph, pairs, build_moves(graph, args.profile),
+    moves, score, bound = optimize(graph, pairs, build_moves(graph, args.profile, args.kanda),
                                    args.workers, exclusive=args.profile == 'exclusive',
                                    terminal_closure=args.profile == 'terminal',
                                    allow_six_shape=allow_six_shape)
-    result = describe(graph, pairs, moves, score, bound, args.profile, allow_six_shape)
+    result = describe(graph, pairs, moves, score, bound, args.profile, allow_six_shape, args.kanda)
     verify(result, graph)
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     shape_label = 'allowed' if allow_six_shape else 'off'
     if args.profile == 'terminal':
         shape_label = 'required'
-    print(f"{result['origin']} → {result['destination']}, ¥160, "
-          f"{score / 10:.1f} km, OPTIMAL ({args.profile}, six-shape {shape_label})")
+    fare_label = '¥160 base fare' if args.kanda == 'hypothetical' else '¥160'
+    print(f"{result['origin']} → {result['destination']}, {fare_label}, "
+          f"{score / 10:.1f} km, OPTIMAL ({args.profile}, six-shape {shape_label}, Kanda {args.kanda})")
 
 
 if __name__ == '__main__':

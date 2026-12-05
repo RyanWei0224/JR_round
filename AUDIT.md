@@ -30,7 +30,15 @@ The second row grants all seven hypotheses together. The third also applies Arti
 
 A further test grants the best possible stop spacing at 代々木 and 東神奈川. It lets the rider board and alight as close as the first station on each branch and then continue anywhere the network allows. The three hypothetical rural junctions already use their first branch stations. Thus all five Tokyo Article 160-4(2) junctions other than 神田 can receive this advantage simultaneously on the ordinary graph, independently of whether any train actually qualifies. Granting those five still gives **1,048.1 km** and **1,058.0 km**. The last row shows the effect of granting the sixth, 神田, even when both trains stop there. Those larger numbers are bounds for that hypothetical catalog. The stopping-pattern check below tests the premise for the free regular services. [JR East's list of junctions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Optimization audit](src/audit_moves.py)
 
-One interpretation which *does* lower the default result is forbidding the rider to visit an excursion station anywhere else on the trip. This stronger condition gives **1,035.4 km** with six-shapes off and **1,052.4 km** with them allowed. The project applies a named exception to the transfer for which it was granted. This allows the 1,048.1 km itinerary to visit 東京 separately on the 京葉線–総武快速線 transfer. The published two-turnback ride and passenger correspondence support combining prescribed detours and an ordinary visit to 東京 on the same ticket. The correspondence is evidence about the examples the riders submitted. [Six-shape off](results/tokyo-exclusive.json) · [Six-shape allowed under this restriction](results/tokyo-exclusive-six-shape-allowed.json) · [Firsthand ride](https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain) · [Passenger's report of the JR East response](https://x.com/a_u_beo/status/1729807698433028305)
+Turning off non-神田 junctions answers a different question from granting extra train stops. With regular 神田 service, removing both 代々木 transfer patterns gives **1,047.0 km** (six-shape off) and **1,058.0 km** (six-shape allowed). Removing all five non-神田 junctions gives the same two values. The 1,048.1 km winner uses 代々木 as its only Article 160-4 junction. The 1,058.0 km winner uses none. Thus deleting any or all of the other four preserves both maxima. The 代々木 excursion adds 1.4 km to its particular route, while the best competing route after deletion is 1.1 km shorter than the optimum. [Default witness](results/tokyo-registered.json) · [Six-shape witness](results/tokyo-six-shape-allowed.json) · [Removal audit](src/audit_moves.py)
+
+For the registered catalog, solving with `--kanda off` gives 1,048.1 or 1,058.0 km. Solving with `--kanda hypothetical` alone gives 1,050.7 or 1,060.6 km. The hypothetical movement is reversible and can begin at 御茶ノ水 or 秋葉原. The documented paid Kaiji movement begins at 新宿 in the inbound direction and gives 1,049.6 or 1,060.6 km. The shared last figure does not establish a qualifying no-supplement train. [Hypothetical route](results/tokyo-kanda-hypothetical.json) · [Hypothetical six-shape route](results/tokyo-kanda-hypothetical-six-shape.json) · [Kaiji comparison](src/compare_kaiji.py)
+
+## Applying the overlap rule
+
+We accept the overlapping visits on the 1,048.1 km itinerary. Article 160-2 expressly covers a passenger using Article 157(2), and Article 160-4(2) names the junctions where its qualifying connection applies during that same trip. The underlying route visits each station once. 日暮里–東京 and 代々木–新宿 are separate, prescribed transfers. During the expanded ride, 東京 and 新宿 are each visited twice. The published operator reply on the 北小金–馬橋 example accepts two amendments under internal rules. The rider identifies them as the 日暮里 and 神田 turnbacks at 東京, which overlap even on the 神田–東京 section. This supports counting an independently authorized detour alongside ordinary use of the same station or section. Each detour still needs its own permission. The exact 1,048.1 km itinerary is our application of those provisions. [JR transfer provisions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Published reply](https://x.com/lcL4O06tajVKf0O/status/1735217853916406214) · [Cached screenshot](sources/route-reports/dec-2023-1.jpg) · [Firsthand ride](https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain)
+
+The historical `exclusive` profile is a counterfactual restriction on that permission. It yields 1,035.4 km with six-shapes off and 1,052.4 km with them allowed. [Six-shape off](results/tokyo-exclusive.json) · [Six-shape allowed](results/tokyo-exclusive-six-shape-allowed.json)
 
 ## Independent comparison of stations, distances and fare pairs
 
@@ -51,13 +59,27 @@ The published 1,049.6 km and 1,060.6 km rides require a train to pass 神田 to 
 
 A train can appear in more than one day-type table. The figure counts timetable columns. The 上野東京ライン passes 神田 without a supplement and also passes 秋葉原. Its transfer at 上野 is in the solver as a separate movement. An exceptional train published outside the examined tables would require checking its own operating dates, stopping pattern and supplement. [Registered movements](data/tokyo-movements.tsv) · [Kaiji itinerary and sources](sources/route-reports/index.tsv)
 
-## What would establish the absolute Tokyo result
+## Through trains and connecting tracks
 
-The ordinary station network and endpoint pairs have been checked independently. To extend the numeric upper bounds to *all JR-permitted rides*, each additional service or combination of permissions must either appear in the search or be covered by a route already represented. For example, if a through service uses the same tariff stations and operating km as a sequence of existing legal moves between the same endpoints, that sequence already supplies its full contribution to the bound. A service with different tariff stations, a different published distance, or a new qualifying skipped-junction connection requires a separate check.
+For this timetable-free objective, replace an ordinary through ride between the passenger's actual boarding and alighting points with its assigned passenger tariff path. If that path is already traversable, reserves the same stations and sections, has the same operating km and permits the same joins, the replacement preserves both feasibility and the score. This proves that adding a duplicate through movement cannot raise the optimum. Applying this argument to every pair of consecutive *advertised stops* separately can give the wrong route when the passenger stays aboard. Article 14 defines passenger operating km, while Article 69 specifies cases in which different routes receive a common fare calculation. Paying the same fare is insufficient to establish equal ridden km. [Article 14](https://www.jreast.co.jp/ryokaku/02_hen/01_syo/01_setsu/02.html) · [Article 69](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/01_setsu/03.html)
 
-JR East's timetable shows the ordinary しもうさ号 running 大宮 → 武蔵浦和 → 南浦和. A published report of an inquiry to JR East assigns its through ride from 大宮 to 南浦和 to the 東北本線 via 浦和. Under that reading a passenger who stays aboard occupies the existing 大宮–浦和–南浦和 tariff path. Alighting at 武蔵浦和 has different endpoints. The report also gives a 南浦和・浦和 attribution for むさしの号. The operator timetable establishes which trains run and where they stop. We have not located an operator publication assigning both occupied stations and passenger operating km to every such use of a connecting line. We therefore have an exact answer for the documented movement set under each six-shape policy and an outstanding service-coverage question for a JR-wide proof inside the Tokyo area. [JR East しもうさ号 timetable](https://timetables.jreast.co.jp/2612/train/030/032271.html) · [JR East むさしの号 timetable](https://timetables.jreast.co.jp/2612/train/030/034901.html) · [Report of the inquiry](https://wikiwiki.jp/omawari/貨物線を走行する列車の経路) · [JR East definitions of operating km](https://www.jreast.co.jp/ryokaku/02_hen/01_syo/01_setsu/02.html)
+| Ride | Passenger path represented in the graph | Operating km |
+|---|---|---:|
+| しもうさ号, 大宮 to 南浦和, staying aboard at 武蔵浦和 | 東北本線 via 浦和 | 7.8 |
+| しもうさ号, 大宮 to 武蔵浦和, alighting there | Via 浦和 and 南浦和, then one section of the 武蔵野線 | 9.7 |
+| Ordinary 埼京線, 大宮 to 武蔵浦和 | 北与野 → 与野本町 → 南与野 → 中浦和 | 7.4 |
+| むさしの号, 大宮 to 北朝霞 | Via 南浦和, 武蔵浦和 and 西浦和 | 16.7 |
+| むさしの号, 新小平 to 国立 | Via 西国分寺 | 5.2 |
+
+The fare attribution for the connecting trains comes from a published report of an inquiry to JR East. JR's timetable independently confirms that しもうさ号 calls at 武蔵浦和 between 大宮 and 南浦和. On the reported treatment, splitting that through trip at 武蔵浦和 would incorrectly count 9.7 + 1.9 = 11.6 km. Both the reported paths and the distinct 埼京線 path consist wholly of existing ordinary sections in both directions. No passenger edge or distance bonus is required for these two trains. [JR East しもうさ号 timetable](https://timetables.jreast.co.jp/2612/train/030/032271.html) · [JR East むさしの号 timetable](https://timetables.jreast.co.jp/2612/train/030/034901.html) · [Report of the inquiry](https://wikiwiki.jp/omawari/貨物線を走行する列車の経路) · [Graph check](tests/test_routes.py)
+
+On the ground the しもうさ号 uses the 東北貨物線 on the 大宮–与野 side, then the 武蔵野 connections via 別所信号場 to 武蔵浦和. The 埼京線 takes the separate commuter alignment via 与野本町. Both belong to the 東北本線 family on their respective 大宮 approaches. Article 69 explicitly distinguishes the 東北本線 routes via 与野本町 and via 浦和. The transport ministry records the opening of the 赤羽–大宮 commuter line in 1985. [Firsthand account of the freight route](https://opentp2.blog.fc2.com/blog-entry-1737.html) · [Ministry account of the 埼京線](https://www.mlit.go.jp/hakusyo/transport/shouwa60/ind000502/002.html) · [JR East Article 69](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/01_setsu/03.html)
+
+This removes those ordinary through services as a numerical uncertainty. For a claim covering every free JR service, the remaining relevant cases are genuinely different passenger paths or operating km, and stopping patterns or transfers that grant additional rights such as Article 160-4. The ordinary network and its pricing pairs have already been cross-checked.
 
 ## Reproduction
+
+For the hypothetical six-shaped run, the saved witness comes from a single search worker. A three-worker process exited with SIGSEGV before reporting a result. A fresh run with the default four workers and the single-worker run both proved 1,060.6 km.
 
 From the repository root, with the virtual environment described in the [README](README.md) and the local Farert database in place, run the following commands.
 
@@ -65,6 +87,7 @@ From the repository root, with the virtual environment described in the [README]
 .venv/bin/python -B src/solve.py --no-six-shape
 .venv/bin/python -B src/solve.py --allow-six-shape
 .venv/bin/python -B src/audit_moves.py
+.venv/bin/python -B src/audit_moves.py --junctions
 python3 -B src/audit_distances.py
 python3 -B src/audit_kanda.py
 python3 -B src/verify.py results/*.json

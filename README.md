@@ -4,7 +4,7 @@ Find the largest sum of published operating kilometres a passenger can ride with
 
 ## Current results
 
-For a **¥160 total** and no timetable constraint, the 5 December 2026 search gives the following exact maxima across all 605 eligible station pairs and the train movements in the project. “Six-shape” means that the passenger passes the destination, completes one circuit and ends on returning to that station. The switch applies to the underlying ticket route. A separately authorized transfer can cross the same section twice under either option.
+For a **¥160 total** and no timetable constraint, the 5 December 2026 search gives the following exact maxima across all 605 eligible station pairs and the train movements in the project. “Six-shape” means that the passenger passes the destination, completes one circuit and ends on returning to that station. The switch applies to the underlying ticket route. Under either option the project counts the full distance of an expressly authorized transfer, including a visit to 東京 or 新宿 also used elsewhere on the underlying route. [JR East’s two transfer provisions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Passenger’s published JR East reply](https://x.com/lcL4O06tajVKf0O/status/1735217853916406214)
 
 | Six-shape policy | Maximum ridden | Ticket | Fare distance | Station-by-station route |
 |---|---:|---|---:|---|
@@ -13,13 +13,27 @@ For a **¥160 total** and no timetable constraint, the 5 December 2026 search gi
 
 Both maxima equal their solver upper bounds. Allowing a six-shape searches both classes and takes the larger maximum. The earlier calculation which *requires* a circuit ending at the destination is also available. All 605 pairs have a ¥160 adult ordinary paper fare on the input network. A longer candidate would have to use a movement or combination outside the certified search. The section distances, the 鶴見 example, and the remaining scope of a network-wide claim are documented in the [coverage audit](AUDIT.md). [JR East ordinary fare](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/02_setsu/09.html) · [Circuit-required route](results/tokyo-terminal.json)
 
+### 神田 junction switch
+
+The following results keep the other registered movements and all 605 fare pairs. The switch applies only to the Article 160-4 transfer via 東京 at the 神田 junction. Other trains and the independent 日暮里–東京 permission can still pass through 神田.
+
+| `--kanda` | Six-shape off | Six-shape allowed | Train assumption |
+|---|---:|---:|---|
+| `regular` (default) | 1,048.1 km | 1,058.0 km | Documented no-supplement connection between the 中央快速 and 上野東京 lines at 東京. |
+| `off` | 1,048.1 km | 1,058.0 km | Disable the 神田 turnback entirely. |
+| `hypothetical` | [1,050.7 km](results/tokyo-kanda-hypothetical.json) | [1,060.6 km](results/tokyo-kanda-hypothetical-six-shape.json) | Assume a qualifying train can be used with transfers as close as 御茶ノ水 and 秋葉原. These are conditional upper bounds. |
+
+Of the other five junctions, **代々木 matters** with six-shapes off. Removing its authorized turnback at 新宿 gives **1,047.0 km**. Removing all five gives the same figure. The six-shape maximum stays at **1,058.0 km** in both tests. Granting more generous stops at all five leaves both registered optima unchanged. The documented paid Kaiji has a separate comparison below. [Junction audit](AUDIT.md)
+
+### Other comparisons
+
 | Additional calculation | Maximum | Changed condition |
 |---|---:|---|
-| Exclusive excursion stations | [1,035.4 km off](results/tokyo-exclusive.json), [1,052.4 km allowed](results/tokyo-exclusive-six-shape-allowed.json) | Reserve every extra station on a transfer detour against use elsewhere. The off case uses no exceptional movement. |
+| Counterfactual restriction on excursion stations | [1,035.4 km off](results/tokyo-exclusive.json), [1,052.4 km allowed](results/tokyo-exclusive-six-shape-allowed.json) | Reserve every extra station on a transfer detour against use elsewhere. The off case uses no exceptional movement. |
 | [Simple station graph](results/tokyo-simple.json) | 1,035.4 km | Use ordinary fare-graph adjacencies without checking transfer platforms. |
 | [Relaxed endpoint and train assumptions](results/tokyo-relaxed.json) | 1,048.1 km off, 1,058.0 km allowed | Treat named Article 160-2 endpoints as subjourney endpoints and include the seven hypothetical train movements. Every reversal still needs a permission. |
 
-The route files contain both the ordered tariff stations used to test simplicity (`canonical`) and the expanded sequence used to total operating distance (`operating`). These include pass-through stations. The movement records identify where to change trains and which part of the route each permission replaces. All distances in the JSON are integers in tenths of a kilometre.
+New witnesses record the 神田 setting in `kanda_policy`. Witnesses predating the switch use `regular`. The route files contain both the ordered tariff stations used to test simplicity (`canonical`) and the expanded sequence used to total operating distance (`operating`). These include pass-through stations. The movement records identify where to change trains and which part of the route each permission replaces. All distances in the JSON are integers in tenths of a kilometre.
 
 ### The 1,048.1 km route
 
@@ -77,6 +91,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -B src/solve.py --no-six-shape
 .venv/bin/python -B src/solve.py --allow-six-shape
+.venv/bin/python -B src/solve.py --kanda hypothetical --allow-six-shape
 python3 -B src/verify.py results/*.json
 python3 -B src/compare_kaiji.py
 .venv/bin/python -B -m unittest discover -s tests -v
@@ -96,7 +111,7 @@ With no arguments the solver uses registered movements and six-shapes off. The l
 ## Scope of the Tokyo maximum
 
 - **Distance coverage.** The independent database yields exactly the same 748 active stations, 779 sections and 605 fare pairs. Of the 779 section distances, 777 match directly and a Saitama Prefecture table confirms both remaining entries. [Distance audit and sources](AUDIT.md)
-- **Train and rule coverage.** The six-shape switch settles which underlying routes to search. The default counts a named transfer detour even if a different part of the itinerary visits the same station. The checked broader readings of Article 160-2 and all seven listed hypothetical train movements give the same maxima when each turnback has a permission. A proof for every JR service still needs to cover how through trains using connecting tracks occupy tariff stations and how much operating distance they contribute, as well as exceptional stopping patterns outside the examined tables. [Evidence, including しもうさ号](AUDIT.md)
+- **Train and rule coverage.** Each named turnback must satisfy its own branch, stopping and transfer conditions. Ordinary through trains whose assigned passenger operating km and occupied tariff stations follow an existing path add no search choices. This covers the reported tariff paths for しもうさ号 and むさしの号. A new published passenger section or a stopping pattern that enables a different exceptional transfer could change the maximum. [Section-by-section check and sources](AUDIT.md)
 - **Clock time.** JR's 2026–27 announcement covers six overnight sections. The project ignores dated connections and elapsed travel time by request. [Six overnight sections](sources/jreast/new-year-2026.tsv) · [JR East announcement, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 ## Repository contents and upkeep
@@ -114,6 +129,6 @@ With no arguments the solver uses registered movements and six-shapes off. The l
 | [sources/catalog](sources/catalog/provenance.json) | Pinned Kippu Navi cumulative operating distances, source revision and underlying timetable edition. |
 | [data](data/) | Tokyo line boundaries, ordinary/exceptional movement definitions, Article 160-2 Tsurumi approach and exit tables, and sensitivity cases. |
 | [src](src/) | Graph and pricing (`tokyo.py`), movement model and optimizer (`search.py`), command line (`solve.py`), and independent route replay (`verify.py`). |
-| [tests](tests/test_routes.py) · [results](results/) | Regression tests, brute-force oracle, and seven station-level JSON witnesses. |
+| [tests](tests/test_routes.py) · [results](results/) | Regression tests, brute-force oracle, and nine station-level JSON witnesses, including two hypothetical 神田 comparisons. |
 
 Cache useful downloaded and generated files inside this repository. Keep scratch files in a local temporary directory and remove them after use. The reusable dependency environment lives in ignored `.venv/`. Update this page and commit completed research or implementation changes to the local Git repository.

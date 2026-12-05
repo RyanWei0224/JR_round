@@ -6,6 +6,7 @@ from itertools import chain, pairwise, product
 from tokyo import ROOT, length
 
 PROFILES = ('simple', 'registered', 'exclusive', 'relaxed', 'terminal')
+KANDA_POLICIES = ('regular', 'off', 'hypothetical')
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,11 @@ class Move:
                     self.instruction, self.endpoint)
 
 
+HYPOTHETICAL_KANDA = Move('hypothetical-kanda', ('御茶ノ水', '神田', '秋葉原'),
+                          ('御茶ノ水', '神田', '東京', '神田', '秋葉原'),
+                          'Assume a qualifying Kanda skip with boarding or alighting at the nearest branch stations')
+
+
 # These nominal edges have no train calling at the two named stations in turn.
 # The through moves in the data file reserve all canonical intermediate stations.
 NO_PLATFORM = {frozenset(edge) for edge in [
@@ -34,7 +40,9 @@ def records(name):
             yield row.split('\t')
 
 
-def build_moves(graph, profile):
+def build_moves(graph, profile, kanda='regular'):
+    if kanda not in KANDA_POLICIES:
+        raise ValueError(f'Unknown Kanda policy: {kanda}')
     moves = []
     for a in sorted(graph):
         for b in sorted(graph[a]):
@@ -46,6 +54,8 @@ def build_moves(graph, profile):
         if profile == 'relaxed':
             rows = chain(rows, records('tokyo-sensitivity.tsv'))
         for name, seq, walk, info, endpoint in rows:
+            if name == '160-4.2-kanda' and kanda == 'off':
+                continue
             logical = tuple(seq.split())
             ridden = logical if walk == '=' else tuple(walk.split())
             moves.append(Move(name, logical, ridden, info, endpoint))
@@ -67,6 +77,8 @@ def build_moves(graph, profile):
         # subjourneys too. It is not used to certify passenger eligibility.
         moves = [Move(m.name, m.logical, m.ridden, m.instruction)
                  if m.name.startswith('160-2.') else m for m in moves]
+    if kanda == 'hypothetical':
+        moves.append(HYPOTHETICAL_KANDA)
     for move in moves:
         p, w = move.logical, move.ridden
         if len(p) < 2 or len(set(p)) != len(p) or (p[0], p[-1]) != (w[0], w[-1]):

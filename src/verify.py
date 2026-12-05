@@ -4,7 +4,7 @@ import json
 from itertools import pairwise
 from pathlib import Path
 
-from search import PROFILES, build_moves
+from search import KANDA_POLICIES, PROFILES, build_moves
 from tokyo import fare_pairs, length, load_network
 
 
@@ -15,6 +15,8 @@ def verify(result, graph):
 
     profile = result['profile']
     require(profile in PROFILES, 'unknown profile')
+    kanda = result.get('kanda_policy', 'regular')
+    require(kanda in KANDA_POLICIES, 'unknown Kanda policy')
     pairs = list(fare_pairs(graph))
     fares = {frozenset((a, b)): distance for a, b, distance in pairs}
     path = result['canonical']
@@ -38,7 +40,7 @@ def verify(result, graph):
             (result['graph_stations'], result['graph_sections'], result['permitted_fare_pairs']),
             'graph changed')
 
-    catalog = {(m.name, m.logical): m for m in build_moves(graph, profile)}
+    catalog = {(m.name, m.logical): m for m in build_moves(graph, profile, kanda)}
     entries = {m['offset']: m for m in result['movements']}
     require(len(entries) == len(result['movements']), 'duplicate movement offset')
     occupied = set(path)
@@ -83,4 +85,5 @@ if __name__ == '__main__':
     graph = load_network()
     for path in parser.parse_args().files:
         data = json.loads(path.read_text())
-        print(f'{path}: {verify(data, graph)/10:.1f} km replayed ({data["profile"]})')
+        print(f'{path}: {verify(data, graph)/10:.1f} km replayed '
+              f'({data["profile"]}, Kanda {data.get("kanda_policy", "regular")})')

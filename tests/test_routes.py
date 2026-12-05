@@ -2,11 +2,12 @@
 import json
 import sys
 import unittest
+from itertools import pairwise
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from search import Move, optimize
+from search import Move, build_moves, optimize
 from tokyo import ROOT, fare_pairs, length, load_network
 from verify import verify
 
@@ -34,6 +35,35 @@ def brute(graph, pairs, moves, exclusive):
 
 
 class Routes(unittest.TestCase):
+    def test_kanda_policy_changes_only_its_turnback(self):
+        graph = load_network()
+        regular = set(build_moves(graph, 'registered'))
+        off = set(build_moves(graph, 'registered', 'off'))
+        hypothetical = set(build_moves(graph, 'registered', 'hypothetical'))
+        self.assertTrue(off < regular < hypothetical)
+        self.assertEqual({m.name for m in regular - off}, {'160-4.2-kanda'})
+        self.assertEqual({m.logical for m in hypothetical - regular},
+                         {('御茶ノ水', '神田', '秋葉原'), ('秋葉原', '神田', '御茶ノ水')})
+        self.assertTrue(any(m.name == '160-2.1' and '神田' in m.ridden for m in off))
+        route = json.loads((ROOT / 'results/tokyo-kanda-hypothetical.json').read_text())
+        with self.assertRaisesRegex(ValueError, 'missing permitted movement'):
+            verify(dict(route, kanda_policy='regular'), graph)
+        with self.assertRaisesRegex(ValueError, 'unknown Kanda policy'):
+            verify(dict(route, kanda_policy='unknown'), graph)
+
+    def test_connecting_service_tariff_paths(self):
+        graph = load_network()
+        rail = {m.logical for m in build_moves(graph, 'registered') if m.name == 'rail'}
+        via_urawa = '大宮 さいたま新都心 与野 北浦和 浦和 南浦和'
+        paths = [(via_urawa, 78), (via_urawa + ' 武蔵浦和', 97),
+                 (via_urawa + ' 武蔵浦和 西浦和 北朝霞', 167),
+                 ('新小平 西国分寺 国立', 52), ('大宮 北与野 与野本町 南与野 中浦和 武蔵浦和', 74)]
+        for sequence, distance in paths:
+            stations = sequence.split()
+            for path in (stations, stations[::-1]):
+                self.assertTrue(set(pairwise(path)) <= rail, path)
+                self.assertEqual(length(graph, path), distance)
+
     def test_exact_integer_model(self):
         # X-Y-Z is a lucrative disconnected cycle. B-D-B is a conditional
         # excursion inside a move. One variant is directional and one is guarded.
