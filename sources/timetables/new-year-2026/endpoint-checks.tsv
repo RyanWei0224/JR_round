@@ -1,0 +1,10 @@
+from	to	dep	jr_stop_time	planner_arrival	file	url
+我孫子	北小金	13:16	13:28	13:28	checks/我孫子-北小金-1316.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%88%91%E5%AD%AB%E5%AD%90&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=13&m1=1&m2=6&type=1
+我孫子	北小金	14:58	15:11	15:11	checks/我孫子-北小金-1458.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%88%91%E5%AD%AB%E5%AD%90&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=14&m1=5&m2=8&type=1
+我孫子	北小金	16:29	16:41	16:41	checks/我孫子-北小金-1629.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%88%91%E5%AD%AB%E5%AD%90&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=16&m1=2&m2=9&type=1
+我孫子	北小金	17:39	17:51	17:51	checks/我孫子-北小金-1739.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%88%91%E5%AD%AB%E5%AD%90&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=17&m1=3&m2=9&type=1
+我孫子	北小金	19:28	19:40	19:40	checks/我孫子-北小金-1928.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%88%91%E5%AD%AB%E5%AD%90&to=%E5%8C%97%E5%B0%8F%E9%87%91&y=2027&m=01&d=01&hh=19&m1=2&m2=8&type=1
+松戸	馬橋	17:50	17:55	17:55	checks/松戸-馬橋-1750.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9D%BE%E6%88%B8&to=%E9%A6%AC%E6%A9%8B&y=2027&m=01&d=01&hh=17&m1=5&m2=0&type=1
+松戸	馬橋	20:01	20:06	20:06	checks/松戸-馬橋-2001.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9D%BE%E6%88%B8&to=%E9%A6%AC%E6%A9%8B&y=2027&m=01&d=01&hh=20&m1=0&m2=1&type=1
+松戸	馬橋	21:03	21:08	21:08	checks/松戸-馬橋-2103.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9D%BE%E6%88%B8&to=%E9%A6%AC%E6%A9%8B&y=2027&m=01&d=01&hh=21&m1=0&m2=3&type=1
+松戸	馬橋	23:20	23:25	23:25	checks/松戸-馬橋-2320.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%9D%BE%E6%88%B8&to=%E9%A6%AC%E6%A9%8B&y=2027&m=01&d=01&hh=23&m1=2&m2=0&type=1

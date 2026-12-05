@@ -1,6 +1,6 @@
 # Tokyo 大回り route search
 
-Find the largest sum of published operating kilometres a passenger can ride with one minimum-price adult ordinary JR paper ticket in the Tokyo metropolitan area. The project uses the JR rules and station distances to compute its own results. The current search ignores departure times, connections in clock time and the number of midnights crossed, as requested. [Rulebook](RULES.md)
+Find the largest sum of published operating kilometres a passenger can ride with one minimum-price adult ordinary JR paper ticket in the Tokyo metropolitan area. The project uses the JR rules and station distances to compute its own results. The distance search ignores clock time. A separate timetable calculation follows the 1,048.1 km route in both directions on 31 December 2026 and 1 January 2027. [Rulebook](RULES.md)
 
 ## Current results
 
@@ -18,6 +18,10 @@ Both maxima equal their solver upper bounds. Allowing a six-shape searches both 
 **1,048.1 km is unique up to reversing the whole journey** when a route is its ordered sequence of ridden stations, including pass-throughs and detours. Only 馬橋–北小金 attains it. The same station sequence allows three transfer choices at 新宿, listed in the audit. [Station sequence](results/tokyo-registered.json) · [Uniqueness proof and train choices](AUDIT.md#counting-every-maximum-route)
 
 **1,058.0 km has exactly two station sequences** when six-shapes are allowed. Both start at 本千葉 and share the first 849.1 km to 蘇我. From there the same 208.9 km circuit via 安房鴨川 can be ridden in either direction. One leaves 蘇我 on the 外房線 towards 鎌取, the other on the 内房線 towards 浜野. [外房線 first](results/tokyo-six-shape-allowed.json) · [内房線 first](results/tokyo-six-shape-uchibo-first.json)
+
+### Riding the 1,048.1 km route on New Year’s Eve 2026
+
+The December 5 timetable snapshot gives four efficient departures from 馬橋 and three from 北小金 under the rule that the overnight wait must be at a station on one of the six announced sections. The earliest scheduled finish is **北小金 at 13:28 on January 1**, starting at 馬橋 at **05:08 on December 31**. JR plans to publish additional overnight timings from December 7. [Departure–arrival table, assumptions and reproduction commands](NEW_YEAR_2026.md) · [Train numbers and every change](results/new-year-2026-itineraries.txt) · [JR East announcement, pp. 7–8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 ### Free transfers at 神田 and 代々木
 
@@ -118,17 +122,20 @@ With no arguments the solver uses registered movements and six-shapes off. The l
 
 - **Distance coverage.** The independent database yields exactly the same 748 active stations, 779 sections and 605 fare pairs. Of the 779 section distances, 777 match directly and a Saitama Prefecture table confirms both remaining entries. [Distance audit and sources](AUDIT.md)
 - **Train and rule coverage.** Each named turnback must satisfy its own branch, stopping and transfer conditions. Ordinary through trains whose assigned passenger operating km and occupied tariff stations follow an existing path add no search choices. This covers the reported tariff paths for しもうさ号 and むさしの号. A new published passenger section or a stopping pattern that enables a different exceptional transfer could change the maximum. [Section-by-section check and sources](AUDIT.md)
-- **Clock time.** JR's 2026–27 announcement covers six overnight sections. The project ignores dated connections and elapsed travel time by request. [Six overnight sections](sources/jreast/new-year-2026.tsv) · [JR East announcement, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+- **Clock time.** The maximum-distance proof is independent of train times. The dated calculation uses both holiday timetables, including published temporary trains. [New Year calculation](NEW_YEAR_2026.md) [Six overnight sections](sources/jreast/new-year-2026.tsv) · [JR East announcement, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 ## Repository contents and upkeep
 
 | Path | Purpose |
 |---|---|
 | [RULES.md](RULES.md) | All 13 fare-exception topics, general conditions, Tokyo area and branch rules. |
+| [NEW_YEAR_2026.md](NEW_YEAR_2026.md) | New Year passenger timings, sources, transfer and waiting assumptions, and bounds for the six announced overnight services. |
 | [AUDIT.md](AUDIT.md) | Exact sensitivity runs, connecting-service evidence, operating-distance cross-check and 神田 stopping-pattern survey. |
 | [sources/farert](sources/farert/SOURCE.md) · [sources/saitama](sources/saitama/) | Independent distance database provenance and Saitama Prefecture’s operating-km table. |
 | [sources/jreast](sources/jreast/) | Official Japanese browser text extracts with source URLs, current service notice, December overnight services and Tokyo fixed-fare figures. Text extracts omit diagrams. The rulebook links the originals. |
 | [sources/timetables](sources/timetables/urls.tsv) | Cached official JR East December 2026 train-stop pages and their URL index. These establish service patterns. |
+| [New Year timetable cache](sources/timetables/new-year-2026/) · [route spans](data/tokyo-1048-timetable-spans.tsv) | December holiday line tables, source URLs, dated journey-planner checks, and the station occurrences each service can cover. |
+| [Timetable fetcher](src/fetch_new_year.py) · [parser](src/new_year_trains.py) · [timing search](src/time_1048.py) · [tests](tests/test_new_year.py) | Rebuild the dated train list, print all efficient departure–arrival pairs and replay the saved train-by-train connections. |
 | [sources/route-reports](sources/route-reports/index.tsv) | Published route totals, a first-person ride report, and the riders' posts, correspondence screenshots and map used for the Kaiji comparison. |
 | [sources/jrcentral/validity.pdf](sources/jrcentral/validity.pdf) | Official JR Central parallel publication of Articles 154–171. [Original](https://railway.jr-central.co.jp/ticket-rule/cjr-regulation/_pdf/000044987.pdf) |
 | [sources/jrwest/chapter3.pdf](sources/jrwest/chapter3.pdf) | Official JR West publication of the fares and charges chapter. [Original](https://www.jr-odekake.net/ticket/guide/assets/pdf/stipulation/2026/covenant2-03.pdf) |

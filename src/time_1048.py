@@ -1,0 +1,252 @@
+"""Nondominated New Year timings for the fixed 1048.1 operating-km route."""
+
+import argparse
+from bisect import bisect_left
+from collections import defaultdict
+from dataclasses import dataclass
+from itertools import groupby
+
+from new_year_trains import SPANS, WALK, Run, load_runs, overnight_stations
+
+# Change allowances in minutes, assumed for the calculation. Staying aboard a
+# scheduled train within a run needs no change time.
+CHANGE = {
+    2: 3,
+    6: 7,
+    9: 3,
+    11: 5,
+    15: 5,
+    19: 5,
+    21: 3,
+    27: 5,
+    31: 5,
+    45: 4,
+    52: 4,
+    58: 4,
+    62: 4,
+    77: 5,
+    86: 5,
+    169: 4,
+    186: 20,
+    189: 4,
+    192: 4,
+    193: 4,
+    194: 2,
+    202: 5,
+    209: 3,
+    210: 5,
+    214: 4,
+    220: 10,
+    225: 5,
+    236: 4,
+    239: 4,
+    256: 4,
+    260: 5,
+    263: 4,
+    268: 4,
+    273: 2,
+    278: 4,
+    283: 6,
+    301: 4,
+    322: 5,
+    337: 3,
+    351: 3,
+    353: 3,
+}
+
+
+def display(t):
+    return f'{t % 1440 // 60:02d}:{t % 60:02d}' + (f'+{t // 1440}' if t >= 1440 else '')
+
+
+@dataclass(slots=True)
+class Leg:
+    run: Run
+    start: int
+    dep: int
+    end: int
+    arr: int
+    next: "Leg | None" = None
+
+
+def allowed_change(pos, a, b):
+    # At the Shinjuku turn one of the two trains must pass Yoyogi.
+    return pos != 202 or (a in ('658', '628', '102') or b in ('658', '628', '102'))
+
+
+def change_time(pos, a, b):
+    if a == b and pos not in (15, 202):
+        return 1
+    return CHANGE.get(pos, 2)
+
+
+# Spans on the saved route that the published six overnight lines can serve.
+# Each span uses the regular table's train family for transfer restrictions.
+NIGHT = {
+    '630': [(9, 15), (15, 31), (192, 193), (202, 210)],
+    '623': [(9, 15), (15, 23), (58, 62), (192, 193), (210, 214), (225, 226)],
+    '659': [(31, 40), (77, 86), (189, 192), (194, 202)],
+    '658': [(40, 45), (260, 263)],
+    '213': [(86, 93)],
+}
+
+
+def overnight_bound():
+    """Impossible zero-time, every-minute services to bound unpublished timings."""
+    for line, spans in NIGHT.items():
+        for a, b in spans:
+            for t in range(1440, 1801):
+                seq = tuple((pos, t, t) for pos in range(a, b + 1))
+                yield Run(line + '?', 'BOUND', seq)
+                yield Run(line + '?', 'BOUND', seq[::-1])
+
+
+def family_on_edge(run, a, b):
+    if '+' not in run.line:
+        return run.line[:3]
+    for table in run.line.split('+'):
+        if any(lo <= min(a, b) and max(a, b) <= hi for lo, hi in SPANS[table[:3]]):
+            return table[:3]
+    raise ValueError(f'No timetable for {run.number} between {a} and {b}')
+
+
+def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None):
+    """Backward dynamic programming over station occurrences and train calls."""
+    size = len(WALK)
+    by_station = defaultdict(list)
+    night_stations = overnight_stations()
+    for run in runs:
+        for i, (pos, arr, dep) in enumerate(run.calls[:-1]):
+            if (run.calls[i + 1][0] < pos) == reverse and 0 <= dep < 2880:
+                by_station[pos].append((dep, run, i))
+    start, end = (size - 1, 0) if reverse else (0, size - 1)
+    if finish is not None:
+        end = finish
+    low, high = sorted((start, end))
+    order = range(start, end, -1) if reverse else range(start, end)
+    schedules = {}
+
+    def waiting_period(pos, minute):
+        # The gap from the previous night's service to the morning timetable
+        # crosses 03:00. December 30 has no announced overnight service.
+        return int(minute >= 180) + int(minute >= 1620 and WALK[pos] not in night_stations)
+
+    def connection(pos, arrival, incoming):
+        if direct_nippori and (8 < pos < 15 or 15 < pos < 22):
+            return None
+        best = None
+        for outgoing, windows in schedules[pos].items():
+            if not allowed_change(pos, incoming, outgoing):
+                continue
+            margin = 0 if zero_change else change_time(pos, incoming, outgoing)
+            for times, labels in windows:
+                j = bisect_left(times, arrival + margin)
+                if j == len(times):
+                    continue
+                option = labels[j]
+                if waiting_period(pos, option[2].dep) != waiting_period(pos, arrival):
+                    continue
+                if best is None or option[:2] < best[:2]:
+                    best = option
+        return best
+
+    starts = []
+    for pos in reversed(order):
+        groups = defaultdict(dict)
+        for departure, run, i in by_station[pos]:
+            line = family_on_edge(run, pos, run.calls[i + 1][0])
+            best = None
+            previous = pos
+            for target, arrive, _ in run.calls[i + 1 :]:
+                if arrive >= 2880 or not low <= target <= high:
+                    break
+                if target == end:
+                    option = (arrive, 1, None)
+                else:
+                    incoming = family_on_edge(run, previous, target)
+                    previous = target
+                    nxt = connection(target, arrive, incoming)
+                    if nxt is None:
+                        continue
+                    option = (nxt[0], nxt[1] + 1, nxt[2])
+                if best is None or option[:2] < best[:2]:
+                    best = (*option[:2], Leg(run, pos, departure, target, arrive, option[2]))
+            if best is None:
+                continue
+            if pos == start and departure < 1440:
+                starts.append((departure, *best))
+            group = groups[line]
+            if departure not in group or best[:2] < group[departure][:2]:
+                group[departure] = best
+        schedules[pos] = {}
+        for line, group in groups.items():
+            times = sorted(group)
+            # Split the query index at the overnight closure, so that the
+            # best feasible pre-closure departure is also retained.
+            for _, departures in groupby(times, key=lambda t: waiting_period(pos, t)):
+                window = list(departures)
+                labels = [group[t] for t in window]
+                for j in range(len(labels) - 2, -1, -1):
+                    if labels[j + 1][:2] < labels[j][:2]:
+                        labels[j] = labels[j + 1]
+                schedules[pos].setdefault(line, []).append((window, labels))
+    seen = 2880
+    result = []
+    for departure, arrival, legs, itinerary in sorted(starts, key=lambda r: (-r[0], r[1], r[2])):
+        if arrival < seen:
+            result.append((departure, arrival, itinerary))
+            seen = arrival
+    return result[::-1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--details', action='store_true')
+    parser.add_argument('--zero-change', action='store_true', help='ignore walking time at interchanges')
+    parser.add_argument(
+        '--bound-overnight',
+        action='store_true',
+        help='optimistic bound for unpublished trains; output is not a passenger itinerary',
+    )
+    parser.add_argument(
+        '--direct-nippori',
+        action='store_true',
+        help='stay aboard between Mikawashima and Tokyo and between Tokyo and Nishi-Nippori',
+    )
+    parser.add_argument(
+        '--keiyo-arrival',
+        action='store_true',
+        help='audit the forward prefix through the second Tokyo arrival',
+    )
+    args = parser.parse_args()
+    runs = load_runs()
+    if args.bound_overnight:
+        print('Optimistic bound with hypothetical instantaneous night service')
+        runs.extend(overnight_bound())
+    for reverse in (False,) if args.keiyo_arrival else (False, True):
+        start, end = (WALK[-1], WALK[0]) if reverse else (WALK[0], WALK[-1])
+        print(start, '→', '東京 (京葉線)' if args.keiyo_arrival else end)
+        for dep, arr, leg in frontier(
+            runs,
+            reverse,
+            args.zero_change,
+            args.direct_nippori,
+            finish=186 if args.keiyo_arrival else None,
+        ):
+            print(display(dep), display(arr))
+            if args.details:
+                while leg is not None:
+                    print(
+                        ' ',
+                        leg.run.line,
+                        leg.run.number,
+                        WALK[leg.start],
+                        display(leg.dep),
+                        WALK[leg.end],
+                        display(leg.arr),
+                    )
+                    leg = leg.next
+
+
+if __name__ == '__main__':
+    main()
