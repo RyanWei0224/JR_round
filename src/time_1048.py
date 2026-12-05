@@ -1,12 +1,13 @@
 """Nondominated New Year timings for the fixed 1048.1 operating-km route."""
 
 import argparse
+import csv
 from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
 from itertools import groupby
 
-from new_year_trains import SPANS, WALK, Run, load_runs, overnight_stations
+from new_year_trains import ROOT, SERVICE_NAMES, SPANS, WALK, Run, load_runs, overnight_stations
 
 # Change allowances in minutes, assumed for the calculation. Staying aboard a
 # scheduled train within a run needs no change time.
@@ -74,10 +75,36 @@ def allowed_change(pos, a, b):
     return pos != 202 or (a in ('658', '628', '102') or b in ('658', '628', '102'))
 
 
-def change_time(pos, a, b):
-    if a == b and pos not in (15, 202):
-        return 1
-    return CHANGE.get(pos, 2)
+PROFILE_DEFAULT = {'tight': 1, 'relaxed': 3}
+with (ROOT / 'data/tokyo-1048-transfer-times.tsv').open() as file:
+    TRANSFERS = list(csv.DictReader(file, delimiter='\t'))
+
+
+def transfer_times(profile):
+    times = {}
+    for row in TRANSFERS:
+        for pos in map(int, row['positions'].split(',')):
+            if WALK[pos] != row['station']:
+                raise ValueError(f'Transfer row does not match the station at {pos}')
+            at = times.setdefault(pos, {})
+            for a in row['first_families'].split(','):
+                for b in row['second_families'].split(','):
+                    at[a, b] = at[b, a] = int(row[profile])
+    return times
+
+
+WALK_TIMES = {name: transfer_times(name) for name in PROFILE_DEFAULT}
+
+
+def change_time(pos, a, b, profile='legacy'):
+    if profile == 'legacy':
+        if a == b and pos not in (15, 202):
+            return 1
+        return CHANGE.get(pos, 2)
+    at = WALK_TIMES[profile].get(pos)
+    if at:
+        return at.get((a, b), at.get(('*', '*'), PROFILE_DEFAULT[profile]))
+    return PROFILE_DEFAULT[profile]
 
 
 # Spans on the saved route that the published six overnight lines can serve.
@@ -110,7 +137,8 @@ def family_on_edge(run, a, b):
     raise ValueError(f'No timetable for {run.number} between {a} and {b}')
 
 
-def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None, *, all_departures=False):
+def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None, *,
+             all_departures=False, profile='legacy'):
     """Backward dynamic programming over station occurrences and train calls."""
     size = len(WALK)
     by_station = defaultdict(list)
@@ -138,7 +166,7 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
         for outgoing, windows in schedules[pos].items():
             if not allowed_change(pos, incoming, outgoing):
                 continue
-            margin = 0 if zero_change else change_time(pos, incoming, outgoing)
+            margin = 0 if zero_change else change_time(pos, incoming, outgoing, profile)
             for times, labels in windows:
                 j = bisect_left(times, arrival + margin)
                 if j == len(times):
@@ -203,9 +231,46 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
     return result[::-1]
 
 
+def print_itineraries(runs, args, profile):
+    if args.zero_change:
+        print('\nZERO CHANGE — all transfer allowances set to 0 min')
+    elif profile in PROFILE_DEFAULT:
+        print(f'\n{profile.upper()} — default {PROFILE_DEFAULT[profile]} min per change of train')
+    if args.details and profile in PROFILE_DEFAULT and not args.zero_change:
+        print('Minimum minutes for each exception, both directions')
+        for row in TRANSFERS:
+            print(f"  {row['station']}   {row['change']}   {row[profile]} min")
+    for reverse in (False,) if args.keiyo_arrival else (False, True):
+        start, end = (WALK[-1], WALK[0]) if reverse else (WALK[0], WALK[-1])
+        print(start, '→', '東京 (京葉線)' if args.keiyo_arrival else end)
+        for dep, arr, leg in frontier(runs, reverse, args.zero_change, args.direct_nippori,
+                                      finish=186 if args.keiyo_arrival else None, profile=profile):
+            print(display(dep), display(arr))
+            if args.details:
+                while leg:
+                    columns = [leg.run.line, leg.run.number, WALK[leg.start], display(leg.dep),
+                               WALK[leg.end], display(leg.arr)]
+                    if profile != 'legacy':
+                        service = ' → '.join(SERVICE_NAMES[table[:3]] for table in leg.run.line.split('+'))
+                        columns.append('· ' + service)
+                    print(' ', *columns)
+                    nxt = leg.next
+                    if nxt and profile != 'legacy':
+                        pos = nxt.start
+                        step = -1 if reverse else 1
+                        a = family_on_edge(leg.run, pos - step, pos)
+                        b = family_on_edge(nxt.run, pos, pos + step)
+                        walk = 0 if args.zero_change else change_time(pos, a, b, profile)
+                        overnight = ' overnight wait' if leg.arr < 1620 <= nxt.dep else ''
+                        print(f'    {WALK[pos]}{overnight} · {nxt.dep - leg.arr} min available / {walk} min required')
+                    leg = nxt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details', action='store_true')
+    parser.add_argument('--profile', choices=['both', *PROFILE_DEFAULT, 'legacy'], default='both',
+                        help='transfer-time settings (default: both tight and relaxed)')
     parser.add_argument('--zero-change', action='store_true', help='ignore walking time at interchanges')
     parser.add_argument(
         '--bound-overnight',
@@ -227,29 +292,17 @@ def main():
     if args.bound_overnight:
         print('Optimistic bound with hypothetical instantaneous night service')
         runs.extend(overnight_bound())
-    for reverse in (False,) if args.keiyo_arrival else (False, True):
-        start, end = (WALK[-1], WALK[0]) if reverse else (WALK[0], WALK[-1])
-        print(start, '→', '東京 (京葉線)' if args.keiyo_arrival else end)
-        for dep, arr, leg in frontier(
-            runs,
-            reverse,
-            args.zero_change,
-            args.direct_nippori,
-            finish=186 if args.keiyo_arrival else None,
-        ):
-            print(display(dep), display(arr))
-            if args.details:
-                while leg is not None:
-                    print(
-                        ' ',
-                        leg.run.line,
-                        leg.run.number,
-                        WALK[leg.start],
-                        display(leg.dep),
-                        WALK[leg.end],
-                        display(leg.arr),
-                    )
-                    leg = leg.next
+    if args.details and args.profile != 'legacy':
+        print('1,048.1 km · 31 December 2026 → 1 January 2027 · Japan Standard Time')
+        print('5 December timetable snapshot. +1 means 1 January. Ordinary cars, no supplement.')
+        print('Each ride shows JR timetable ID, train number, boarding and alighting station and time, and service.')
+        print('A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.')
+        print('9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.')
+        print('The overnight wait must be on a section with announced all-night service.')
+        print('Detailed times of additional overnight services are due from 7 December.')
+    profiles = list(PROFILE_DEFAULT) if args.profile == 'both' else [args.profile]
+    for profile in profiles[:1] if args.zero_change else profiles:
+        print_itineraries(runs, args, profile)
 
 
 if __name__ == '__main__':

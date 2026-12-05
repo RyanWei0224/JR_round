@@ -20,10 +20,12 @@ WALK = [
     for s in json.loads((ROOT / 'results/tokyo-registered.json').read_text())['operating']
 ]
 SPANS = {}
+SERVICE_NAMES = {}
 for row in (ROOT / 'data/tokyo-1048-timetable-spans.tsv').read_text().splitlines():
     if row and not row.startswith('#'):
-        line, intervals, _ = row.split('\t')
+        line, intervals, service = row.split('\t')
         SPANS[line] = [tuple(map(int, s.split('-'))) for s in intervals.split()]
+        SERVICE_NAMES[line] = service
 
 BASE_DATE = date(2026, 12, 31).toordinal()
 FREE = re.compile(r'^(普通|快速|中央特快|青梅特快|特別快速)( |$)')

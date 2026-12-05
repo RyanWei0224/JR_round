@@ -1,4 +1,5 @@
 import csv
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -16,7 +17,7 @@ from new_year_trains import (
     operates,
     overnight_stations,
 )
-from time_1048 import allowed_change, change_time, family_on_edge, frontier
+from time_1048 import PROFILE_DEFAULT, allowed_change, change_time, family_on_edge, frontier
 
 
 def minute(text):
@@ -45,6 +46,10 @@ class NewYearTimetable(unittest.TestCase):
         self.assertTrue(allowed_change(202, '628', '659'))
 
     def test_saved_connections(self):
+        self.replay_connections('new-year-2026-itineraries.txt', 'legacy')
+        self.replay_connections('new-year-2026-transfer-profiles.txt', 'tight')
+
+    def replay_connections(self, name, profile):
         known = {}
         for run in self.runs:
             known.setdefault((run.line, run.number), []).append(run)
@@ -54,10 +59,13 @@ class NewYearTimetable(unittest.TestCase):
                 (e['from'], e['to'], minute(e['dep']), minute(e['planner_arrival']))
                 for e in csv.DictReader(file, delimiter='\t')
             }
-        name = 'new-year-2026-itineraries.txt'
         last_start = last_dep = first = None
         start = target = position = announced_arrival = previous_arr = incoming = None
         for row in (ROOT / 'results' / name).read_text().splitlines() + ['END']:
+            if row.startswith(('TIGHT —', 'RELAXED —')):
+                profile = row.split()[0].lower()
+            if not re.match(r'^(END$|馬橋 →|北小金 →|\d\d:\d\d |  \d{3}[ud]2[ +])', row):
+                continue
             if not row.startswith(' '):
                 if previous_arr is not None:
                     self.assertEqual((position, previous_arr), (target, announced_arrival))
@@ -71,7 +79,7 @@ class NewYearTimetable(unittest.TestCase):
                     first, announced_arrival = map(minute, row.split())
                     position = start
                 continue
-            table, num, origin, departure, dest, arrival = row.split()
+            table, num, origin, departure, dest, arrival = row.split()[:6]
             dep, arr = minute(departure), minute(arrival)
             self.assertEqual(WALK[position], origin)
             choices = []
@@ -90,7 +98,7 @@ class NewYearTimetable(unittest.TestCase):
                 self.assertEqual(dep, first)
             else:
                 self.assertTrue(allowed_change(position, incoming, outgoing))
-                self.assertGreaterEqual(dep - previous_arr, change_time(position, incoming, outgoing))
+                self.assertGreaterEqual(dep - previous_arr, change_time(position, incoming, outgoing, profile))
                 if previous_arr < minute('03:00+1') <= dep:
                     self.assertIn(origin, overnight_stations())
             incoming = family_on_edge(run, run.calls[j - 1][0], run.calls[j][0])
@@ -106,6 +114,25 @@ class NewYearTimetable(unittest.TestCase):
         ]
         pairs = [(d, a) for rev in (False, True) for d, a, _ in frontier(self.runs, reverse=rev)]
         self.assertEqual(pairs, saved)
+
+    def test_transfer_profiles_and_saved_timings(self):
+        text = (ROOT / 'results/new-year-2026-transfer-profiles.txt').read_text()
+        for profile, default in PROFILE_DEFAULT.items():
+            with self.subTest(profile=profile):
+                self.assertEqual(change_time(273, '706', '706', profile), default)
+                self.assertEqual(change_time(186, '222', '222', profile), default)
+                self.assertEqual(change_time(186, '222', '624', profile), 7 if profile == 'tight' else 13)
+                self.assertEqual(change_time(15, '630', '630', profile), 2 if profile == 'tight' else 4)
+                self.assertEqual(change_time(283, '238', '628', profile), 3 if profile == 'tight' else 6)
+                section = text.split(profile.upper() + ' —')[1].split('RELAXED —')[0]
+                saved = [tuple(map(minute, line.split())) for line in section.splitlines()
+                         if re.match(r'^\d\d:\d\d ', line)]
+                independently_found = []
+                for reverse in (False, True):
+                    end = 0 if reverse else len(WALK) - 1
+                    arrivals = forward_arrivals(self.runs, reverse, [end], profile=profile)[end]
+                    independently_found.extend(efficient(arrivals))
+                self.assertEqual(independently_found, saved)
 
     def test_overnight_wait_requires_a_station_on_a_published_section(self):
         night = overnight_stations()

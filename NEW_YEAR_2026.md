@@ -4,6 +4,47 @@ Timetable snapshot checked on 5 December 2026. Each row is an actual first-train
 
 ## Departure and arrival times
 
+The tight schedule allows **1 minute** for an ordinary change of train. The relaxed schedule allows **3 minutes**, including changes between two different trains on the same line. Staying on a through train takes no transfer allowance. Both schedules require any overnight wait to be at a station on one of the six announced sections. The file gives one complete set of trains for each efficient timing, including the time available and the minimum required at every change. [Train-by-train itineraries for both schedules](results/new-year-2026-transfer-profiles.txt) · [JR East overnight sections, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+
+| Setting | Direction | Dec 31 departure | Jan 1 arrival | Overnight station and wait |
+|---|---|---:|---:|---|
+| Tight | 馬橋 → 北小金 | 06:34 | 13:08 | 立川 00:33–03:59 |
+| Tight | 馬橋 → 北小金 | 08:26 | 17:51 | 品川 00:13–04:35 |
+| Tight | 馬橋 → 北小金 | 10:53 | 18:21 | 東京 00:38–05:04 |
+| Tight | 北小金 → 馬橋 | 09:43 | 19:45 | 東京 23:32 (Dec 31)–04:55 |
+| Tight | 北小金 → 馬橋 | 11:48 | 20:36 | 品川 00:25–04:43 |
+| Tight | 北小金 → 馬橋 | 12:48 | 21:46 | 横浜 00:19–05:22 |
+| Tight | 北小金 → 馬橋 | 15:29 | 22:53 | 八王子 00:11–04:53 |
+| Relaxed | 馬橋 → 北小金 | 05:08 | 13:28 | 立川 00:33–03:59 |
+| Relaxed | 馬橋 → 北小金 | 06:16 | 16:41 | 大船 00:33–05:10 |
+| Relaxed | 馬橋 → 北小金 | 10:24 | 19:29 | 東京 00:38–05:04 |
+| Relaxed | 北小金 → 馬橋 | 09:43 | 20:06 | 東京 23:32 (Dec 31)–04:55 |
+| Relaxed | 北小金 → 馬橋 | 11:48 | 21:55 | 川崎 00:21–05:34 |
+
+The forward and backward searches agree on the earliest arrival for every feasible first departure in both directions under each setting. Each saved final leg also agrees with a dated January 1 journey-planner result. Both 立川 itineraries use the all-unreserved 03:59 sunrise rapid 9545M to 拝島. [Forward search](src/audit_new_year.py) · [Endpoint checks](sources/timetables/new-year-2026/endpoint-checks.tsv) · [JR East winter notice, p. 7](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=7)
+
+JR says the detailed overnight timetable will appear in its journey search from December 7. An optimistic calculation allows instantaneous rides every minute on the relevant night-service sections from midnight through 06:00. All seven tight timings survive even that test. Two relaxed results could improve once the actual trains are available. For the **10:24 from 馬橋**, the optimistic earliest finish is **18:21** versus the scheduled **19:29**. For the **11:48 from 北小金**, it is **20:56** versus the scheduled **21:55**. These bounds have no passenger itineraries in the December 5 snapshot. Intermediate efficient departure–arrival pairs are also possible within those bounds. [JR East release, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8) · [Overnight bound calculation](src/time_1048.py)
+
+### Walking assumptions for the two schedules
+
+The longer allowances below apply in both directions, only between the specified services. They are planning choices. In particular, 7 minutes for the 京葉線 walk and 3 minutes at 大宮 are deliberately tight. Jorudan gives 13 minutes for 京葉線 ↔ 総武快速線 and the 大宮 walking guides give roughly 5–6 minutes. At 武蔵小杉 a timed walk between 南武線 and 横須賀線 took 6–7 minutes. [京葉線 walk](https://mb.jorudan.co.jp/os/noritxt/tokyo/keiyo_line-yokosuka_line.html) · [大宮 walk](https://wadattsu261.com/content/omiya-saikyo-kawagoe-utsunomiya-takasakiline-transfer-information/) · [武蔵小杉 walk](https://musashikosugi-sundemita.com/jr-station-transfer/)
+
+| Tight / relaxed minutes | Stations and transfers |
+|---|---|
+| 7 / 13 | 東京, 京葉線 ↔ 総武快速線 |
+| 6 / 8 | 武蔵小杉, 南武線 ↔ 横須賀線・湘南新宿ライン |
+| 4 / 6 | 小山, 両毛線 ↔ 水戸線 |
+| 3 / 6 | 大宮, 川越線 ↔ 高崎線 |
+| 3 / 5 | 千葉, 総武各停 ↔ 総武本線・総武快速・成田線. 新宿, 埼京・湘南新宿 ↔ 山手・中央総武各停 |
+| 3 / 4 | 北千住, 常磐各停 ↔ 常磐快速 |
+| 2 / 4 | 東京's surface turnback, 新宿's 中央快速 transfers, and the listed platform changes at 松戸, 上野, 池袋, 武蔵浦和, 赤羽, 西船橋, 大網, 蘇我, 錦糸町, 品川, 川崎 and 茅ケ崎 |
+
+The table of exceptions specifies each pair of lines and each visit to the station. In particular, the two visits to 東京 have different walks. The photographed 新宿 guides give about 2 minutes from 中央快速 and 3 minutes between the 埼京 and 山手・中央総武 platforms. The other allowances reflect census walking times, firsthand guides or station layouts. A station map locates the platforms but does not establish a walking time for a particular train. [Exact exceptions](data/tokyo-1048-transfer-times.tsv) · [新宿, 中央快速](https://wadattsu261.com/content/shinjuku-jrchuo-ome-yamanote-chuoslowline-transfer-information/) · [新宿, 埼京線](https://wadattsu261.com/content/shinjuku-jrsaikyo-shonanshinjukuline-yamanote-chuoslowline-transfer-information/) · [MLIT platform tables](https://www.mlit.go.jp/common/001179750.pdf#page=199) · [Cached sources and URLs](sources/timetables/new-year-2026/additional-sources.tsv)
+
+## Earlier calculation with station-wide estimates
+
+The six timings and sensitivity examples below use the earlier `--profile legacy` settings. The current travel choices are in the two-schedule table above.
+
 An overnight wait must be at a station served on one of the six sections in JR East’s announcement. Each row names the station used by the saved itinerary and the section that qualifies it. Times from 00:00 onward in the wait column fall on January 1. [JR East winter notice, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 | Direction | December 31 departure | January 1 arrival | Overnight wait | Announced service at the station |
@@ -65,12 +106,15 @@ The search works backwards along the fixed route. For each boardable train it tr
 
 ```sh
 .venv/bin/python -B src/time_1048.py
-.venv/bin/python -B src/time_1048.py --details
+.venv/bin/python -B src/time_1048.py --details > results/new-year-2026-transfer-profiles.txt
+.venv/bin/python -B src/audit_new_year.py --profile tight
+.venv/bin/python -B src/audit_new_year.py --profile relaxed
+.venv/bin/python -B src/time_1048.py --bound-overnight
+.venv/bin/python -B src/time_1048.py --profile legacy --details
 .venv/bin/python -B src/audit_new_year.py
 .venv/bin/python -B src/audit_new_year.py --zero-change
 .venv/bin/python -B src/audit_new_year.py --departure 05:58
-.venv/bin/python -B src/time_1048.py --bound-overnight
-.venv/bin/python -B src/time_1048.py --bound-overnight --keiyo-arrival
+.venv/bin/python -B src/time_1048.py --profile legacy --bound-overnight --keiyo-arrival
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 

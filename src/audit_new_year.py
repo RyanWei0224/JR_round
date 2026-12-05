@@ -8,10 +8,10 @@ from itertools import accumulate
 from operator import or_
 
 from new_year_trains import WALK, load_runs, overnight_stations
-from time_1048 import allowed_change, change_time, display, family_on_edge, frontier
+from time_1048 import PROFILE_DEFAULT, allowed_change, change_time, display, family_on_edge, frontier
 
 
-def forward_arrivals(runs, reverse, checkpoints, zero_change=False):
+def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='legacy'):
     """For each requested station, return each first departure's earliest arrival."""
     origin = len(WALK) - 1 if reverse else 0
     stations = range(len(WALK) - 1, -1, -1) if reverse else range(len(WALK))
@@ -63,7 +63,7 @@ def forward_arrivals(runs, reverse, checkpoints, zero_change=False):
                 mask |= starts.get(dep, 0)
             for incoming, times, masks in windows[period(dep)]:
                 if allowed_change(pos, incoming, outgoing):
-                    walk = 0 if zero_change else change_time(pos, incoming, outgoing)
+                    walk = 0 if zero_change else change_time(pos, incoming, outgoing, profile)
                     j = bisect_right(times, dep - walk)
                     if j:
                         mask |= masks[j - 1]
@@ -83,6 +83,7 @@ def efficient(starts):
 
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--profile', choices=[*PROFILE_DEFAULT, 'legacy'], default='legacy')
     parser.add_argument('--zero-change', action='store_true', help='also admit instantaneous transfers')
     parser.add_argument('--departure', type=time.fromisoformat, metavar='HH:MM',
                         help='show the arrival for this exact first departure, including a dominated one')
@@ -93,9 +94,10 @@ def main():
         checkpoints = [end]
         if reverse:
             checkpoints = [WALK.index(s) for s in ('木更津', '安房鴨川', '成田')] + [end]
-        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change)
+        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change, profile=args.profile)
         for pos in checkpoints:
-            backward = frontier(runs, reverse, zero_change=args.zero_change, finish=pos, all_departures=True)
+            backward = frontier(runs, reverse, zero_change=args.zero_change, finish=pos,
+                                all_departures=True, profile=args.profile)
             if at[pos] != {d: a for d, a, _ in backward}:
                 raise RuntimeError(f'{WALK[pos]}: forward and backward arrivals differ')
             pairs = efficient(at[pos])
