@@ -19,10 +19,14 @@ def verify(result, graph):
     fares = {frozenset((a, b)): distance for a, b, distance in pairs}
     path = result['canonical']
     require(len(path) >= 2, 'empty route')
-    distinct_part = path[:-1] if profile == 'terminal' else path
+    allow_six_shape = result.get('allow_six_shape', profile == 'terminal')
+    require(type(allow_six_shape) is bool and (profile != 'terminal' or allow_six_shape),
+            'invalid six-shape setting')
+    distinct_part = path[:-1] if allow_six_shape else path
     require(len(distinct_part) == len(set(distinct_part)), 'repeated canonical station')
     if profile == 'terminal':
         require(path[-1] in path[1:-1], 'destination was not visited earlier')
+    if allow_six_shape:
         sections = [frozenset(pair) for pair in pairwise(path)]
         require(len(sections) == len(set(sections)), 'repeated canonical section')
     endpoints = {path[0], path[-1]}
@@ -48,6 +52,8 @@ def verify(result, graph):
             key = 'rail', tuple(path[i:i+2])
         require(key in catalog, f'missing permitted movement at offset {i}')
         move = catalog[key]
+        if profile != 'relaxed' and len(actual) > 1:
+            require(actual[-2] != move.ridden[1], 'extra reversal between two movements')
         next_index = i + len(move.logical) - 1
         require(tuple(path[i:next_index+1]) == move.logical, 'logical legs do not match')
         require(move.endpoint == '-' or set(move.endpoint.split('+')) <= endpoints,

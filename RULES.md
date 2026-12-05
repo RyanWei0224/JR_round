@@ -1,6 +1,6 @@
 # 大回り乗車 under JR's metropolitan-area rules
 
-Reviewed 5 December 2026. The working ticket is one adult, undiscounted ordinary JR paper ticket between **distinct stations**. The Tokyo objective is maximum published operating distance along the ridden sections, at the lowest total price for that ticket and the trains used. Count both traversals of an authorized turnback. 営業キロ (operating km), 運賃計算キロ (fare-calculation km) and measured track length are distinct quantities. The first calculation omits clock times at the user's request.
+Reviewed 5 December 2026. The working ticket is one adult, undiscounted ordinary JR paper ticket between **distinct stations**. The Tokyo objective is maximum published operating distance along the ridden sections, at the lowest total price for that ticket and the trains used. Count both traversals of an authorized turnback. 営業キロ (operating km), 運賃計算キロ (fare-calculation km) and measured track length are distinct quantities. The first calculation omits clock times at the user's request. [JR East's operating-distance definition](https://www.jreast.co.jp/ryokaku/02_hen/01_syo/01_setsu/02.html) · [Cached rule summary](sources/jreast/operating-distances.txt)
 
 ## Eligibility, fares and validity
 
@@ -50,6 +50,12 @@ Article 156's full line-by-line definition is in the [cached text](sources/jreas
 | 8 | Musashi-Shiraishi or Hamakawasaki on the Odasakae/Shōwa side ↔ Ōkawa | Musashi-Shiraishi–Anzen. |
 
 **Combining permissions.** Article 160-2(1) can cover a Nippori–Tokyo turnback even when both trains call at Nippori. Article 160-4(2) requires a train that skips the relevant junction. In the documented 1,049.6 km ride a passenger used both permissions on one trip, changing at Tokyo from Kaiji 2 to the Yamanote Line for the Kanda turnback. Kaiji entails a separate limited-express charge. Passing a ticketed destination and returning to it at the end of a circuit raises a different question under Articles 26, 68 and 157. Published passenger correspondence gives different answers for different examples. [Firsthand itinerary](https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain) · [JR East branch rules](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Source records](sources/route-reports/index.tsv)
+
+## Search policies for turnbacks and circuits
+
+- **Six-shape off (default).** Each station on the underlying route can occur once. Distances for an independently authorized transfer include its outward and return legs. For example, passing 日暮里 twice during a prescribed transfer at 東京 does not count as a six-shaped ticket route.
+- **Six-shape allowed.** The ordinary routes above are eligible. A route may also pass its ticketed destination once and end on its second visit there, arriving on a different section. No other underlying station or section can repeat. 本千葉 → 蘇我 around the Bōsō circuit illustrates the distinction. The option expresses a policy choice for the search. The published passenger replies concern other tickets. [JR East circuit examples](https://www.jreast.co.jp/kippu/08.html) · [Passenger correspondence](sources/route-reports/index.tsv)
+- **鶴見–横浜.** Article 160-2(7) gives specified passengers a way to change at 横浜 when a train passes their junction. For example, one can come from the 武蔵中原 side via 武蔵小杉 and ride past 鶴見 to 横浜, then head back to 鶴見 and take the 鶴見線 towards 国道. In the hypothetical 馬橋 → 北小金 itinerary the rider instead reverses at 鶴見 and immediately heads to 横浜 again. Article 68(4)(2) ordinarily cuts a fare calculation at a reversal. We found a permission for the first reversal in the qualifying transfer example and none for the second in the proposed itinerary. The distance search excludes this extra reversal from its headline results. [JR East diagrams](https://www.jreast.co.jp/kippu/1106.html) · [Article 160-2(7)](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Article 68(4)](https://www.jreast.co.jp/ryokaku/02_hen/03_syo/01_setsu/02.html)
 
 ## What a maximum claim requires
 

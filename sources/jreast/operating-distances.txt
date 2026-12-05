@@ -1,0 +1,5 @@
+https://www.jreast.co.jp/ryokaku/02_hen/01_syo/01_setsu/02.html
+Reviewed 2026-12-05. Factual extract of JR East's Passenger Regulations.
+
+Article 14 uses operating kilometres where JR defines conditions of passenger carriage in kilometres, subject to special provisions. Paragraph 2 uses the station-to-station kilometres for the section the passenger rides.
+Article 14-2 defines converted fare-calculation distance for travel combining main and local lines. The Tokyo project uses operating km for its objective.

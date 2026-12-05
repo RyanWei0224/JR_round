@@ -76,15 +76,33 @@ def build_moves(graph, profile):
     return [m for move in moves for m in (move, move.reverse())]
 
 
-def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=False):
+def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=False,
+             allow_six_shape=False, require_turnback_permission=True):
+    # The optional case is a union of two disjoint classes. In particular a
+    # winning simple path can be longer than every circuit-closing path.
+    shapes = (False, True) if allow_six_shape and not terminal_closure else (terminal_closure,)
+    pairs = tuple(pairs)
+    moves = tuple(moves)
+    results = []
+    for closed in shapes:
+        result = _optimize_shape(graph, pairs, moves, workers, exclusive, closed,
+                                 require_turnback_permission)
+        if result is not None:
+            results.append(result)
+    if not results:
+        raise RuntimeError('No feasible route in the selected model')
+    return max(results, key=lambda result: result[1])
+
+
+def _optimize_shape(graph, pairs, moves, workers, exclusive, terminal_closure,
+                    require_turnback_permission):
     from ortools.sat.python import cp_model
 
     model = cp_model.CpModel()
     index = {s: i for i, s in enumerate(sorted(graph))}
     idle = {s: model.new_bool_var('') for s in graph}
     arcs = [(index[s], index[s], skip) for s, skip in idle.items()]
-    # In the terminal sensitivity model the final arrival has its own vertex.
-    # Its corresponding real station must have been used once already.
+    # For a six-shaped route, a second vertex represents the final arrival.
     finish_vertex = len(index)
     tickets = []
     endpoint_tickets = defaultdict(list)
@@ -102,12 +120,17 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
             endpoint_tickets[start].append(ticket)
             destination_tickets[end].append(ticket)
             arcs.append((finish_vertex if terminal_closure else index[end], index[start], ticket))
+    if not tickets:
+        return None
     model.add_exactly_one(t for t, _, _ in tickets)
 
     used_moves = []
     interiors = defaultdict(list)
+    off_route = defaultdict(list)
     sections = defaultdict(list)
     final_arrivals = defaultdict(list)
+    arrivals = defaultdict(list)
+    departures = defaultdict(list)
     objective = []
     for move in moves:
         start, end = move.logical[0], move.logical[-1]
@@ -128,7 +151,17 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
             if move.endpoint != '-':
                 for station in move.endpoint.split('+'):
                     model.add(used <= sum(endpoint_tickets[station]))
+            if require_turnback_permission:
+                # An ordinary join cannot add an immediate reversal which
+                # neither component movement authorizes. A second arrival at
+                # the ticket destination has no onward movement.
+                if target != finish_vertex:
+                    arrivals[end, move.ridden[-2]].append(used)
+                departures[start, move.ridden[1]].append(used)
             if terminal_closure:
+                if exclusive:
+                    for station in set(move.ridden) - set(move.logical):
+                        off_route[station].append(used)
                 for a, b in pairwise(move.logical):
                     sections[frozenset((a, b))].append(used)
                 if target == finish_vertex:
@@ -138,11 +171,16 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     for station, uses in interiors.items():
         model.add(sum(uses) <= idle[station])
 
+    if require_turnback_permission:
+        for side in arrivals.keys() & departures.keys():
+            model.add(sum(arrivals[side]) + sum(departures[side]) <= 1)
     if terminal_closure:
         for station, choices in destination_tickets.items():
             chosen_end = sum(choices)
             model.add(sum(final_arrivals[station]) == chosen_end)
             model.add(chosen_end <= 1 - idle[station] + sum(interiors[station]))
+            if station in off_route:
+                model.add(chosen_end + sum(off_route[station]) <= 1)
         for uses in sections.values():
             model.add_at_most_one(uses)
     model.add_circuit(arcs)
@@ -151,6 +189,8 @@ def optimize(graph, pairs, moves, workers=4, exclusive=False, terminal_closure=F
     solver = cp_model.CpSolver()
     solver.parameters.num_workers = workers
     status = solver.solve(model)
+    if status == cp_model.INFEASIBLE:
+        return None
     if status != cp_model.OPTIMAL:
         raise RuntimeError(f'No proven optimum: {solver.status_name(status)}')
     end, start = next((end, start) for t, end, start in tickets if solver.value(t))

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
-from search import PROFILES, Move, optimize
+from search import Move, optimize
 from tokyo import ROOT, fare_pairs, length, load_network
 from verify import verify
 
@@ -80,12 +80,43 @@ class Routes(unittest.TestCase):
                                        workers=1, terminal_closure=True)
         self.assertEqual([move.logical for move in route], [through, ('C', 'D'), ('D', 'B')])
         self.assertEqual((score, upper), (10, 10))
+        self.assertEqual(optimize(graph, [('A', 'B', 1)], moves, 1, allow_six_shape=True)[1:], (10, 10))
+
+    def test_optional_six_shape_can_choose_an_open_path(self):
+        graph = {'A': {'B': 1, 'C': 4}, 'B': {'A': 1, 'C': 5}, 'C': {'A': 4, 'B': 5}}
+        moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
+        for allow in (False, True):
+            route, score, bound = optimize(graph, [('A', 'B', 1)], moves, 1, allow_six_shape=allow)
+            self.assertEqual(len(route), 2)
+            self.assertEqual((score, bound), (9, 9))
+
+        # Both classes feasible. The most valuable path ends away from the circuit.
+        graph['C']['D'] = 1
+        graph['D'] = {'C': 1, 'B': 1}
+        graph['B']['D'] = 1
+        graph['B']['E'] = 20
+        graph['E'] = {'B': 20}
+        moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
+        pairs = [('A', 'B', 1), ('A', 'E', 1)]
+        self.assertEqual(optimize(graph, pairs, moves, 1, terminal_closure=True)[1], 8)
+        self.assertEqual(optimize(graph, pairs, moves, 1, allow_six_shape=True)[1], 29)
+
+    def test_turnbacks_at_movement_boundaries(self):
+        graph = {'A': {'B': 1}, 'B': {'A': 1, 'C': 2}, 'C': {'B': 2, 'D': 1}, 'D': {'C': 1}}
+        moves = [Move('rail', (u, v), (u, v)) for u in graph for v in graph[u]]
+        moves.append(Move('excursion', ('A', 'B'), ('A', 'B', 'C', 'B')))
+        pairs = [('A', 'D', 1)]
+        self.assertEqual(optimize(graph, pairs, moves, 1, require_turnback_permission=False)[1], 8)
+        self.assertEqual(optimize(graph, pairs, moves, 1)[1], 4)
 
     def test_every_saved_witness(self):
         graph = load_network()
-        for profile in PROFILES:
-            data = json.loads((ROOT / f'results/tokyo-{profile}.json').read_text())
+        for witness in (ROOT / 'results').glob('tokyo-*.json'):
+            data = json.loads(witness.read_text())
             self.assertEqual(verify(data,graph),data['objective'])
+            if data.get('allow_six_shape') and data['canonical'][-1] in data['canonical'][1:-1]:
+                with self.assertRaises(ValueError):
+                    verify(dict(data, allow_six_shape=False), graph)
             data['objective'] += 1
             with self.assertRaises(ValueError):
                 verify(data,graph)
