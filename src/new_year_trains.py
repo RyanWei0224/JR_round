@@ -3,6 +3,7 @@
 import gzip
 import json
 import re
+from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
@@ -36,6 +37,9 @@ NIGHT_SECTIONS = (
     ('222u2', '逗子', '横浜'),
     ('213d2', '千葉', '成田'),
 )
+
+# Approach station timetables distinguish circular workings and 大崎 terminators.
+YAMANOTE_APPROACH = {'630u2': ('渋谷', '0808061'), '630d2': ('品川', '0788051')}
 
 
 @lru_cache(None)
@@ -232,6 +236,43 @@ def read_table(path, joins):
     return runs
 
 
+def osaki_continuations(runs):
+    """Follow trains across the two ends of JR's 大崎-to-大崎 paper grid."""
+    osaki = WALK.index('大崎')
+    for line, (station, page) in YAMANOTE_APPROACH.items():
+        path = CACHE / 'stations' / f'{page}.html.gz'
+        doc = html.fromstring(gzip.decompress(path.read_bytes()).decode())
+        destinations = {}
+        for row in doc.xpath('//tr[starts-with(@id, "time_")]'):
+            hour = int(row.get('id')[5:])
+            for cell in row.xpath('.//div[@data-dest]'):
+                minute = int(cell.xpath('string(.//span[@class="minute"])'))
+                destinations[hour * 60 + minute] = cell.get('data-dest')
+        relevant = [r for r in runs if r.line == line]
+        outbound = sorted((r for r in relevant if r.calls[0][0] == osaki), key=lambda r: r.calls[0][2])
+        departures = [r.calls[0][2] for r in outbound]
+        for left in relevant:
+            pos, arrival, _ = left.calls[-1]
+            if pos != osaki or not 0 <= arrival < 2880:
+                continue
+            approach = next(d for p, _, d in left.calls if WALK[p] == station)
+            if destinations[approach % 1440] == '大':
+                continue
+            i = bisect_left(departures, arrival)
+            if i == len(outbound):
+                continue
+            right = outbound[i]
+            # The hour prefix changes with the lap. Check the working number
+            # independently of the station's advertised onward destination.
+            if left.number[-3:] != right.number[-3:]:
+                raise ValueError(f'Unmatched 大崎 continuation: {left.number}, {right.number}')
+            yield Run(
+                line,
+                left.number + '/' + right.number,
+                left.calls[:-1] + ((osaki, arrival, departures[i]),) + right.calls[1:],
+            )
+
+
 def load_runs():
     runs = set()
     joins = defaultdict(lambda: defaultdict(list))
@@ -258,4 +299,7 @@ def load_runs():
                             left.calls[:-1] + ((p, a, d),) + right.calls[1:],
                         )
                     )
-    return sorted(runs, key=lambda r: (r.line, r.number, r.calls))
+    runs |= set(osaki_continuations(runs))
+    # Prefer the number actually ridden when a leg lies entirely on one side
+    # of a through train's number change and both representations tie.
+    return sorted(runs, key=lambda r: ('/' in r.number, r.line, r.number, r.calls))

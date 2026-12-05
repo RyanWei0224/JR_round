@@ -4,10 +4,15 @@ checks/新宿-新大久保-0200.html.gz	https://transit.yahoo.co.jp/search/resul
 checks/横浜-桜木町-0200.html.gz	https://transit.yahoo.co.jp/search/result?from=%E6%A8%AA%E6%B5%9C&to=%E6%A1%9C%E6%9C%A8%E7%94%BA&y=2027&m=01&d=01&hh=02&m1=0&m2=0&type=1
 checks/立川-拝島-0210.html.gz	https://transit.yahoo.co.jp/search/result?from=%E7%AB%8B%E5%B7%9D&to=%E6%8B%9D%E5%B3%B6&y=2027&m=01&d=01&hh=02&m1=1&m2=0&type=1
 checks/立川-拝島-0355.html.gz	https://transit.yahoo.co.jp/search/result?from=%E7%AB%8B%E5%B7%9D&to=%E6%8B%9D%E5%B3%B6&y=2027&m=01&d=01&hh=03&m1=5&m2=5&type=1
+stations/0319041.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0319/0319041.html
+stations/0319051.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0319/0319051.html
 stations/0566011.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0566/0566011.html
 stations/0566021.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt0566/0566021.html
 stations/1449011.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt1449/1449011.html
 stations/1449021.html.gz	https://timetables.jreast.co.jp/2612/timetable/tt1449/1449021.html
+trains/000291.html.gz	https://timetables.jreast.co.jp/2612/train/000/000291.html
+trains/015741.html.gz	https://timetables.jreast.co.jp/2612/train/015/015741.html
+trains/058231.html.gz	https://timetables.jreast.co.jp/2612/train/055/058231.html
 trains/125891.html.gz	https://timetables.jreast.co.jp/2612/train/125/125891.html
 trains/152171.html.gz	https://timetables.jreast.co.jp/2612/train/150/152171.html
 trains/179371.html.gz	https://timetables.jreast.co.jp/2612/train/175/179371.html

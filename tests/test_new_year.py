@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
+from audit_new_year import efficient, forward_arrivals
 from new_year_trains import (
     BASE_DATE,
     CACHE,
@@ -120,3 +121,36 @@ class NewYearTimetable(unittest.TestCase):
                 Run('641', 'next', ((pos, 1726, 1726), (end, 1900, 1900))),
             ]
             self.assertEqual(bool(frontier(runs)), name == '立川')
+
+    def test_can_get_off_and_wait_at_narita_while_train_continues(self):
+        start, narita, matsudo = len(WALK) - 1, WALK.index('成田'), WALK.index('松戸')
+        self.assertIn('成田', overnight_stations())
+        # Staying on the first train or boarding the evening departure strands
+        # the passenger at 松戸. Only remaining at 成田 gives a complete journey.
+        runs = [
+            Run('213', 'first', ((start, 358, 358), (narita, 1470, 1471), (matsudo, 1540, 1540))),
+            Run('213', 'evening', ((narita, 1485, 1485), (matsudo, 1550, 1550))),
+            Run('213', 'morning', ((narita, 1764, 1764), (matsudo, 1830, 1830))),
+            Run('641', 'finish', ((matsudo, 1840, 1840), (0, 1850, 1850))),
+        ]
+        pairs = frontier(runs, reverse=True)
+        self.assertEqual([(d, a) for d, a, _ in pairs], [(358, 1850)])
+        first = pairs[0][2]
+        self.assertEqual((first.end, first.next.run.number), (narita, 'morning'))
+        self.assertEqual(forward_arrivals(runs, True, [0])[0], {358: 1850})
+
+    def test_forward_search_matches_both_published_frontiers(self):
+        for reverse in (False, True):
+            end = 0 if reverse else len(WALK) - 1
+            arrivals = forward_arrivals(self.runs, reverse, [end])[end]
+            all_starts = frontier(self.runs, reverse, all_departures=True)
+            self.assertEqual(arrivals, {d: a for d, a, _ in all_starts})
+            self.assertEqual(efficient(arrivals), [(d, a) for d, a, _ in frontier(self.runs, reverse)])
+            if reverse:
+                self.assertEqual(arrivals[minute('05:58')], minute('20:06+1'))
+
+    def test_yamanote_same_minute_continuation_and_osaki_terminator(self):
+        joined = [r for r in self.runs if r.line == '630u2' and r.number == '706G/806G']
+        osaki = WALK.index('大崎')
+        self.assertTrue(any((osaki, 522, 522) in r.calls for r in joined))
+        self.assertFalse(any(r.number.startswith('2364G/') for r in self.runs))

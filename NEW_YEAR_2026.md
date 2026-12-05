@@ -17,6 +17,16 @@ An overnight wait must be at a station served on one of the six sections in JR E
 
 The 06:16 itinerary waits at **立川**, then boards the January 1 **快速 武蔵御嶽神社初日の出号** (9545M) at **03:59**. It reaches **拝島 at 04:10** and connects to the **05:01** train for 川越, which changes number at 高麗川. JR lists the sunrise rapid as entirely unreserved. The other itineraries also use ordinary cars on local, rapid or special rapid services. The saved instructions show every train number and transfer. A slash joins train numbers for a through ride. [JR East winter notice, p. 7](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=7) · [JR Ōme Line timetable](https://timetables.jreast.co.jp/2612/timetable-v/652d2.html) · [All six itineraries](results/new-year-2026-itineraries.txt)
 
+## Why the 2022–23 rider could spend the night at 成田
+
+藻虾’s video shows **北小金 05:58 → 成田 00:40–05:24 → 馬橋 16:38** over the 2022–23 New Year. The rider’s captions give **637.8 km at 成田** and **1,035.4 km at 馬橋**. The line list goes via 西船橋 and 千葉 to 成田, then around the Bōsō Peninsula via 安房鴨川 to 蘇我. The repo's 1,035.4 km station sequence has the same intermediate distances. The **1,048.1 km** route from 北小金 reaches 蘇我 first, then 安房鴨川 at **663.0 km**, then 成田 at **849.9 km**. [Rider’s original video](https://www.bilibili.com/video/BV1nd4y1H7E9/) · [Five timestamped frames](sources/route-reports/amanoshrimp-2023-frames.jpg) · [Source timestamps and route description](sources/route-reports/amanoshrimp-2023.json) · [1,035.4 km sequence](results/tokyo-simple.json) · [1,048.1 km sequence](results/tokyo-registered.json)
+
+On December 31, 2026, even allowing instantaneous transfers gives **22:17** as the earliest attainable arrival at 安房鴨川 on the longer route. The last northbound 外房線 train is **1226M at 21:21**. The additional overnight services in the winter notice cover other sections. With the stated walking allowances, the earliest 成田 arrival on the full route is **14:25 on January 1**. A **05:58** start is possible that year too. It finishes at 馬橋 at **20:06**, tied by the **09:43** start. This is why the table displays 09:43. [JR 内房線 timetable](https://timetables.jreast.co.jp/2612/timetable-v/221d2.html) · [JR 外房線 timetable](https://timetables.jreast.co.jp/2612/timetable-v/220u2.html) · [Announced overnight sections](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+
+The search can leave a train at 成田 and wait until morning while other trains continue. A regression test puts an evening train there that strands the passenger at a closed station and checks that the solver chooses the morning connection at 成田. An independent forward calculation keeps every first departure reachable on each train and admits later boardings at open stations. Its earliest arrival for every feasible first departure matches the backward search in both directions and at three intermediate stations in the reverse direction. The check also passes with zero walking time. Both searches use the same JR train data and walking allowances. [Forward audit](src/audit_new_year.py) · [Tests](tests/test_new_year.py)
+
+The audit also found a train-data error at **大崎**. JR’s 山手線 line table ends each lap there. Some trains continue immediately with a different number. The parser now uses the destination shown at 渋谷 or 品川 and matches the continuing working at 大崎. For example, **706G becomes 806G at 08:42** on platform 1, with the same arrival and departure minute. The former parser could require a needless transfer or miss the train. The fix changes individual legs and preserves all six endpoint pairs above. [JR train 706G/806G](https://timetables.jreast.co.jp/2612/train/015/015741.html) · [渋谷 departure guide](https://timetables.jreast.co.jp/2612/timetable/tt0808/0808061.html) · [品川 departure guide](https://timetables.jreast.co.jp/2612/timetable/tt0788/0788051.html)
+
 ## Which times can still change?
 
 JR East specifies a holiday timetable from December 30 through January 3. For six overnight services it gives sections, approximate times and frequencies. It says detailed times will enter Digital JR Timetable and JR East app journey searches **from December 7**. The cached December 5 planners reproduce the Ōme rapid and the listed final arrivals. Queries at representative times for the other overnight trains still showed only regular service. [JR East winter notice, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8) · [Dated overnight checks](sources/timetables/new-year-2026/additional-sources.tsv) · [Dated arrival checks](sources/timetables/new-year-2026/endpoint-checks.tsv)
@@ -42,6 +52,9 @@ The search works backwards along the fixed route. For each boardable train it tr
 ```sh
 .venv/bin/python -B src/time_1048.py
 .venv/bin/python -B src/time_1048.py --details
+.venv/bin/python -B src/audit_new_year.py
+.venv/bin/python -B src/audit_new_year.py --zero-change
+.venv/bin/python -B src/audit_new_year.py --departure 05:58
 .venv/bin/python -B src/time_1048.py --bound-overnight
 .venv/bin/python -B src/time_1048.py --bound-overnight --keiyo-arrival
 .venv/bin/python -B -m unittest discover -s tests -v

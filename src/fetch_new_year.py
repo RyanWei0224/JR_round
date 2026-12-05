@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 from lxml import html
 
-from new_year_trains import CACHE, SPANS
+from new_year_trains import CACHE, SPANS, YAMANOTE_APPROACH
 
 BASE = 'https://timetables.jreast.co.jp/'
 STATIONS = [
@@ -101,6 +101,8 @@ def main():
     parser.add_argument('--refresh', action='store_true', help='replace cached sources with fresh copies')
     refresh = parser.parse_args().refresh
     manifest = {'index.html.gz': BASE, 'winter.pdf': 'https://www.jreast.co.jp/press/2026/20261022_ho.pdf'}
+    for _, page in YAMANOTE_APPROACH.values():
+        manifest[f'stations/{page}.html.gz'] = BASE + f'2612/timetable/tt{page[:4]}/{page}.html'
     for name, url in manifest.items():
         cached(name, url, refresh)
     stations = {}

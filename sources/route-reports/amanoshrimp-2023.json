@@ -1,0 +1,51 @@
+{
+  "source": "https://api.bilibili.com/x/web-interface/view?bvid=BV1nd4y1H7E9",
+  "video": "https://www.bilibili.com/video/BV1nd4y1H7E9/",
+  "title": "用7块钱坐1035公里火车，但是只移动了3公里？",
+  "author": "藻虾AmanoShrimp",
+  "pubdate": 1675598400,
+  "description": "拍摄于22年底-23年初\n\n本次旅程经由\n常磐线各停常磐线水户线两毛线高崎线川越线八高线横滨线相模线东海道线根岸线京滨东北线鹤见线南武支线东海道线横须贺线南武线中央线武藏野线埼京线京滨东北线武藏野线总武线各停成田线总武本线东金线外房线内房线京叶线总武线快速总武线各停山手线中央线山手线常磐线常磐线各停\n\nBGM:\nColors\nFinding You\nDaisies\nLove You Well\nDance With Me\nFeel Good\nCoffee\nReach\nDynamo\nConvoy",
+  "preview_index": "https://api.bilibili.com/x/player/videoshot?bvid=BV1nd4y1H7E9&index=1",
+  "frames": [
+    {
+      "video_seconds": 111,
+      "source_image": "https://bimp.hdslb.com/videoshotpvhdboss/994935831_quvfbb-0001.jpg",
+      "tile": 22,
+      "station": "北小金",
+      "rider_clock": "05:58",
+      "operating_km": 0.0
+    },
+    {
+      "video_seconds": 819,
+      "source_image": "https://bimp.hdslb.com/videoshotpvhdboss/994935831_quvfbb-0002.jpg",
+      "tile": 62,
+      "station": "千葉",
+      "rider_clock": "23:37",
+      "operating_km": 608.6
+    },
+    {
+      "video_seconds": 990,
+      "source_image": "https://bimp.hdslb.com/videoshotpvhdboss/994935831_quvfbb-0002.jpg",
+      "tile": 96,
+      "station": "成田",
+      "rider_clock": "00:40+1",
+      "operating_km": 637.8
+    },
+    {
+      "video_seconds": 1142,
+      "source_image": "https://bimp.hdslb.com/videoshotpvhdboss/994935831_quvfbb-0003.jpg",
+      "tile": 26,
+      "station": "成田",
+      "rider_clock": "05:24+1",
+      "operating_km": 637.8
+    },
+    {
+      "video_seconds": 1638,
+      "source_image": "https://bimp.hdslb.com/videoshotpvhdboss/994935831_quvfbb-0004.jpg",
+      "tile": 24,
+      "station": "馬橋",
+      "rider_clock": "16:38+1",
+      "operating_km": 1035.4
+    }
+  ]
+}

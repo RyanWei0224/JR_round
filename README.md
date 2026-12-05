@@ -23,6 +23,8 @@ Both maxima equal their solver upper bounds. Allowing a six-shape searches both 
 
 The December 5 timetable snapshot gives three efficient departures from 馬橋 and three from 北小金 under the rule that the overnight wait must be at a station on one of the six announced sections. The earliest scheduled finish is **北小金 at 13:28 on January 1**, starting at 馬橋 at **06:16 on December 31**. The 18-minute connection at 東京 exceeds the 13-minute standard for 京葉線 to 総武快速線. JR plans to publish additional overnight timings from December 7. [Departure–arrival table, assumptions and reproduction commands](NEW_YEAR_2026.md) · [Train numbers and every change](results/new-year-2026-itineraries.txt) · [JR East announcement, pp. 7–8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
+藻虾’s 2022–23 ride reached 成田 at 637.8 km and finished at 1,035.4 km. The 1,048.1 km ride from 北小金 reaches 成田 at 849.9 km after circling the Bōsō Peninsula. An independent forward search reproduces the six endpoint pairs after correcting same-train continuations at 大崎. [成田 comparison, video and timetable audit](NEW_YEAR_2026.md#why-the-202223-rider-could-spend-the-night-at-成田) · [Forward search](src/audit_new_year.py)
+
 ### Free transfers at 神田 and 代々木
 
 Every passenger-route search allows the documented 神田–東京 and 代々木–新宿 detours in either direction. At 東京, the 中央線快速 connects with the 上野東京ライン. At 新宿, the 中央線快速 can connect with the 山手線 or 埼京線, and the 埼京線 can also connect with the 中央・総武線各駅停車. Each qualifying change counts one out-and-back, adding 2.6 km at 神田 or 1.4 km at 代々木. [JR East Article 160-4](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Registered movements](data/tokyo-movements.tsv)

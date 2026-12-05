@@ -110,7 +110,7 @@ def family_on_edge(run, a, b):
     raise ValueError(f'No timetable for {run.number} between {a} and {b}')
 
 
-def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None):
+def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None, *, all_departures=False):
     """Backward dynamic programming over station occurrences and train calls."""
     size = len(WALK)
     by_station = defaultdict(list)
@@ -192,8 +192,12 @@ def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finis
                 schedules[pos].setdefault(line, []).append((window, labels))
     seen = 2880
     result = []
+    last_departure = None
     for departure, arrival, legs, itinerary in sorted(starts, key=lambda r: (-r[0], r[1], r[2])):
-        if arrival < seen:
+        if departure == last_departure:
+            continue
+        last_departure = departure
+        if all_departures or arrival < seen:
             result.append((departure, arrival, itinerary))
             seen = arrival
     return result[::-1]
