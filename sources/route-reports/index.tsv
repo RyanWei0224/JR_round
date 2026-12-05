@@ -1,0 +1,10 @@
+# Retrieved 2026-12-05. The wiki entries below are factual extracts. The rider blog is cached as HTML. Post JSON was retrieved through api.fxtwitter.com; images are original public attachments from pbs.twimg.com.
+local_file	source	observation
+-	https://wikiwiki.jp/omawari/最長大回り経路	Tokyo table lists 1035.4 km between Kita-Kogane and Mabashi plus 14.2 km for the two Tokyo turnbacks, or 1049.6 km. The Hon-Chiba to Soga terminal circuit with both movements is 1060.6 km.
+-	https://wikiwiki.jp/omawari/6の字大回り	Reports differing interpretations for the minimum endpoint fare when a circuit ends at a previously visited destination.
+trip-2023-24.html	https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain	78P reports riding Mabashi to Kita-Kogane over 2023-12-31 and 2024-01-01 in 34 h 49 min on the then-150-yen base fare. Leg 4 was Kaiji 2, Shinjuku to Tokyo. The rider reports completing 1049.6 km.
+two-turnbacks-2023.json	https://x.com/a_u_beo/status/1729807698433028305	Rider says JR East confirmed the two turnbacks for the 1049.6 km route.
+nov-2023.json	https://x.com/a_u_beo/status/1729807706326741065	Attachments nov-2023-1.jpg and nov-2023-2.jpg show a question and reply about Okachimachi to Akihabara, accepting a direct endpoint ticket for the given circuit-ending example. The rider extrapolates to Kita-Kogane to Shin-Matsudo.
+dec-2023.json	https://x.com/lcL4O06tajVKf0O/status/1735217853916406214	Attachment dec-2023-1.jpg approves a Kita-Kogane–Mabashi itinerary and two proposed changes, while declining a third change involving Shin-Matsudo. The author identifies the two accepted changes as the Tokyo turnbacks.
+hon-chiba-post.json	https://x.com/a_u_beo/status/1873549803734565280	The rider posted the Hon-Chiba to Soga route and 1060.6 km in advance on 2024-12-30. The map is hon-chiba-post-1.jpg.
+-	https://wew.twstalker.com/a_u_beo	The rider's mirrored profile subsequently lists 1060.6 km for New Year 2024–25.
