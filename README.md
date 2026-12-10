@@ -8,8 +8,6 @@ Start here for the project scope and defaults. The rulebook records the ticket a
 
 From the repository root, run `python3 -B src/verify.py results/*.json` to check all saved distances using the Python standard library. To run the solver, rebuild the timetable or run the tests, install the two pinned Python packages. The required rail and timetable inputs are tracked in Git. The optional independent Farert distance comparison uses a separately downloaded database, with the exact revision, checksum and retrieval command documented. [Environment setup](#reproduce) · [Timetable rebuild](NEW_YEAR_2026.md#data-and-reproduction) · [Farert database](sources/farert/SOURCE.md)
 
-To share the project as one file, run `git bundle create JR_round.bundle main` from this checkout. The recipient can run `git clone -b main JR_round.bundle JR_round` to recover the committed files and the history of `main`.
-
 ## Current results
 
 For a **¥160 total** and no timetable constraint, the 5 December 2026 search gives the following exact maxima across all 605 eligible station pairs and the train movements in the project. “Six-shape” means that the passenger passes the destination, completes one circuit and ends on returning to that station. The switch applies to the underlying ticket route. Under either option the project counts the full distance of an expressly authorized transfer, including a visit to 東京 or 新宿 also used elsewhere on the underlying route. [JR East’s two transfer provisions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Passenger’s published JR East reply](https://x.com/lcL4O06tajVKf0O/status/1735217853916406214)

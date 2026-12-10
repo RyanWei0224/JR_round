@@ -1,6 +1,5 @@
 .venv/
 .work/
-/JR_round.bundle
 __pycache__/
 sources/farert/jrdbNewest.db
 sources/farert/EULA.txt
