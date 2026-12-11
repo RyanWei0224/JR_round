@@ -7,7 +7,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import accumulate, pairwise
 
 from audit_distances import edge_weights, short_pairs
@@ -134,7 +134,7 @@ def timetable_check(core, names, graph, saved):
               'distance, endpoint clock, transfer and overnight checks.')
 
 
-def clock_check(names):
+def clock_check(names, details=False):
     """Compare distinct published endpoint clocks with organized calls for the same train and station."""
     epoch = datetime(2026, 12, 31)
     def minute(clock):
@@ -161,19 +161,26 @@ def clock_check(names):
                     events.add((numbers[-1], names[end], 0, arr))
     offsets = Counter()
     other = 0
-    for number, name, column, clock in events:
+    for number, name, column, clock in sorted(events):
         candidates = calls[number, name]
         if any(call[column] == clock for call in candidates):
             continue
         arrivals = {a for a, d in candidates if a is not None and d == clock}
         if column == 0 and len(arrivals) == 1:
-            offsets[clock - arrivals.pop()] += 1
+            actual = arrivals.pop()
+            offsets[clock - actual] += 1
+            if details:
+                print(f'{number} {name}  {(epoch + timedelta(minutes=actual)):%m-%d %H:%M} 着  '
+                      f'{(epoch + timedelta(minutes=clock)):%H:%M} 発 (VLPI arrival)')
         else:
             other += 1
-    assert offsets == {1: 30, 2: 1} and other == 11
+            if details:
+                print('Unresolved', number, name, 'departure' if column else 'arrival', clock, sorted(map(str, candidates)))
     assert (395, 397) in calls['519S', '柏'] and ('519S', '柏', 0, 397) in events
-    print(f'{len(events)} distinct §9 ordinary-train endpoint clocks: {sum(offsets.values())} arrivals '
-          f'match departures instead (30 by one minute, one by two); {other} absent from our snapshot.')
+    print(f'{len(events)} distinct §9 ordinary-train endpoint clocks: '
+          f'{len(events) - sum(offsets.values()) - other} exact, {sum(offsets.values())} arrivals '
+          f'match departures instead (minutes late: {dict(sorted(offsets.items()))}), {other} unresolved.')
+    assert len(events) == 2653 and offsets == {1: 36, 2: 1} and other == 0
 
 
 def mini_check(mini):
@@ -212,6 +219,7 @@ if __name__ == '__main__':
         raise SystemExit('Run without -O to enable the audit checks.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--night', action='store_true', help='also compare the two night rules on our dated trains')
+    parser.add_argument('--clock-differences', action='store_true', help='list each discrepant default §9 ordinary-train event')
     args = parser.parse_args()
     with (CACHE / 'manifest.tsv').open() as source:
         for row in csv.DictReader(source, delimiter='\t'):
@@ -221,6 +229,6 @@ if __name__ == '__main__':
     names, graph, saved = graph_check(core)
     mini_check(core['mini'])
     timetable_check(core, names, graph, saved)
-    clock_check(names)
+    clock_check(names, args.clock_differences)
     if args.night:
         night_comparison()

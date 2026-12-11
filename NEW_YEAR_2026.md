@@ -1,30 +1,30 @@
 # Riding the 1,048.1 km route on 31 December 2026 and 1 January 2027
 
-This December 6 calculation uses the December JR timetable and separate arrival and departure times from the organized stop records. Each row is an actual first-train departure on December 31 and a last-train arrival on January 1, in Japan Standard Time. For each direction, the search drops an earlier departure whenever a later train can finish at the same time or earlier. It follows all 356 station occurrences of the saved route, including the 日暮里–東京 and 代々木–新宿 turnbacks. The ticket is one ¥160 adult ordinary paper ticket. The trains below can all be ridden in ordinary cars without an additional charge. [Station sequence](results/tokyo-registered.json) · [JR East ticket combinations](https://www.jreast.co.jp/kippu/03.html)
+This December 11 calculation uses JR’s December timetable, including the detailed New Year services, and separate arrival and departure times from the organized stop records. Each row is an actual first-train departure on December 31 and a last-train arrival on January 1, in Japan Standard Time. For each direction, the search drops an earlier departure whenever a later train can finish at the same time or earlier. It follows all 356 station occurrences of the saved route, including the 日暮里–東京 and 代々木–新宿 turnbacks. The ticket is one ¥160 adult ordinary paper ticket. The trains below can all be ridden in ordinary cars without an additional charge. [Station sequence](results/tokyo-registered.json) · [JR East ticket combinations](https://www.jreast.co.jp/kippu/03.html)
 
 ## Departure and arrival times
 
-The tight schedule allows **2 minutes** for an ordinary change of train. The relaxed schedule allows **3 minutes**, including changes between two different trains on the same line. Staying on a through train takes no transfer allowance. Both archived schedules require a wait crossing **03:00** to be at a station on one of the six announced sections. Under a six-section restriction on **every** platform wait overlapping 01:15–04:15, two of the train-by-train examples need different trains. The tight 06:34 from 馬橋 keeps its 13:08 finish. The relaxed 05:08 first reaches 北小金 at **15:11**, replacing 13:18. Run `python src/time_1048.py --six-sections-window --details` for complete replacement itineraries on the same snapshot. [Corrected train-by-train plans](results/new-year-2026-strict-window-corrections.txt) · [Overnight cross-check](VLPI_AUDIT.md) The file gives one complete set of trains for each efficient timing, including the time available and the minimum required at every change. [Train-by-train itineraries for both schedules](results/new-year-2026-transfer-profiles.txt) · [JR East overnight sections, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+The tight schedule allows **2 minutes** for an ordinary change of train, and the relaxed schedule allows **3 minutes**. Staying aboard a through train takes no transfer allowance. Any positive platform wait overlapping **01:15–04:15 on January 1** must take place at one of the **113 stopping stations** on JR’s six announced sections. This interval is a modeling assumption. The published train service establishes which stations qualify. The table lists the wait in each selected itinerary, with January 1 times unless marked otherwise. [Train-by-train itineraries and margins](results/new-year-2026-transfer-profiles.txt) · [JR East overnight sections, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 | Setting | Direction | Dec 31 departure | Jan 1 arrival | Overnight station and wait |
 |---|---|---:|---:|---|
-| Tight | 馬橋 → 北小金 | 06:34 | 13:08 | 立川 23:50 (Dec 31)–03:59 |
+| Tight | 馬橋 → 北小金 | 06:34 | 13:08 | 立川 23:50 (Dec 31)–04:46 |
 | Tight | 馬橋 → 北小金 | 08:26 | 17:51 | 川崎 00:13–04:48 |
 | Tight | 馬橋 → 北小金 | 10:53 | 18:21 | 東京 00:38–05:04 |
 | Tight | 北小金 → 馬橋 | 09:43 | 19:45 | 東京 23:01 (Dec 31)–04:55 |
-| Tight | 北小金 → 馬橋 | 11:48 | 20:36 | 新宿 00:20–04:57 |
-| Tight | 北小金 → 馬橋 | 12:48 | 21:38 | 横浜 00:00–05:22 |
+| Tight | 北小金 → 馬橋 | 11:48 | 20:36 | 新宿 00:29–04:57 |
+| Tight | 北小金 → 馬橋 | 12:48 | 21:38 | 横浜 23:59 (Dec 31)–05:22 |
 | Tight | 北小金 → 馬橋 | 15:29 | 22:53 | 八王子 00:04–04:53 |
-| Relaxed | 馬橋 → 北小金 | 05:08 | 13:18 | 立川 23:37 (Dec 31)–03:59 |
+| Relaxed | 馬橋 → 北小金 | 05:08 | 15:11 | 立川 23:37 (Dec 31)–04:46 |
 | Relaxed | 馬橋 → 北小金 | 06:16 | 16:41 | 大船 23:57 (Dec 31)–05:10 |
 | Relaxed | 馬橋 → 北小金 | 10:24 | 19:29 | 東京 00:38–05:04 |
 | Relaxed | 北小金 → 馬橋 | 09:43 | 19:45 | 東京 23:19 (Dec 31)–04:55 |
-| Relaxed | 北小金 → 馬橋 | 12:48 | 21:55 | 横浜 00:00–05:22 |
+| Relaxed | 北小金 → 馬橋 | 12:48 | 21:55 | 横浜 23:59 (Dec 31)–05:22 |
 | Relaxed | 北小金 → 馬橋 | 15:29 | 23:43 | 八王子 00:04–04:53 |
 
 The backward search and the independent forward audit agree for every feasible first departure under both settings. The plans give the signed destination at boarding. 山手線 shows 内回り or 外回り, the station-specific 方面, and a terminus when JR lists one. 環状運転 is JR’s label for circular service. [Boarding guides](sources/timetables/new-year-2026/boarding-sources.tsv) · [Endpoint checks](sources/timetables/new-year-2026/endpoint-checks.tsv) · [Forward audit](src/audit_new_year.py)
 
-JR East schedules the full overnight timetable for publication from December 7. An optimistic bound allows instantaneous rides on the announced sections from midnight through 06:00. It reproduces all seven tight departure–arrival pairs. Under relaxed transfers, the 10:24 from 馬橋 could finish as early as 18:21 (currently 19:29), and the 11:48 from 北小金 could finish as early as 20:46, appearing as an additional efficient departure. The table above includes only journeys with scheduled trains. [JR East winter notice, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8) · [Overnight bound calculation](src/time_1048.py)
+Compared with the December 6 calculation, the relaxed 05:08 from 馬橋 now reaches 北小金 at **15:11**, and the tight 06:34 still reaches it at **13:08**. Both ride 405H from 立川 at 04:46 and reach 拝島 at 04:59. The tight plan can take the 05:01 connection. The relaxed plan requires three minutes and takes the 05:30 train. The other eleven pairs retain their endpoint times. The detailed night schedule also changes intermediate rides. For example, the reverse 12:48 start uses 9306A to reach 横浜 at 23:59. [Previous calculation and comparison](VLPI_AUDIT.md) · [All current rides](results/new-year-2026-transfer-profiles.txt)
 
 ### Earliest intermediate arrivals and delay margins
 
@@ -148,4 +148,4 @@ The search works backwards along the fixed route. For each boardable train it tr
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-The fetcher can restore the December line tables with `src/fetch_new_year.py`. Use `--supplements` to restore the files in the boarding, Mini Tokyo 3D and dated-check manifests. Yahoo board and train JSON archives include their original URLs. To supplement a new organized snapshot, run `src/fetch_new_year_stops.py`, rebuild the exports, then use `src/fetch_new_year_stops.py --dated` for remaining date-specific gaps and rebuild. The optional `--refresh` on the JR fetcher replaces the corresponding snapshot files. JR specifically names its app and Digital JR Timetable for the December 7 release, so a refreshed ordinary line table can still need separate dated night-train data. [Fetcher](src/fetch_new_year.py) · [Cached winter notice](sources/timetables/new-year-2026/winter.pdf)
+The JR fetcher restores missing line tables and the files listed in the source manifests (`--supplements`). A deliberate live refresh uses `--refresh`. For a new snapshot, build preliminary exports, then run `src/fetch_new_year_night.py` to match dated night trains to JR’s columns and `src/fetch_osaki_continuations.py` to extract dated 大崎 through services. Rebuild the exports after retrieving the evidence. Both searches use the checked-in files offline. The ordinary supplemental-data scripts are `src/fetch_new_year_stops.py` and `src/fetch_new_year_call_checks.py`. [JR fetcher](src/fetch_new_year.py) · [Dated night stop lists](sources/timetables/new-year-2026/yahoo-trains/night-2026.json.gz) · [Dated JR continuations](sources/timetables/new-year-2026/osaki-continuations.json.gz) · [Winter notice](sources/timetables/new-year-2026/winter.pdf)

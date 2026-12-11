@@ -87,19 +87,26 @@ def holiday_stops():
     return lookup
 
 
+def yahoo_train_files():
+    folder = CACHE / 'yahoo-trains'
+    return sorted([*folder.glob('[0-9]*.json.gz'), *folder.glob('night-2026.json.gz')])
+
+
 @lru_cache(None)
 def yahoo_stops():
     by_day = defaultdict(lambda: defaultdict(dict))
-    for path in sorted((CACHE / 'yahoo-trains').glob('[0-9]*.json.gz')):
+    for path in yahoo_train_files():
         with gzip.open(path, 'rt') as f:
             for record in json.load(f):
-                if record.get('day_kind', '4') != '4':
+                if record.get('day_kind', '4') != '4' and path.name != 'night-2026.json.gz':
                     # A civil-date board can select a weekday template on Dec 31.
-                    # Its data can still pass the three-stop sequence check.
+                    # For the night supplement we also matched the dated train
+                    # number, station and civil departure. Other records can
+                    # still pass the consecutive-stop check.
                     continue
                 n = record['train']
                 day = date.fromisoformat(record['service_date']).toordinal() if 'service_date' in record else None
-                lookup = by_day[day]
+                lookup = by_day[(day, record['table']) if 'table' in record else day]
                 source = 'yahoo-trains/' + path.name + '#' + record['url'].split('?')[0].split('/')[-1]
                 for station, arrival, departure in record['stops']:
                     s, a, d = station_name(station), minute(arrival), minute(departure)
@@ -161,8 +168,8 @@ def dated_stop_checks():
     if path.exists():
         with gzip.open(path, 'rt') as f:
             for url, rows in json.load(f).items():
-                for day, table, col, stop, arrival in rows:
-                    result[day, table, int(col), int(stop)] = (datetime.fromisoformat(arrival), url)
+                for day, table, number, station, departure, arrival in rows:
+                    result[day, table, number, station, departure] = (datetime.fromisoformat(arrival), url)
     return result
 
 
@@ -175,7 +182,9 @@ def complete_call(number, name, arr, dep, first, last, verified, jr_source, thro
         return arr, dep, sa, sd
     field, clock = ('d', dep) if dep is not None else ('a', arr)
     other_field = 'a' if field == 'd' else 'd'
-    indexes = (jr_train_stops().get(day, {}), yahoo_stops().get(day, {}), yahoo_stops().get(None, {}), holiday_stops())
+    table = jr_source.split('/')[-1][:5]
+    indexes = (jr_train_stops().get(day, {}), yahoo_stops().get((day, table), {}),
+               yahoo_stops().get(day, {}), yahoo_stops().get(None, {}), holiday_stops())
     candidates = (number, *sorted(set(through) - {number}))
     edge_status = ''
     # First respect the printed JR column heading. At the first or last
@@ -212,7 +221,7 @@ def yahoo_sequences():
     """Index whole trains by a timed stop, including calls under an adjoining number."""
     index = defaultdict(list)
     dated = defaultdict(list)
-    for path in sorted((CACHE / 'yahoo-trains').glob('[0-9]*.json.gz')):
+    for path in yahoo_train_files():
         with gzip.open(path, 'rt') as f:
             for record in json.load(f):
                 source = 'yahoo-trains/' + path.name + '#' + record['url'].split('?')[0].split('/')[-1]
@@ -221,10 +230,11 @@ def yahoo_sequences():
                 for i, (s, a, d) in enumerate(stops):
                     for t in {a, d} - {None}:
                         record_key = (stops, i, source, day)
-                        index[s, t].append(record_key)
+                        if 'table' not in record:
+                            index[s, t].append(record_key)
                         if day is not None:
                             for number in working_numbers(record['train']):
-                                dated[day, number, s, t].append(record_key)
+                                dated[day, record.get('table'), number, s, t].append(record_key)
     return index, dated
 
 
@@ -252,7 +262,7 @@ def sequence_call(rows, k, jr_source, day, number, dated_only=False):
 
     index, dated = yahoo_sequences()
     at = signature(k)
-    exact = dated.get((day, number, *at), ())
+    exact = dated.get((day, jr_source.split('/')[-1][:5], number, *at), ()) or dated.get((day, None, number, *at), ())
     matches = candidates(3, exact) or candidates(2, exact)
     if not matches and not dated_only:
         matches = candidates(3, index.get(at, ()))

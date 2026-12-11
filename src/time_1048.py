@@ -77,6 +77,8 @@ def allowed_change(pos, a, b):
     return pos != 202 or (a in ('658', '628', '102') or b in ('658', '628', '102'))
 
 
+# Civil minutes since Dec 31 00:00 JST. The window is a timetable assumption.
+NIGHT_WINDOW = (1440 + 75, 1440 + 255)
 PROFILE_DEFAULT = {'tight': 2, 'relaxed': 3}
 with (ROOT / 'data/tokyo-1048-transfer-times.tsv').open() as file:
     TRANSFERS = list(csv.DictReader(file, delimiter='\t'))
@@ -121,7 +123,7 @@ NIGHT = {
 
 
 def overnight_bound():
-    """Impossible zero-time, every-minute services to bound unpublished timings."""
+    """Counterfactual zero-time, every-minute services on the listed route spans."""
     for line, spans in NIGHT.items():
         for a, b in spans:
             for t in range(1440, 1801):
@@ -140,7 +142,7 @@ def family_on_edge(run, a, b):
 
 
 def frontier(runs, reverse=False, zero_change=False, direct_nippori=False, finish=None, *,
-             all_departures=False, profile='legacy', edge_finishes=None, closed_wait_window=None):
+             all_departures=False, profile='legacy', edge_finishes=None, closed_wait_window=NIGHT_WINDOW):
     """Minimize final arrival, total station times, then boardings.
 
     If requested, record the earliest possible finish after riding each edge.
@@ -265,7 +267,7 @@ def print_itineraries(runs, args, profile, published):
         print(start, '→', '東京 (京葉線)' if args.keiyo_arrival else end)
         for dep, arr, leg in frontier(runs, reverse, args.zero_change, args.direct_nippori,
                                       finish=186 if args.keiyo_arrival else None, profile=profile,
-                                      closed_wait_window=(1515, 1695) if args.six_sections_window else None):
+                                      closed_wait_window=args.closed_wait_window):
             print(display(dep), display(arr))
             if args.details:
                 while leg:
@@ -292,24 +294,37 @@ def print_itineraries(runs, args, profile, published):
                         a = family_on_edge(leg.run, pos - step, pos)
                         b = family_on_edge(nxt.run, pos, pos + step)
                         walk = 0 if args.zero_change else change_time(pos, a, b, profile)
-                        overnight = ' overnight wait' if leg.arr < 1620 <= nxt.dep else ''
+                        if args.closed_wait_window is None:
+                            night = leg.arr < 1620 <= nxt.dep
+                        else:
+                            lo, hi = args.closed_wait_window
+                            night = max(lo, leg.arr) < min(hi, nxt.dep)
+                        overnight = ' overnight wait' if night else ''
                         gap = nxt.dep - leg.arr
                         print(f'    {WALK[pos]}{overnight} · {gap} min available / {walk} min required / {gap - walk} min spare')
                     leg = nxt
 
 
+def add_waiting_options(parser):
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--six-sections-window', dest='closed_wait_window', action='store_const',
+                         const=NIGHT_WINDOW, help='use the default 01:15–04:15 six-section waiting rule')
+    options.add_argument('--legacy-0300', dest='closed_wait_window', action='store_const', const=None,
+                         help='reproduce the former rule checking only waits that cross 03:00')
+    parser.set_defaults(closed_wait_window=NIGHT_WINDOW)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--details', action='store_true')
-    parser.add_argument('--six-sections-window', action='store_true',
-                        help='restrict any platform wait during 01:15–04:15 on Jan 1 to the six sections')
+    add_waiting_options(parser)
     parser.add_argument('--profile', choices=['both', *PROFILE_DEFAULT, 'legacy'], default='both',
                         help='transfer-time settings (default: both tight and relaxed)')
     parser.add_argument('--zero-change', action='store_true', help='ignore walking time at interchanges')
     parser.add_argument(
         '--bound-overnight',
         action='store_true',
-        help='optimistic bound for unpublished trains; output is not a passenger itinerary',
+        help='historical sensitivity check adding hypothetical instantaneous night trains',
     )
     parser.add_argument(
         '--direct-nippori',
@@ -333,12 +348,11 @@ def main():
         print('Each ride shows JR timetable ID, train number, boarding and alighting station and time, service and signed destination. 山手線 shows its loop direction.')
         print('Boarding times are departures and alighting times are arrivals. ［着未掲載・発時刻を表示］ marks a departure used as an arrival bound.')
         print('A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.')
-        print('9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.')
-        if args.six_sections_window:
+        if args.closed_wait_window:
             print('Any platform wait during 01:15–04:15 on January 1 must be on an announced all-night section.')
         else:
             print('A wait crossing 03:00 on January 1 must be on an announced all-night section.')
-        print('Detailed times of additional overnight services are due from 7 December.')
+        print('Includes JR East’s dated December 11 timetable snapshot for the six overnight sections.')
     profiles = list(PROFILE_DEFAULT) if args.profile == 'both' else [args.profile]
     for profile in profiles[:1] if args.zero_change else profiles:
         print_itineraries(runs, args, profile, published)

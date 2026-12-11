@@ -60,7 +60,8 @@ def main():
             paid = [kaiji, kaiji.reverse(), both, both.reverse()]
             # All four variants share interior Chuo stations. Station capacity
             # already prevents selecting two separate paid movements.
-            route, score, bound = optimize(graph, pairs, catalog + paid, terminal_closure=profile == 'terminal')
+            route, score, bound = optimize(graph, pairs, catalog + paid, workers=1,
+                                           terminal_closure=profile == 'terminal')
             if sum(move in paid for move in route) != 1:
                 raise ValueError('Expected exactly one paid ride in the optimal witness')
             print(f'  With both transfers available on one paid Kaiji: '

@@ -4,10 +4,9 @@ import csv
 import gzip
 import json
 import re
-from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from functools import lru_cache
 from unicodedata import normalize
 
@@ -216,7 +215,9 @@ def read_table(path, joins, writer=None, published=None):
                         continue
                     text = value.strip()
                     minutes = int(text[:2]) * 60 + int(text[2:])
-                    if clock is None and minutes < 180 and '1月1日運転' not in notes[i]:
+                    # The special Dec 31 service day includes 27:xx trains.
+                    after_midnight = minutes < 180 or ('12月31日運転' in notes[i] and minutes < 240)
+                    if clock is None and after_midnight and '1月1日運転' not in notes[i]:
                         shift += 1440  # after midnight on the preceding operating day
                     if clock is not None and minutes < clock:
                         shift += 1440
@@ -246,7 +247,8 @@ def read_table(path, joins, writer=None, published=None):
                             if matched is not None:
                                 arr, dep, sa, sd = matched
                         if not sa:
-                            evidence = dated_stop_checks().get((date.fromordinal(day).isoformat(), line, i, k))
+                            key = (date.fromordinal(day).isoformat(), line, number, station, civil_clock(dep))
+                            evidence = dated_stop_checks().get(key)
                             if evidence:
                                 stamp, sa = evidence
                                 arr = (stamp.date().toordinal() - BASE_DATE) * 1440 + stamp.hour * 60 + stamp.minute
@@ -304,39 +306,52 @@ def read_table(path, joins, writer=None, published=None):
 def osaki_continuations(runs):
     """Follow trains across the two ends of JR's 大崎-to-大崎 paper grid."""
     osaki = WALK.index('大崎')
-    for line, (station, page) in YAMANOTE_APPROACH.items():
-        path = CACHE / 'stations' / f'{page}.html.gz'
-        doc = html.fromstring(gzip.decompress(path.read_bytes()).decode())
-        destinations = {}
-        for row in doc.xpath('//tr[starts-with(@id, "time_")]'):
-            hour = int(row.get('id')[5:])
-            for cell in row.xpath('.//div[@data-dest]'):
-                minute = int(cell.xpath('string(.//span[@class="minute"])'))
-                destinations[hour * 60 + minute] = cell.get('data-dest')
-        relevant = [r for r in runs if r.line == line]
-        outbound = sorted((r for r in relevant if r.calls[0][0] == osaki), key=lambda r: r.calls[0][2])
-        departures = [r.calls[0][2] for r in outbound]
-        for left in relevant:
-            pos, arrival, _ = left.calls[-1]
-            if pos != osaki or not 0 <= arrival < 2880:
+    outbound = defaultdict(list)
+    for run in runs:
+        if run.line in YAMANOTE_APPROACH and run.calls[0][0] == osaki:
+            outbound[run.line, run.calls[0][2]].append(run)
+
+    links = defaultdict(set)
+    with gzip.open(CACHE / 'osaki-continuations.json.gz', 'rt') as f:
+        for rows in json.load(f).values():
+            for line, day, first, clock, second, dwell in rows:
+                arrival = (date.fromisoformat(day).toordinal() - BASE_DATE) * 1440 + clock
+                links[line, first, arrival].add((second, arrival + dwell))
+
+    # Some changed workings have a single-number JR page. A dated whole-train
+    # stop list can still show passengers staying on board through Osaki.
+    with gzip.open(CACHE / 'yahoo-trains/night-2026.json.gz', 'rt') as f:
+        for record in json.load(f):
+            line = record['table']
+            if line not in YAMANOTE_APPROACH:
                 continue
-            approach = next(d for p, _, d in left.calls if WALK[p] == station)
-            if destinations[approach % 1440] == '大':
-                continue
-            i = bisect_left(departures, arrival)
-            if i == len(outbound):
-                continue
-            right = outbound[i]
-            # The hour prefix changes with the lap. Check the working number
-            # independently of the station's advertised onward destination.
-            if left.number[-3:] != right.number[-3:]:
-                raise ValueError(f'Unmatched 大崎 continuation: {left.number}, {right.number}')
-            yield Run(
-                line,
-                left.number + '/' + right.number,
-                left.calls[:-1] + ((osaki, arrival, departures[i]),) + right.calls[1:],
-                left.service if left.service == right.service else '',
-            )
+            anchor = datetime.fromisoformat(record['boarding_jst'])
+            base = (anchor.date().toordinal() - BASE_DATE) * 1440 + anchor.hour * 60 + anchor.minute
+            stops = record['stops']
+            for i, (station, a, d) in enumerate(stops[1:-1], 1):
+                if station != '大崎' or not (a and d):
+                    continue
+                am, dm = (int(t[:2]) * 60 + int(t[-2:]) for t in (a, d))
+                # A Yamanote lap takes about an hour. Select the occurrence of
+                # the reported clock nearest the civil-dated boarding event.
+                arrival = base + (am - base + 720) % 1440 - 720
+                departure = arrival + (dm - am) % 1440
+                onward = stops[i + 1]
+                choices = [r for r in outbound[line, departure]
+                           if WALK[r.calls[1][0]] == onward[0] and civil_clock(r.calls[1][2])[-5:] == onward[2]]
+                if len(choices) == 1:
+                    links[line, record['train'], arrival].add((choices[0].number, departure))
+
+    for left in runs:
+        if left.line not in YAMANOTE_APPROACH or left.calls[-1][0] != osaki:
+            continue
+        arrival = left.calls[-1][1]
+        for number, dep in links[left.line, left.number, arrival]:
+            for right in outbound[left.line, dep]:
+                if right.number == number:
+                    yield Run(left.line, left.number + '/' + right.number,
+                              left.calls[:-1] + ((osaki, arrival, dep),) + right.calls[1:],
+                              left.service if left.service == right.service else '')
 
 
 def load_runs(published=None):

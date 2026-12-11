@@ -76,7 +76,7 @@ def station_codes(needed=()):
         with gzip.open(path) as file:
             doc = html.fromstring(file.read())
         page = json.loads(doc.xpath('string(//script[@id="__NEXT_DATA__"])'))['props']['pageProps']
-        for route in page['naviSearchParam']['featureInfoList']:
+        for route in (page.get('naviSearchParam') or {}).get('featureInfoList', []):
             for edge in route['edgeInfoList']:
                 if edge.get('stationName') and edge.get('stationCode'):
                     codes[normalized(edge['stationName'])] = edge['stationCode']

@@ -104,7 +104,7 @@ class NewYearTimetable(unittest.TestCase):
             else:
                 self.assertTrue(allowed_change(position, incoming, outgoing))
                 self.assertGreaterEqual(dep - previous_arr, change_time(position, incoming, outgoing, profile))
-                if previous_arr < minute('03:00+1') <= dep:
+                if max(previous_arr, minute('01:15+1')) < min(dep, minute('04:15+1')):
                     self.assertIn(origin, overnight_stations())
             incoming = family_on_edge(run, run.calls[j - 1][0], run.calls[j][0])
             last_start, last_dep, previous_arr = origin, dep, arr
@@ -121,10 +121,10 @@ class NewYearTimetable(unittest.TestCase):
                          '外回り（渋谷・新宿方面） 大崎行')
 
     def test_midnight_and_physical_endpoints_in_export(self):
-        def events(table, number, station):
+        def events(table, number, station, service_day='2026-12-31'):
             with gzip.open(CACHE / 'organized' / (table + '.tsv.gz'), 'rt') as file:
                 row, = (r for r in csv.DictReader(file, delimiter='\t') if
-                        (r['service_date'], r['train'], r['station']) == ('2026-12-31', number, station))
+                        (r['service_date'], r['train'], r['station']) == (service_day, number, station))
             return row['arrival_jst'], row['departure_jst'], row['arrival_source'], row['departure_source']
 
         self.assertEqual(events('101d2', '739M', '横浜')[:2], ('2026-12-31 23:59', '2027-01-01 00:00'))
@@ -133,6 +133,14 @@ class NewYearTimetable(unittest.TestCase):
         self.assertEqual((arrival, departure, source), ('2026-12-31 21:49', '', 'terminus'))
         # The generic holiday board contains both the 19:48 and 19:49 arrival variants.
         self.assertEqual(events('240d2', '421M', '内原')[:2], ('2026-12-31 19:48', '2026-12-31 19:49'))
+        # JR publishes the 03:00 departure as 27:00 on its Dec 31 service,
+        # and the 01:20 departure explicitly on its Jan 1 service.
+        self.assertEqual(events('658d2', '9357T', '三鷹')[1], '2027-01-01 03:00')
+        self.assertEqual(events('213d2', '9471M', '千葉', '2027-01-01')[1], '2027-01-01 01:20')
+        self.assertEqual(events('630u2', '9400G', '秋葉原')[:2], ('2027-01-01 00:42', '2027-01-01 00:43'))
+        # Two unrelated night trains share the same working number.
+        self.assertEqual(events('623u2', '9154B', '横浜')[:2], ('2027-01-01 01:27', '2027-01-01 01:28'))
+        self.assertEqual(events('659u2', '9154B', '吉祥寺')[:2], ('2027-01-01 01:45', '2027-01-01 01:46'))
 
     def test_all_applicable_events_in_the_snapshot_are_sourced(self):
         with (CACHE / 'organized/coverage.tsv').open() as file:
@@ -262,20 +270,19 @@ class NewYearTimetable(unittest.TestCase):
 
     def test_wait_at_haijima_after_0300(self):
         haijima, end = WALK.index('拝島'), len(WALK) - 1
-        window = (1515, 1695)
         for arrive, depart, allowed in [(1690, 1741, False), (1695, 1741, True), (1510, 1515, True)]:
             first = (0, 400, 400)
             last = (end, 1900, 1900)
             runs = [Run('641', 'first', (first, (haijima, arrive, arrive))),
                     Run('641', 'second', ((haijima, depart, depart), last))]
             expected = {400: 1900} if allowed else {}
-            self.assertEqual(forward_arrivals(runs, False, [end], profile='tight',
-                                              closed_wait_window=window)[end], expected)
-            self.assertEqual({d: a for d, a, _ in frontier(runs, profile='tight',
-                                                          closed_wait_window=window)}, expected)
+            self.assertEqual(forward_arrivals(runs, False, [end], profile='tight')[end], expected)
+            self.assertEqual({d: a for d, a, _ in frontier(runs, profile='tight')}, expected)
+            if arrive == 1690:
+                self.assertTrue(frontier(runs, profile='tight', closed_wait_window=None))
             through = [Run('641', 'through', (first, (haijima, arrive, depart), last))]
-            self.assertEqual(forward_arrivals(through, False, [end], closed_wait_window=window)[end], {400: 1900})
-            self.assertTrue(frontier(through, closed_wait_window=window))
+            self.assertEqual(forward_arrivals(through, False, [end])[end], {400: 1900})
+            self.assertTrue(frontier(through))
 
     def test_can_get_off_and_wait_at_narita_while_train_continues(self):
         start, narita, matsudo = len(WALK) - 1, WALK.index('成田'), WALK.index('松戸')
@@ -309,3 +316,6 @@ class NewYearTimetable(unittest.TestCase):
         osaki = WALK.index('大崎')
         self.assertTrue(any((osaki, 522, 522) in r.calls for r in joined))
         self.assertFalse(any(r.number.startswith('2364G/') for r in self.runs))
+        for number, arrival in [('403G/503G', '05:32+1'), ('400G/500G', '05:34+1'), ('402G/502G', '05:51+1')]:
+            t = minute(arrival)
+            self.assertTrue(any((osaki, t, t + 1) in r.calls for r in self.runs if r.number == number), number)

@@ -69,14 +69,14 @@ Farert's October 2026 database designates 751 stations as members of the same me
 
 ## A train that skips 神田
 
-The published 1,049.6 km and 1,060.6 km rides require a train to pass 神田 to qualify for a change at 東京 on the 御茶ノ水–神田–秋葉原 portion. The documented Kaiji connection requires a supplement. To check the free alternatives, the audit reads the December 2026 line tables, in both directions, for weekdays and holidays. It checks every 中央線快速 train column calling at 東京 and every 山手線 or 京浜東北線 column calling at both 東京 and 秋葉原. [Twelve source tables](sources/timetables/kanda/urls.tsv) · [JR East Chūō timetable](https://timetables.jreast.co.jp/2612/timetable-v/658u1p.html) · [Audit program](src/audit_kanda.py)
+The published 1,049.6 km and 1,060.6 km rides require a train to pass 神田 to qualify for a change at 東京 on the 御茶ノ水–神田–秋葉原 portion. The documented Kaiji connection requires a supplement. To check the free alternatives, the audit reads the December 2026 line tables, in both directions, for weekdays and holidays, including the New Year columns available on December 11. It checks every 中央線快速 train column calling at 東京 and every 山手線 or 京浜東北線 column calling at both 東京 and 秋葉原. [Twelve source tables](sources/timetables/kanda/urls.tsv) · [JR East Chūō timetable](https://timetables.jreast.co.jp/2612/timetable-v/658u1p.html) · [Audit program](src/audit_kanda.py)
 
 | Line tables | Relevant columns | Columns without a 神田 stop |
 |---|---:|---:|
 | 中央線快速 | 1,060 | 0 |
-| 京浜東北線 | 942 | 0 |
-| 山手線 | 1,006 | 0 |
-| **Total** | **3,008** | **0** |
+| 京浜東北線 | 967 | 0 |
+| 山手線 | 1,051 | 0 |
+| **Total** | **3,078** | **0** |
 
 A train can appear in more than one day-type table. The figure counts timetable columns. The 上野東京ライン passes 神田 without a supplement and also passes 秋葉原. Its transfer at 上野 is in the solver as a separate movement. An exceptional train published outside the examined tables would require checking its own operating dates, stopping pattern and supplement. [Registered movements](data/tokyo-movements.tsv) · [Kaiji itinerary and sources](sources/route-reports/index.tsv)
 

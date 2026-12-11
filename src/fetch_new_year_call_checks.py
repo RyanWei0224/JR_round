@@ -64,7 +64,8 @@ def main():
                     if a > to_time:
                         a -= timedelta(days=1)
                     if from_time <= a <= to_time:
-                        data.append([r['service_date'],r['table'],r['column'],r['stop'],a.isoformat(' ',timespec='minutes')])
+                        data.append([r['service_date'], r['table'], r['train'], r['station'],
+                                     r['departure_jst'], a.isoformat(' ', timespec='minutes')])
             checks[url] = data
         store(observed, checks)
     print('Confirmed dated fields:', sum(len(x) for x in checks.values()), flush=True)

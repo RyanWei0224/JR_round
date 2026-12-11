@@ -10,11 +10,11 @@ from itertools import accumulate
 from operator import or_
 
 from new_year_trains import WALK, load_runs, overnight_stations
-from time_1048 import PROFILE_DEFAULT, allowed_change, change_time, display, family_on_edge, frontier
+from time_1048 import NIGHT_WINDOW, PROFILE_DEFAULT, add_waiting_options, allowed_change, change_time, display, family_on_edge, frontier
 
 
 def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='legacy',
-                     first_departures=None, on_edge=None, closed_wait_window=None):
+                     first_departures=None, on_edge=None, closed_wait_window=NIGHT_WINDOW):
     """For each requested station, return each first departure's earliest arrival."""
     origin = len(WALK) - 1 if reverse else 0
     stations = range(len(WALK) - 1, -1, -1) if reverse else range(len(WALK))
@@ -93,11 +93,11 @@ def efficient(starts):
     return output[::-1]
 
 
-def station_times(runs, reverse, profile, departure=None, zero_change=False):
+def station_times(runs, reverse, profile, departure=None, zero_change=False, *, closed_wait_window=NIGHT_WINDOW):
     """Compare a single rideable plan with the individual minima at the same start and finish."""
     suffix = {}
     trips = frontier(runs, reverse, zero_change=zero_change, profile=profile,
-                    all_departures=departure is not None, edge_finishes=suffix)
+                    all_departures=departure is not None, edge_finishes=suffix, closed_wait_window=closed_wait_window)
     if departure is not None:
         trips = [trip for trip in trips if trip[0] == departure]
     starts = [dep for dep, _, _ in trips]
@@ -119,7 +119,7 @@ def station_times(runs, reverse, profile, departure=None, zero_change=False):
                     times[p] = min(times[p], arr)
 
     checked = forward_arrivals(runs, reverse, [end], zero_change=zero_change, profile=profile,
-                               first_departures=starts, on_edge=consider_edge)
+                               first_departures=starts, on_edge=consider_edge, closed_wait_window=closed_wait_window)
     for k, (dep, finish, leg) in enumerate(trips):
         if checked[end][dep] != finish:
             raise ValueError('Forward and backward searches disagree on the finish')
@@ -149,6 +149,7 @@ def main():
     parser.add_argument('--zero-change', action='store_true', help='also admit instantaneous transfers')
     parser.add_argument('--departure', type=time.fromisoformat, metavar='HH:MM',
                         help='show the arrival for this exact first departure, including a dominated one')
+    add_waiting_options(parser)
     args = parser.parse_args()
     runs = load_runs()
     dep = args.departure.hour * 60 + args.departure.minute if args.departure is not None else None
@@ -159,7 +160,8 @@ def main():
         profiles = [args.profile] if args.profile else list(PROFILE_DEFAULT)
         for profile in profiles[:1] if args.zero_change else profiles:
             for reverse in (False, True):
-                writer.writerows(station_times(runs, reverse, profile, dep, args.zero_change))
+                writer.writerows(station_times(runs, reverse, profile, dep, args.zero_change,
+                                               closed_wait_window=args.closed_wait_window))
         return
     profile = args.profile or 'legacy'
     for reverse in (False, True):
@@ -167,10 +169,11 @@ def main():
         checkpoints = [end]
         if reverse:
             checkpoints = [WALK.index(s) for s in ('木更津', '安房鴨川', '成田')] + [end]
-        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change, profile=profile)
+        at = forward_arrivals(runs, reverse, checkpoints, args.zero_change, profile=profile,
+                              closed_wait_window=args.closed_wait_window)
         for pos in checkpoints:
             backward = frontier(runs, reverse, zero_change=args.zero_change, finish=pos,
-                                all_departures=True, profile=profile)
+                                all_departures=True, profile=profile, closed_wait_window=args.closed_wait_window)
             if at[pos] != {d: a for d, a, _ in backward}:
                 raise RuntimeError(f'{WALK[pos]}: forward and backward arrivals differ')
             pairs = efficient(at[pos])
