@@ -4,6 +4,11 @@ okawa-through	安善 武蔵白石 大川	=	Through between Anzen and Okawa	-
 yokosuka-through	新川崎 鶴見 新子安 東神奈川 横浜	=	Through between Shin-Kawasaki and Yokohama	-
 hazawa-through	武蔵小杉 新川崎 鶴見 羽沢横浜国大	=	Through between Musashi-Kosugi and Hazawa	-
 160-2.1	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 御徒町 秋葉原 神田 東京 神田 秋葉原 御徒町 上野 鶯谷 日暮里 三河島	Change at Tokyo between Yamanote and Joban rapid	-
+160-2.1-uguisudani	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 日暮里 三河島	Reverse at 鶯谷 inside the Nippori–Tokyo permission; use in-gate changes as needed	-
+160-2.1-ueno	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 鶯谷 日暮里 三河島	Reverse at 上野 inside the Nippori–Tokyo permission; use in-gate changes as needed	-
+160-2.1-okachimachi	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 御徒町 上野 鶯谷 日暮里 三河島	Reverse at 御徒町 inside the Nippori–Tokyo permission; use in-gate changes as needed	-
+160-2.1-akihabara	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 御徒町 秋葉原 御徒町 上野 鶯谷 日暮里 三河島	Reverse at 秋葉原 inside the Nippori–Tokyo permission; use in-gate changes as needed	-
+160-2.1-kanda	西日暮里 日暮里 三河島	西日暮里 日暮里 鶯谷 上野 御徒町 秋葉原 神田 秋葉原 御徒町 上野 鶯谷 日暮里 三河島	Reverse at 神田 inside the Nippori–Tokyo permission; use in-gate changes as needed	-
 160-2.2-nishi	西日暮里 日暮里 尾久	西日暮里 日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	尾久
 160-2.2-mikawashima	三河島 日暮里 尾久	三河島 日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	尾久
 160-2.2-nippori	日暮里 尾久	日暮里 鶯谷 上野 鶯谷 日暮里 尾久	Change at Ueno for Oku	日暮里+尾久

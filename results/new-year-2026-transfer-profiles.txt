@@ -4,7 +4,7 @@ Each ride shows JR timetable ID, train number, boarding and alighting station an
 Boarding times are departures and alighting times are arrivals. ［着未掲載・発時刻を表示］ marks a departure used as an arrival bound.
 A slash joins train numbers on a through ride. Stay on board. Changes show scheduled gaps.
 9545M from 立川 is the all-unreserved 快速 武蔵御嶽神社初日の出号.
-The overnight wait must be on a section with announced all-night service.
+A wait crossing 03:00 on January 1 must be on an announced all-night section.
 Detailed times of additional overnight services are due from 7 December.
 
 TIGHT — default 2 min per change of train

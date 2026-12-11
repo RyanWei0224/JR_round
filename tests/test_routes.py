@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
+from compare_kaiji import kaiji_connections
 from search import PROFILES, Move, build_moves, optimize, ranked_routes
 from tokyo import ROOT, fare_pairs, length, load_network
 from verify import verify
@@ -62,6 +63,22 @@ class Routes(unittest.TestCase):
             })
         with self.assertRaisesRegex(ValueError, 'Unknown Kanda policy'):
             build_moves(graph, 'registered', 'off')
+
+    def test_shorter_nippori_turn_and_combined_kaiji(self):
+        graph = load_network()
+        witness = json.loads((ROOT / 'results/tokyo-exclusive.json').read_text())
+        self.assertEqual((witness['canonical_distance'], witness['objective'], witness['upper_bound']),
+                         (10354, 10410, 10410))
+        self.assertEqual(witness['operating'].count('御徒町'), 1)
+        self.assertNotIn('御徒町', witness['canonical'])
+        self.assertEqual(verify(witness, graph), 10410)
+        free = set(build_moves(graph, 'registered'))
+        for move, extra in zip(kaiji_connections(), (26, 40), strict=True):
+            for direction in (move, move.reverse()):
+                self.assertNotIn(direction, free)
+                self.assertEqual(length(graph, direction.ridden) - length(graph, direction.logical), extra)
+                self.assertEqual(direction.ridden.count('神田'), 2)
+                self.assertEqual(direction.ridden.count('代々木'), 2 if extra == 40 else 1)
 
     def test_replay_kanda_settings(self):
         graph = load_network()

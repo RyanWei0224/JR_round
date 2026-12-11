@@ -1,0 +1,65 @@
+# Cross-check of VLPI’s Tokyo 大回り study, 11 December 2026
+
+**For a ¥160 paper ticket, ordinary cars, authorized overlapping detours and six-shapes off, the two calculations agree on 1,048.1 km.** The expanded walk matches at all 356 station occurrences, in opposite directions. The repo’s enumeration gives one walk up to reversal and 1,047.0 km for the next distinct distance. VLPI’s headline 1,035.4 km answers its separate question about a simple path with no turnbacks. [VLPI §6](https://vlpi.org/jr/#result) · [VLPI §9](https://vlpi.org/jr/#turnback) · [Our uniqueness calculation](AUDIT.md#counting-every-maximum-route)
+
+## Two corrections to our distance model
+
+| Assumptions on a minimum-base-fare ticket | Earlier result | Correct maximum |
+|---|---:|---:|
+| No six-shape, a detour may use only extra stations unused elsewhere, ordinary trains | 1,035.4 km | **1,041.0 km** |
+| No six-shape, authorized overlap allowed, one paid 東京–新宿 Kaiji | 1,049.6 km | **1,050.7 km** |
+| Six-shape allowed, authorized overlap allowed, ordinary trains | 1,058.0 km | **1,058.0 km** |
+| Six-shape allowed, authorized overlap allowed, one paid Kaiji | 1,060.6 km | **1,060.6 km** |
+
+**Turning short of 東京.** Article 160-2(1) permits travel within 日暮里–東京 between the specified 常磐 and 田端 sides, subject to its gate condition. Our older catalog offered only the full excursion to 東京. On the 1,035.4 km path, turn at **御徒町**. 日暮里–鶯谷–上野–御徒町 is 2.8 km each way, and the excursion uses no station needed elsewhere on that path. In-gate changes en route can connect 常磐線快速 and the local services. Adding all five intermediate turn stations and solving across all 605 active ticket pairs gives a route and upper bound of 1,041.0 km. With six-shapes allowed, the no-overlap bound is still 1,052.4 km. [Rule and diagram](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Revised witness](results/tokyo-exclusive.json)
+
+**One Kaiji qualifies at both ends.** On December 31, the site shows 1861C from 秋葉原 19:00 to 東京 19:04, **5151M かいじ51号 from 東京 19:15 to 新宿 19:29**, then 1944K from 新宿 19:34 to 大崎 19:44. JR lists no intervening Kaiji stop. It passes 神田 on one side and 代々木 on the other. Article 160-4(2) lists both 神田–東京 and 代々木–新宿. Applying each permission to the actual change at its respective end adds 2.6 and 1.4 km. The underlying route is 1,035.1 km, with another 11.6 km for 日暮里–東京, giving **1,050.7 km**. Our earlier comparison modeled only the 神田 end of an inbound Kaiji. Section 10 accurately describes that older implementation, but a real train achieves the higher number. Section 9’s paid example is correct. The stricter overnight variant includes 馬橋 05:08 → 北小金 15:21 the following day on the site’s standard transfer table. [JR Kaiji 51 timetable](https://timetables.jreast.co.jp/2612/train/060/063711.html) · [JR branch-transfer rules](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Paid comparison program](src/compare_kaiji.py) · [VLPI comparison](https://vlpi.org/jr/#verify)
+
+VLPI also excludes a detour that passes either ticket endpoint. Our ordinary-train maximizing walks already satisfy that restriction: their excursions are at 日暮里 or 代々木, away from 馬橋–北小金 and 本千葉–蘇我. Applying the extra restriction therefore preserves both maxima. The earlier arrival at 蘇我 on the six-shape is part of the base route. [Default walk](results/tokyo-registered.json) · [Six-shape walk](results/tokyo-six-shape-allowed.json)
+
+The historical **1,049.6 km** ride is still a valid distance reconstruction on a different underlying path, using a paid Kaiji. The 1,050.7 km figure is an exact bound in our amended paid model. Applying the two provisions together is an interpretation of the published terms. The passenger correspondence on file concerned a different itinerary. For **1,060.6 km**, validity also depends on allowing a circuit ending at a previously visited destination. VLPI reports no complete 2026–27 timing for that paid six-shape under its tested settings. [Historical ride](https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain) · [Passenger correspondence and six-shapes](README.md#alternative-interpretations) · [VLPI §11](https://vlpi.org/jr/#grey)
+
+## An arrival-time error in VLPI’s ordinary-train itineraries
+
+VLPI displays train **519S** as 北小金 **06:28** → 柏 **06:37** on December 31. JR labels 06:37 **発**. The dated Yahoo stop list gives **06:35 着 / 06:37 発**. Alighting at 柏 therefore gives the rider **two additional minutes** for the transfer. [JR 519S](https://timetables.jreast.co.jp/2612/train/180/180211.html) · [Dated Yahoo stop list](https://transit.yahoo.co.jp/timetable/22499/1001/19?kind=4&hh=6&mm=9&ym=202612&d=31) · [Cached dated page](sources/timetables/new-year-2026/checks/519S-柏-20261231.html.gz)
+
+This occurs more widely. Across all three transfer settings and both directions in the default 1,048.1 km tab, there are **2,653 distinct boarding and alighting clocks** keyed by train, station, event type and dated minute. **2,611** match our organized stop records exactly. **31 displayed arrivals** match the same train’s departure at the same station and minute, with an earlier sourced arrival in our data (30 by one minute, 519S by two). The remaining 11 endpoint clocks belong to additional night trains outside our December 6 snapshot. The 31 differences understate the time available for a change. The site’s separate agreement figure for 46,347 of 46,387 compared timetable fields does not certify every displayed arrival. Whether using the earlier arrivals permits additional connections requires rerunning its timetable search. [Source timetable inventory](sources/timetables/new-year-2026/organized/README.md) · [Reproducible comparison](src/audit_vlpi.py) · [VLPI §10](https://vlpi.org/jr/#verify)
+
+## Overnight waiting and what the 13 timings mean
+
+JR announced six sections and specified that the 成田線 night trains pass 東千葉. The notice establishes train service. It gives no general guarantee that 拝島 station stays open between its temporary trains. VLPI explicitly treats 拝島 as an assumption and offers a switch. Its timetable metadata counts **113** stations. Its display layer’s section list contains **114**, including 東千葉. Replaying every published §8/§9 itinerary against the 113 actual stopping stations, plus 拝島 only in the default variant, found no wait that relies on 東千葉. [JR winter notice, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8) · [VLPI’s explanation of 拝島](https://vlpi.org/jr/#grey-night)
+
+Our December 6 documentation overstated its enforcement. It tested a wait **crossing 03:00**. A rider could arrive at an off-list station at 04:10 and wait there. VLPI tests **any positive platform wait overlapping 01:15–04:15**. Under its strict variant, 拝島 is outside the permitted set. Neither cutoff is specified by JR. We reapplied that strict window to our December 6 trains, keeping both original transfer tables, actual through rides, and the January 1 finish deadline.
+
+| December 31 departure | Archived example | Audit with 01:15–04:15 restricted to the six sections |
+|---|---|---|
+| Tight, 馬橋 06:34 | Waits at 拝島 04:10–05:01 on Jan 1, finishes 北小金 13:08 | 405H leaves 立川 at 04:46 and reaches 拝島 at 04:59. The 05:01 connection still gives **13:08** |
+| Relaxed, 馬橋 05:08 | Same 拝島 wait, finishes 北小金 13:18 | Earliest finish becomes **15:11** |
+| Other 11 efficient timings | No offending wait | Same departure and finish |
+
+The strict-window rerun still gives seven tight and six relaxed timings. These compare waiting rules on **the same December 6 train data**. VLPI reports 124 additional night trains in its newer input. Its headline **29 forward and 47 reverse** are feasible first departures for **1,035.4 km** on its standard transfer table. Our **13** are non-dominated departure/arrival pairs across two transfer settings on **1,048.1 km**. VLPI separately reports reproducing our earlier 13 when it used our settings. The site's downloadable plans use its own settings, so those plans alone cannot independently reproduce that specific claim. Its search can also complete after midnight on January 2 on a January 1 service. [Two corrected train-by-train plans](results/new-year-2026-strict-window-corrections.txt) · [Our archived timing table](NEW_YEAR_2026.md#departure-and-arrival-times) · [VLPI §8](https://vlpi.org/jr/#timetable) · [VLPI §12](https://vlpi.org/jr/#method)
+
+## Graph, path counts and limits of verification
+
+- All **748 active stations and 779 weighted sections** agree by identity and distance. VLPI additionally retains the suspended 9.6 km 久留里–上総亀山 branch with three stations. Including it gives 751 stations, 782 sections and **606** eligible ¥160 pairs. The only extra pair is **平山–上総松丘**, 2.6 km. It cannot affect a through route on the active network. [Network cross-check](src/audit_vlpi.py) · [Kururi service notice](sources/jreast/kururi-status.html)
+- An independent Graphillion calculation on the full 751-station graph counts **8,231,115** simple paths between 北小金 and 馬橋 and **2,318,101,324** across all 606 minimum-fare pairs. The longest simple cycle is **1,018.4 km**. The longest simple open path with arbitrary endpoints is **1,427.6 km**, attained by the site’s 浪江–長野 witness. Distance excludes detours in this comparison. The intermediate maxima are **1,049.0 km** for endpoints at most 6 km apart (1,840 pairs), **1,075.7 km** within 10 km (3,801 pairs) and **1,078.7 km** within 15 km (6,861 pairs). These agree with VLPI, including its two 0.2 km improvements over the earlier comparison it cites. The site’s 12-station teaching graph also gives 17 paths with a maximum of 47.1 km by elementary exhaustive search. [Graph calculation](src/audit_vlpi_graph.py) · [VLPI §5](https://vlpi.org/jr/#algo)
+- We recalculated the mileage of all **10** project route files and **98** published VLPI route records from its top-route, endpoint and fare tables. For each overnight variant, we also replayed the **268** main-route itineraries and **763** turnback itineraries in its two interactive sections. Every train leg covers the stated distance along the expanded walk. The published journey endpoints, transfer minima and modeled overnight restrictions agree internally. Clock checks against independent sources have the coverage described above. [Archived data](sources/route-reports/vlpi-jr/data/) · [Replay program](src/audit_vlpi.py)
+- VLPI §1 describes ordinary tickets as only showing endpoints. Article 157(2) explicitly contemplates a route indicated on the ticket. Likewise, the statement that passengers ordinarily must leave by midnight, or that December 31 is the only possible date, is too strong. Article 155 permits a journey already in progress to continue after expiry without a stopover. If JR directs a temporary exit, the passenger must use the designated connection. A year-wide feasibility claim would require timetable and station-access evidence for the other dates. Section 12 itself gives a more accurate account. The blanket Shinkansen wording in §1 also omits the specific fare-route exception in the note to 157(2). A Shinkansen supplement would exceed the ¥160 total in this project. [Articles 154–155](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/) · [Article 157(2) and its note](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/11.html)
+- VLPI describes internal solvers, randomized test runs, historical records and higher-fare timetable feasibility scans. Its public interface exposes output data and viewer code. We have no independent rerun of its private test logs, year-by-year history or every higher-fare optimum and train assignment. The 1,048.1 km upper bound and uniqueness come from running our own solver over its declared movement model. [Scope of the distance proof](AUDIT.md) · [Published methodology](https://vlpi.org/jr/#method)
+
+## Cache and reproduction
+
+The cache contains the original HTML, stylesheet, seven JavaScript modules and five JSON files that drive the maps and both versions of the timetables. Each has a source URL, retrieval date, byte count and SHA-256. The snapshot retains the original external font and analytics references. To view the interactive copy, run `python3 -m http.server --bind 127.0.0.1 --directory sources/route-reports/vlpi-jr` and open the local server. [Archive manifest](sources/route-reports/vlpi-jr/manifest.tsv) · [Original site](https://vlpi.org/jr/)
+
+With the project dependencies installed, run the following from the repository root.
+
+```sh
+python src/audit_vlpi.py --night
+python src/solve.py --profile exclusive
+python src/compare_kaiji.py --solve
+python src/audit_ties.py
+python src/time_1048.py --six-sections-window --details
+python -m unittest discover -s tests
+```
+
+The optional independent graph-count audit uses Graphillion 2.1. Install it into the environment with `python -m pip install graphillion==2.1`, then run `OMP_NUM_THREADS=1 python src/audit_vlpi_graph.py` or add `--distance-bands` to include all station pairs at most 15 km apart.

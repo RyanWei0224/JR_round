@@ -260,6 +260,23 @@ class NewYearTimetable(unittest.TestCase):
             ]
             self.assertEqual(bool(frontier(runs)), name == '立川')
 
+    def test_wait_at_haijima_after_0300(self):
+        haijima, end = WALK.index('拝島'), len(WALK) - 1
+        window = (1515, 1695)
+        for arrive, depart, allowed in [(1690, 1741, False), (1695, 1741, True), (1510, 1515, True)]:
+            first = (0, 400, 400)
+            last = (end, 1900, 1900)
+            runs = [Run('641', 'first', (first, (haijima, arrive, arrive))),
+                    Run('641', 'second', ((haijima, depart, depart), last))]
+            expected = {400: 1900} if allowed else {}
+            self.assertEqual(forward_arrivals(runs, False, [end], profile='tight',
+                                              closed_wait_window=window)[end], expected)
+            self.assertEqual({d: a for d, a, _ in frontier(runs, profile='tight',
+                                                          closed_wait_window=window)}, expected)
+            through = [Run('641', 'through', (first, (haijima, arrive, depart), last))]
+            self.assertEqual(forward_arrivals(through, False, [end], closed_wait_window=window)[end], {400: 1900})
+            self.assertTrue(frontier(through, closed_wait_window=window))
+
     def test_can_get_off_and_wait_at_narita_while_train_continues(self):
         start, narita, matsudo = len(WALK) - 1, WALK.index('成田'), WALK.index('松戸')
         self.assertIn('成田', overnight_stations())

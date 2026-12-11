@@ -1,9 +1,11 @@
 {
   "profile": "exclusive",
+  "allow_six_shape": false,
+  "kanda_policy": "regular",
   "units": "0.1 operating km",
   "status": "OPTIMAL",
-  "objective": 10354,
-  "upper_bound": 10354,
+  "objective": 10410,
+  "upper_bound": 10410,
   "ticket_yen": 160,
   "origin": "馬橋",
   "destination": "北小金",
@@ -369,6 +371,12 @@
     "南千住",
     "三河島",
     "日暮里",
+    "鶯谷",
+    "上野",
+    "御徒町",
+    "上野",
+    "鶯谷",
+    "日暮里",
     "西日暮里",
     "田端",
     "駒込",
@@ -704,5 +712,27 @@
     "南柏",
     "北小金"
   ],
-  "movements": []
+  "movements": [
+    {
+      "id": "160-2.1-okachimachi",
+      "offset": 8,
+      "logical": [
+        "三河島",
+        "日暮里",
+        "西日暮里"
+      ],
+      "operating": [
+        "三河島",
+        "日暮里",
+        "鶯谷",
+        "上野",
+        "御徒町",
+        "上野",
+        "鶯谷",
+        "日暮里",
+        "西日暮里"
+      ],
+      "instruction": "Reverse at 御徒町 inside the Nippori–Tokyo permission; use in-gate changes as needed"
+    }
+  ]
 }

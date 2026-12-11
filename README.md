@@ -1,6 +1,6 @@
 # Tokyo 大回り route search
 
-Find the largest sum of published operating kilometres a passenger can ride with one minimum-price adult ordinary JR paper ticket in the Tokyo metropolitan area. The project uses the JR rules and station distances to compute its own results. The distance search ignores clock time. A separate timetable calculation follows the 1,048.1 km route in both directions on 31 December 2026 and 1 January 2027. [Rulebook](RULES.md)
+Find the largest sum of published operating kilometres a passenger can ride with one minimum-price adult ordinary JR paper ticket in the Tokyo metropolitan area. The project uses the JR rules and station distances to compute its own results. The distance search ignores clock time. A separate timetable calculation follows the 1,048.1 km route in both directions on 31 December 2026 and 1 January 2027. [Rulebook](RULES.md) · [Independent check against VLPI’s December 11 study](VLPI_AUDIT.md)
 
 ## Continuing from a fresh clone
 
@@ -27,7 +27,7 @@ Both maxima equal their solver upper bounds. Allowing a six-shape searches both 
 
 ### Riding the 1,048.1 km route on New Year’s Eve 2026
 
-The December timetable gives **7 efficient timings with tight transfers** (2-minute default) and **6 with relaxed transfers** (3-minute default). The earliest finishes from 馬橋 are **馬橋 06:34 → 北小金 13:08+1** and **馬橋 05:08 → 北小金 13:18+1**, respectively. The itinerary names each train’s signed destination, its 山手線 loop direction where applicable, and the minutes available at each change. JR plans to publish additional overnight details from December 7. [Times and overnight stops](NEW_YEAR_2026.md#departure-and-arrival-times) · [Train-by-train itineraries](results/new-year-2026-transfer-profiles.txt) · [JR East announcement, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
+The December 6 snapshot, checking waits that cross **03:00**, gives **7 efficient timings with tight transfers** (2-minute default) and **6 with relaxed transfers** (3-minute default). The earliest finishes from 馬橋 are **馬橋 06:34 → 北小金 13:08+1** and **馬橋 05:08 → 北小金 13:18+1**, respectively. The itinerary names each train’s signed destination, its 山手線 loop direction where applicable, and the minutes available at each change. Restricting every platform wait during **01:15–04:15** to the six announced sections changes the relaxed 05:08 finish to **15:11+1** on those same trains. The archived itineraries predate the detailed overnight timetable. [Times and overnight stops](NEW_YEAR_2026.md#departure-and-arrival-times) · [Train-by-train itineraries](results/new-year-2026-transfer-profiles.txt) · [JR East announcement, p. 8](https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8)
 
 The 56 organized timetables contain 315,748 station calls with a sourced time for every applicable arrival and departure. JR’s December grids supply the service calendar. Yahoo!乗換案内 train stop lists and the pinned Mini Tokyo 3D holiday data supplement the clocks. For example, 903E arrives at 西船橋 at **10:10** and leaves at **10:15**. The dynamic program can change between 総武線各駅停車 and 総武快速線 at 船橋, 津田沼 or 稲毛. [Organized timetable and coverage](sources/timetables/new-year-2026/organized/README.md) · [Station-level comparison](results/new-year-2026-station-times.tsv) · [Transfer settings](data/tokyo-1048-transfer-times.tsv)
 
@@ -48,7 +48,7 @@ The default 1,048.1 km route uses the 埼京線 connection at 新宿. The only a
 
 | Additional calculation | Maximum | Changed condition |
 |---|---:|---|
-| Counterfactual restriction on excursion stations | [1,035.4 km off](results/tokyo-exclusive.json), [1,052.4 km allowed](results/tokyo-exclusive-six-shape-allowed.json) | Reserve every extra station on a transfer detour against use elsewhere. The off case uses no exceptional movement. |
+| Counterfactual restriction on excursion stations | [1,041.0 km off](results/tokyo-exclusive.json), [1,052.4 km allowed](results/tokyo-exclusive-six-shape-allowed.json) | Reserve every extra station on a transfer detour against use elsewhere. The off case turns at 御徒町 within the 日暮里–東京 section (+5.6 km). |
 | [Simple station graph](results/tokyo-simple.json) | 1,035.4 km | Use ordinary fare-graph adjacencies without checking transfer platforms. |
 | [Relaxed endpoint and train assumptions](results/tokyo-relaxed.json) | 1,048.1 km off, 1,058.0 km allowed | Treat named Article 160-2 endpoints as subjourney endpoints and include the seven hypothetical train movements. Every reversal still needs a permission. |
 
@@ -71,7 +71,7 @@ The underlying station-simple route is 1,035.1 km. Article 160-2(1) adds **11.6 
 
 ### The 1,035.4 km route without turnbacks
 
-This is a different route between the same ticket endpoints. Its 344 stations are all distinct. The principal stations appear in travel order below. [Full station list](results/tokyo-exclusive.json)
+This is a different route between the same ticket endpoints. Its 344 stations are all distinct. The principal stations appear in travel order below. [Full station list](results/tokyo-simple.json)
 
 1. Mabashi → Matsudo → Nippori → Tabata → Ikebukuro → Shinjuku → Ochanomizu → Kanda → Akihabara → Kinshichō → Tokyo.
 2. Tokyo → Soga via the Keiyō Line → Awa-Kamogawa → Ōami → Narutō → Matsugishi → Narita → Sakura → Chiba → Nishi-Funabashi.
@@ -86,7 +86,7 @@ The 1,058.0 km route from 本千葉 first reaches 蘇我 and later returns to fi
 
 ### Published rides and the two Tokyo turnbacks
 
-The Tokyo 大回り wiki gives **1,049.6 km** for Mabashi–Kita-Kogane and **1,060.6 km** for Hon-Chiba → Soga. Both combine Nippori–Tokyo–Nippori and Kanda–Tokyo–Kanda. In each reconstruction there is also an ordinary visit to Tokyo between the Sōbu rapid and Keiyō lines, making three visits in total. I found no independent publication of the exact 1,048.1 km Mabashi–Kita-Kogane route in the searches for this comparison. [Published route table](https://wikiwiki.jp/omawari/最長大回り経路) · [Rider's Hon-Chiba route map](https://x.com/a_u_beo/status/1873549803734565280)
+The Tokyo 大回り wiki gives **1,049.6 km** for Mabashi–Kita-Kogane and **1,060.6 km** for Hon-Chiba → Soga. Both combine Nippori–Tokyo–Nippori and Kanda–Tokyo–Kanda. In each reconstruction there is also an ordinary visit to Tokyo between the Sōbu rapid and Keiyō lines, making three visits in total. VLPI publishes the same 1,048.1 km route, station for station. [VLPI §9](https://vlpi.org/jr/#turnback) · [Independent replay](VLPI_AUDIT.md) [Published route table](https://wikiwiki.jp/omawari/最長大回り経路) · [Rider's Hon-Chiba route map](https://x.com/a_u_beo/status/1873549803734565280)
 
 | Ticket endpoints | Logical route km for this witness | Nippori turnback | Kanda turnback | Ridden km | Evidence |
 |---|---:|---:|---:|---:|---|
@@ -99,7 +99,7 @@ Applying Articles 160-2(1) and 160-4(2) to our **1,048.1 km** route supports its
 
 For the **1,058.0 and 1,060.6 km** cases the ticket question is the second arrival at Soga. Two published screenshots attributed to JR East concern different examples. The November reply accepts an Okachimachi → Akihabara ticket for a route which first passes Akihabara and later ends there. The December reply approves the Kita-Kogane–Mabashi detour and declines the proposed change involving Shin-Matsudo, citing the end of a one-way route at circuit closure. Neither reply addresses Hon-Chiba → Soga directly. [November question and reply](https://x.com/a_u_beo/status/1729807706326741065) · [December reply](https://x.com/lcL4O06tajVKf0O/status/1735217853916406214) · [JR East circular-journey guide](https://www.jreast.co.jp/kippu/08.html)
 
-The [comparison program](src/compare_kaiji.py) reconstructs both published distances from our previously saved paths. With `--solve` it searches all eligible endpoint pairs again after adding just the documented inbound Kaiji connection to the registered movements. The objective equals its bound at 1,049.6 km with distinct logical stations and 1,060.6 km with a circuit closing at the destination. These two model results allow the Kaiji supplement and retain the minimum base fare.
+The [comparison program](src/compare_kaiji.py) reconstructs both published distances from our previously saved paths. With `--solve` it also considers a single paid Kaiji passing both 神田 and 代々木, with transfers at 東京 and 新宿. The optimum equals its bound at **1,050.7 km** with distinct logical stations and **1,060.6 km** with a circuit closing at the destination. [December 31 Kaiji 51](sources/timetables/kaiji-51.html) · [Dated connection and assumptions](VLPI_AUDIT.md) These two model results allow the Kaiji supplement and retain the minimum base fare.
 
 ## Reproduce
 
@@ -113,7 +113,8 @@ python3 -m venv .venv
 .venv/bin/python -B src/audit_ties.py
 .venv/bin/python -B src/solve.py --kanda hypothetical --allow-six-shape
 python3 -B src/verify.py results/*.json
-python3 -B src/compare_kaiji.py
+python3 -B src/compare_kaiji.py --solve
+python3 -B src/audit_vlpi.py --night
 .venv/bin/python -B -m unittest discover -s tests -v
 ```
 

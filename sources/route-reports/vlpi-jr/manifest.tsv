@@ -1,0 +1,15 @@
+file	url	retrieved	bytes	sha256
+css/site.css	https://vlpi.org/jr/css/site.css	2026-12-11	65144	2bd20a134a106a64306d10e4e4345fe54d52f2bdd8a2ffa6187f6de6239a0fb3
+data/core.json	https://vlpi.org/jr/data/core.json	2026-12-11	249755	2f17b704f182f3cb56108d820b52abc87ef9ebfc1acd4cce993c667abce1570e
+data/plans.json	https://vlpi.org/jr/data/plans.json	2026-12-11	593013	9cec0ac83c7d740c693131cd022f61e39f2a4e35b5a319b328071b835d14f66a
+data/plans_strict.json	https://vlpi.org/jr/data/plans_strict.json	2026-12-11	591248	379779138ffad1e870bf3bf05630926e584c93991c9122626cbf125cde011860
+data/turnback.json	https://vlpi.org/jr/data/turnback.json	2026-12-11	499022	885c100115b6e8f72d53c9cc768ea7db0384b16c2950391bf915a29e554b0db3
+data/turnback_strict.json	https://vlpi.org/jr/data/turnback_strict.json	2026-12-11	497646	7402e838c67b7f9ccccb206b8ed050d3c6fd9487cbf40dea4edf6a5d54e11420
+index.html	https://vlpi.org/jr/	2026-12-11	88892	cba26b50330599231ec3ce86eeaafeb55aad388c635d7efe36092f9b0e2a45b1
+js/app.js	https://vlpi.org/jr/js/app.js	2026-12-11	26169	01cfab09573d11c1624706bfd943ccb6d2fe5423d3975c904be519f5a95d20b3
+js/dpdemo.js	https://vlpi.org/jr/js/dpdemo.js	2026-12-11	16531	f7b66596128f614def46c0fb27ff4d307619a3eef3c5d90cd12cdfff93c308ff
+js/map.js	https://vlpi.org/jr/js/map.js	2026-12-11	33232	7b81a009c2866d6c5c977f349f34274446f5e55b73cc46ee07047a80a923011f
+js/night.js	https://vlpi.org/jr/js/night.js	2026-12-11	22362	91e6c3b5d93ce705f74ec6a0248d39fcf2b106f0487e663ab25d5d248a2338a6
+js/plans.js	https://vlpi.org/jr/js/plans.js	2026-12-11	54400	17fffd90c5451afeae820e8a0aa3f2edbbb2eb114971a57421adb738272484c9
+js/ttview.js	https://vlpi.org/jr/js/ttview.js	2026-12-11	34479	dd0128608d193ead5c7f91268fa21373158cd6b14e6e9b60dff10bd774fb09af
+js/turnback.js	https://vlpi.org/jr/js/turnback.js	2026-12-11	45490	e998a4e68c2d98888a05d42ec60cebafd29471d3a8a8436dc616d891a4201e53

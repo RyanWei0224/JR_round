@@ -1,6 +1,6 @@
 # Coverage of the Tokyo maximum
 
-Reviewed on 5 December 2026 for one adult ¥160 ordinary paper ticket, with no additional fare or supplement. The objective counts published operating kilometres, including both legs of an authorized turnback. Timetable connections and elapsed time are outside the calculation.
+Reviewed on 5 December 2026 and cross-checked against the [VLPI study on December 11](VLPI_AUDIT.md) for one adult ¥160 ordinary paper ticket, with no additional fare or supplement. The objective counts published operating kilometres, including both legs of an authorized turnback. Timetable connections and elapsed time are outside the calculation.
 
 ## Counting every maximum route
 
@@ -53,13 +53,13 @@ A further test grants the best possible stop spacing at 代々木 and 東神奈�
 
 The removal experiment at commit `cedb981` found that excluding the 代々木 transfer via 新宿 reduced the six-shape-off maximum to **1,047.0 km**. Excluding all five non-神田 junctions gave the same value. Both experiments gave **1,058.0 km** with six-shapes allowed. The saved 1,048.1 km route gains 1.4 km from the 新宿 transfer. The saved 1,058.0 km route uses no Article 160-4 junction. Current passenger searches always include the documented free connections. [Default witness](results/tokyo-registered.json) · [Six-shape witness](results/tokyo-six-shape-allowed.json)
 
-The same historical experiment found that omitting the documented 神田 connection alone gave 1,048.1 or 1,058.0 km. The current `--kanda hypothetical` comparison adds a movement to the regular catalog and gives 1,050.7 or 1,060.6 km. The hypothetical movement is reversible and can begin at 御茶ノ水 or 秋葉原. The documented paid Kaiji movement begins at 新宿 in the inbound direction and gives 1,049.6 or 1,060.6 km. The shared last figure does not establish a qualifying no-supplement train. [Hypothetical route](results/tokyo-kanda-hypothetical.json) · [Hypothetical six-shape route](results/tokyo-kanda-hypothetical-six-shape.json) · [Kaiji comparison](src/compare_kaiji.py)
+The same historical experiment found that omitting the documented 神田 connection alone gave 1,048.1 or 1,058.0 km. The current `--kanda hypothetical` comparison adds a movement to the regular catalog and gives 1,050.7 or 1,060.6 km. The hypothetical movement is reversible and can begin at 御茶ノ水 or 秋葉原. The historical paid example uses just the 神田 permission on Kaiji and reaches 1,049.6 km. Using one real 東京–新宿 Kaiji for both 神田 and 代々木 yields 1,050.7 km on a different underlying route. The paid circuit result is 1,060.6 km. All three figures require the supplement for these Kaiji itineraries. [Hypothetical route](results/tokyo-kanda-hypothetical.json) · [Hypothetical six-shape route](results/tokyo-kanda-hypothetical-six-shape.json) · [Kaiji comparison](src/compare_kaiji.py)
 
 ## Applying the overlap rule
 
 We accept the overlapping visits on the 1,048.1 km itinerary. Article 160-2 expressly covers a passenger using Article 157(2), and Article 160-4(2) names the junctions where its qualifying connection applies during that same trip. The underlying route visits each station once. 日暮里–東京 and 代々木–新宿 are separate, prescribed transfers. During the expanded ride, 東京 and 新宿 are each visited twice. The published operator reply on the 北小金–馬橋 example accepts two amendments under internal rules. The rider identifies them as the 日暮里 and 神田 turnbacks at 東京, which overlap even on the 神田–東京 section. This supports counting an independently authorized detour alongside ordinary use of the same station or section. Each detour still needs its own permission. The exact 1,048.1 km itinerary is our application of those provisions. [JR transfer provisions](https://www.jreast.co.jp/ryokaku/02_hen/04_syo/02_setsu/12.html) · [Published reply](https://x.com/lcL4O06tajVKf0O/status/1735217853916406214) · [Cached screenshot](sources/route-reports/dec-2023-1.jpg) · [Firsthand ride](https://jub7le8ep.hatenablog.jp/entry/2023-2024Detourain)
 
-The historical `exclusive` profile is a counterfactual restriction on that permission. It yields 1,035.4 km with six-shapes off and 1,052.4 km with them allowed. [Six-shape off](results/tokyo-exclusive.json) · [Six-shape allowed](results/tokyo-exclusive-six-shape-allowed.json)
+The `exclusive` profile reserves the extra stations for the detour. The earlier 1,035.4 km result missed shorter turnbacks within the authorized 日暮里–東京 section. Adding all interior turn stations gives 1,041.0 km with six-shapes off (1,035.4 + 5.6 via 御徒町) and 1,052.4 km with them allowed. [Six-shape off](results/tokyo-exclusive.json) · [Six-shape allowed](results/tokyo-exclusive-six-shape-allowed.json)
 
 ## Independent comparison of stations, distances and fare pairs
 

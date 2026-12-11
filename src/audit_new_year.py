@@ -14,7 +14,7 @@ from time_1048 import PROFILE_DEFAULT, allowed_change, change_time, display, fam
 
 
 def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='legacy',
-                     first_departures=None, on_edge=None):
+                     first_departures=None, on_edge=None, closed_wait_window=None):
     """For each requested station, return each first departure's earliest arrival."""
     origin = len(WALK) - 1 if reverse else 0
     stations = range(len(WALK) - 1, -1, -1) if reverse else range(len(WALK))
@@ -43,6 +43,12 @@ def forward_arrivals(runs, reverse, checkpoints, zero_change=False, *, profile='
         def period(t):
             if t < 180:
                 return -1
+            if closed_overnight and closed_wait_window:
+                # A positive platform wait may end at closure or start at
+                # reopening. Each minute inside is isolated. Onboard rides
+                # bypass this transfer lookup entirely.
+                start, end = closed_wait_window
+                return min(max(t - start, 0), end - start)
             return int(closed_overnight and t >= 1620)
 
         for arrival, incoming, mask in sorted(arrivals.pop(pos, [])):
